@@ -16,6 +16,7 @@ DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "platform_fees.jso
 INV_FILE = Path(__file__).resolve().parent.parent / "data" / "investment_fees.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mstar_location import find_mstar_file  # noqa: E402  (licensed data; may live outside the repo)
+from super_screener import find_super_screener, load_super_screener, norm_name  # noqa: E402
 PEARL_FILE = Path(__file__).resolve().parent.parent / "data" / "dash_pearl_portfolios.json"
 
 
@@ -89,29 +90,40 @@ def load_mstar():
 
 
 def resolve_investments(investments):
-    """Fill icr_pct/txn_pct from data/investment_fees.json when a holding is
-    given by ticker/APIR code. Explicit icr_pct always wins (user-supplied PDS
-    figures are more authoritative than the bundled table)."""
+    """Fill icr_pct/txn_pct from the fee tables when a holding is given by
+    ticker/APIR code (or, for super options without one, by `super_option` name).
+    Explicit icr_pct always wins (user-supplied PDS figures are more authoritative
+    than the bundled tables)."""
     holdings = load_holdings()
     mstar = load_mstar()
+    screener = None  # Super Screener export: parsed only when a holding needs it
     resolved = []
     for inv in investments:
         inv = dict(inv)
         code = (inv.get("ticker") or inv.get("code") or "").upper()
-        if "icr_pct" not in inv and code:
-            # Priority: verified curated entry > Morningstar bulk data > unverified curated.
-            # A curated entry someone has checked against the PDS beats a data feed;
-            # a current feed beats a stale indicative guess.
-            cur = holdings.get(code)
-            ms = mstar.get(code)
+        option = (inv.get("super_option") or "").strip()
+        if "icr_pct" not in inv and (code or option):
+            # Priority: verified curated entry > Morningstar bulk data > Morningstar Super
+            # Screener > unverified curated. A curated entry someone has checked against
+            # the PDS beats a data feed; a current feed beats a stale indicative guess.
+            cur = holdings.get(code) if code else None
+            ms = mstar.get(code) if code else None
             if cur and cur.get("verified"):
                 src = (cur, f"curated table ({code}, verified {cur['verified']})")
             elif ms:
                 src = (ms, f"Morningstar data ({code}, basis: {ms.get('fee_basis', 'n/a')})")
-            elif cur:
-                src = (cur, f"curated table ({code}, UNVERIFIED indicative)")
             else:
-                src = None
+                if screener is None:
+                    screener = load_super_screener()
+                ss = (screener["by_apir"].get(code) if code else None) or \
+                     (screener["by_name"].get(norm_name(option)) if option else None)
+                if ss:
+                    src = (ss, f"Morningstar Super Screener ({ss.get('apir') or ss['name']}, "
+                               f"as at {ss.get('as_at') or 'n/a'}, basis: {ss['fee_basis']})")
+                elif cur:
+                    src = (cur, f"curated table ({code}, UNVERIFIED indicative)")
+                else:
+                    src = None
             if src:
                 h, label = src
                 inv["icr_pct"] = h["icr_pct"]
@@ -119,9 +131,14 @@ def resolve_investments(investments):
                 inv.setdefault("name", h["name"])
                 inv["_source"] = label
         if "icr_pct" not in inv:
+            what = f"super_option '{option}'" if option and not code else f"'{code}'"
+            hint = (" Find the exact option name with: python scripts/super_screener.py search \"<fund> <option>\"."
+                    if option else "")
             raise KeyError(
-                f"No icr_pct for holding '{inv.get('name', code)}' and "
-                f"'{code}' is not in data/investment_fees.json or data/morningstar_fees.json (Morningstar file used: {find_mstar_file() or 'none found'}). "
+                f"No icr_pct for holding '{inv.get('name', code or option)}' and "
+                f"{what} is not in data/investment_fees.json, the Morningstar fee file "
+                f"({find_mstar_file() or 'none found'}) or the Super Screener export "
+                f"({find_super_screener() or 'none found'}).{hint} "
                 f"Supply icr_pct from the PDS/fact sheet, or add the holding to a data file.")
         resolved.append(inv)
     return resolved
