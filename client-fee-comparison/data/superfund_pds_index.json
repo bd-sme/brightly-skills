@@ -1,0 +1,616 @@
+{
+  "_source": "SharePoint: Admin ( Do Not Touch )/Superfund PDS",
+  "_note": "Fee-card / PDS index for super & pension products. The skill reads a fund's 'Fees and costs' section from its LATEST PDS (`latest_pds`, newest issue date from the filename's YYYYMMDD prefix; Archive/ subfolders are ignored) to add or verify its entry in platform_fees.json. `product_key_hint` links to the modelled product key (null = not modelled yet). calc_fees.py warns when a product's `as_at` is older than `latest_pds_date`. Refresh with build_pds_index.py.",
+  "folder_relative": "Admin ( Do Not Touch )/Superfund PDS",
+  "fund_count": 52,
+  "pdf_count": 139,
+  "archived_pdf_count": 1,
+  "funds": {
+    "AMP SignatureSuper": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/AMP SignatureSuper/AMP-pds.pdf",
+        "Retail Funds/AMP SignatureSuper/sg-invguide.pdf",
+        "Retail Funds/AMP SignatureSuper/sg-mbrguide.pdf",
+        "Retail Funds/AMP SignatureSuper/sge-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "ANZ Smart Choice Super": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/ANZ Smart Choice Super/smart-choice-super-pension-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "ANZ Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/ANZ Super/AU26170_ANZStaffSuper_PDS_8pp_Employee_Online_1-10-26_FA_VR5_FINAL.pdf",
+        "Industry Funds/ANZ Super/AU26170_ANZStaffSuper_PDS_8pp_Partner_Online_1-10-26_FA_VR6_FINAL.pdf",
+        "Industry Funds/ANZ Super/AU26170_ANZStaffSuper_PDS_8pp_Personal_Online_1-10-26_FA_VR6_FINAL.pdf",
+        "Industry Funds/ANZ Super/AU26170_ANZStaffSuper_PDS_Retirement_Online_1-10-26_FA_VR7_FINAL.pdf",
+        "Industry Funds/ANZ Super/TMD/Employee_Section_Target_Market_Determination_2025.pdf",
+        "Industry Funds/ANZ Super/TMD/Partner_Section_Target_Market_Determination_2025.pdf",
+        "Industry Funds/ANZ Super/TMD/Personal_Section_Target_Market_Determination_2025.pdf",
+        "Industry Funds/ANZ Super/TMD/Retirement_Section_Target_Market_Determination_2025.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "ART (Includes Quantas Super)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/ART (Includes Quantas Super)/ART Accu tmd.pdf",
+        "Industry Funds/ART (Includes Quantas Super)/ART Accumulation.pdf",
+        "Industry Funds/ART (Includes Quantas Super)/Income n Pension.pdf",
+        "Industry Funds/ART (Includes Quantas Super)/Qsuper accu Tmd.pdf",
+        "Industry Funds/ART (Includes Quantas Super)/Qsuper pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Acclaim Weath": {
+      "category": "Retail",
+      "product_key_hint": "acclaim_super",
+      "pds_files": [
+        "Retail Funds/Acclaim Weath/2508_Acclaim-Super-Pension_PDS_WEB.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Active Super (Vision Super)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Active Super (Vision Super)/Active Super Choice Member guide.pdf",
+        "Industry Funds/Active Super (Vision Super)/Active Super Saver Product Disclosure Statement.pdf",
+        "Industry Funds/Active Super (Vision Super)/TMD/Target Market Determination for Active Super Saver (Choice).pdf",
+        "Industry Funds/Active Super (Vision Super)/TMD/Target Market Determination for Vision Personal.pdf",
+        "Industry Funds/Active Super (Vision Super)/TMD/Target Market Determination for Vision Super Saver (1).pdf",
+        "Industry Funds/Active Super (Vision Super)/Vision  Personal Product Disclosure Statement.pdf",
+        "Industry Funds/Active Super (Vision Super)/Vision Super Saver Product Disclosure Statement.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Amist (Aus Food Super)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Amist (Aus Food Super)/PDS-Member-Guide.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Amp Mynorth": {
+      "category": "Retail",
+      "product_key_hint": "amp_mynorth_super",
+      "pds_files": [
+        "Retail Funds/Amp Mynorth/my-north-super-pension-pds Part A.pdf",
+        "Retail Funds/Amp Mynorth/mynorth-superpension-guarantee-Part B.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Australian Ethical Superannuation": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Australian Ethical Superannuation/ae-super-additional-information-booklet.pdf",
+        "Retail Funds/Australian Ethical Superannuation/aes-pds.pdf",
+        "Retail Funds/Australian Ethical Superannuation/Australian Ethical Fees.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "AustralianSuper": {
+      "category": "Industry",
+      "product_key_hint": "australiansuper_accum",
+      "pds_files": [
+        "Industry Funds/AustralianSuper/PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Aware Super (Vic Super) (Merger Telstra)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/Future-Saver-Ambulance-.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/Future-Saver-Employed n Personal.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/Future-Saver-Police-Nsw.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/Investment-Funds-Aware Super.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/Retirement-Income-Aware Super.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/TMD/FutureSaver-Ambulance-Officers-TMD.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/TMD/FutureSaver-Employee-Sponsored-and-personal-TMD.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/TMD/FutureSaver-Police-Blue-Ribbon-TMD.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/TMD/Investment-Funds-TMD.pdf",
+        "Industry Funds/Aware Super (Vic Super) (Merger Telstra)/TMD/Retirement-Income-TMD.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "BT": {
+      "category": "Retail",
+      "product_key_hint": "bt_panorama_full",
+      "pds_files": [
+        "Retail Funds/BT/Panorama-Super-PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "BUSSQ": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/BUSSQ/BUSSQ Super Handbook.pdf",
+        "Industry Funds/BUSSQ/bussq-super-account-tmd.pdf",
+        "Industry Funds/BUSSQ/bussq-super-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Bendigo Start Smart": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Bendigo Start Smart/bendigo-smartstart-super-pds.pdf",
+        "Retail Funds/Bendigo Start Smart/tmd-bendigo-smartstart-super-update.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "CBUS": {
+      "category": "Industry",
+      "product_key_hint": "cbus_accum",
+      "pds_files": [
+        "Industry Funds/CBUS/Cbus-Corporate-Super-PDS.pdf",
+        "Industry Funds/CBUS/Cbus-Industry-Super-PDS.pdf",
+        "Industry Funds/CBUS/Cbus-Personal-Super-PDS.pdf",
+        "Industry Funds/CBUS/Cbus-Sole-Trader-Super-PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "CFS": {
+      "category": "Retail",
+      "product_key_hint": "cfs_edge_super",
+      "pds_files": [
+        "Retail Funds/CFS/CFS Super & Pension part 1.pdf",
+        "Retail Funds/CFS/CFS Super & Pension part 2.pdf",
+        "Retail Funds/CFS/FirstChoice Employer Super PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "CareSuper": {
+      "category": "Industry",
+      "product_key_hint": "caresuper_accum",
+      "pds_files": [
+        "Industry Funds/CareSuper/member-pds.pdf",
+        "Industry Funds/CareSuper/retirement-income-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Child Care Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Child Care Super/Child Care Super PDS.pdf",
+        "Industry Funds/Child Care Super/Child Care Super TMD.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Dash": {
+      "category": "Retail",
+      "product_key_hint": "dash_super_simplifier",
+      "pds_files": [
+        "Retail Funds/Dash/20261001-Super Simplifier Product Disclosure Statement (PDS).pdf"
+      ],
+      "latest_pds": "Retail Funds/Dash/20261001-Super Simplifier Product Disclosure Statement (PDS).pdf",
+      "latest_pds_date": "2026-10-01"
+    },
+    "ESS Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/ESS Super/esssuper_ap.0-accumulation-plan-pds.pdf",
+        "Industry Funds/ESS Super/esssuper_tmd-accumulation-plan.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Energy Super (Merged W Brighter)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Energy Super (Merged W Brighter)/Accumulation-account-PDS.pdf",
+        "Industry Funds/Energy Super (Merged W Brighter)/LGIAsuper-clearing-house-PDS.pdf",
+        "Industry Funds/Energy Super (Merged W Brighter)/TMD-Brighter-Super-Accumulation-account.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Equip Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Equip Super/myfuture-personal_pds.pdf",
+        "Industry Funds/Equip Super/myfuture_pds.pdf",
+        "Industry Funds/Equip Super/myfuture_tmd.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "First Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/First Super/First-Super-TMD-Accumulation-Super-MAR-2026.pdf",
+        "Industry Funds/First Super/Member-Product-Disclosure-Statement-OCT-2026.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Future Super": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Future Super/1747994854-fs-pds-final-published-23052025.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Hesta Super": {
+      "category": "Industry",
+      "product_key_hint": "hesta_accum",
+      "pds_files": [
+        "Industry Funds/Hesta Super/HESTA-corporate-super-PDS.pdf",
+        "Industry Funds/Hesta Super/HESTA-income-stream-PDS.pdf",
+        "Industry Funds/Hesta Super/HESTA-personal-super-PDS.pdf",
+        "Industry Funds/Hesta Super/HESTA-super-PDS.pdf",
+        "Industry Funds/Hesta Super/HESTA-term-allocated-pension-information-sheet.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Hostplus (Maritime, Intrust Merged W hostplus)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/fees-and-costs-guide.pdf.coredownload.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/Hostplus-PDS-Superann n Personal.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/hostplus-retirement-accounts-pds.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/maritime-accumulation-advantage-merged hostplus.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/maritime-contributory-accumulation-merged hostplys.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/maritime-employer-accumulation-merged hostplus.pdf",
+        "Industry Funds/Hostplus (Maritime, Intrust Merged W hostplus)/maritime-stevedores-accumulation-merged hostplus.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Hub24": {
+      "category": "Retail",
+      "product_key_hint": "hub24_super_choice",
+      "pds_files": [
+        "Retail Funds/Hub24/Product Disclosure Statement (Part I and Part II).pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "ING Super": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/ING Super/ING_DIRECT_Living_Super_PDS.pdf",
+        "Retail Funds/ING Super/Living_Super_TMD_Accumulation_Account.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Industry Funds": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/PDS-Member-Guide.pdf#page=3.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Legal Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Legal Super/legalsuper-superannuation-pds-01-oct-2026.pdf",
+        "Industry Funds/Legal Super/legalsuper-target-market-determination-superannuation-2026.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "MLC Super": {
+      "category": "Retail",
+      "product_key_hint": "mlc_super_accum",
+      "pds_files": [
+        "Retail Funds/MLC Super/Business Super.pdf",
+        "Retail Funds/MLC Super/Super & Pension.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Macquarie Super Consolidator II": {
+      "category": "Retail",
+      "product_key_hint": "macquarie_consolidator2_super",
+      "pds_files": [
+        "Retail Funds/Macquarie Super Consolidator II/macquarie-super-and-pension-consolidator-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "MediaSuper": {
+      "category": "Industry",
+      "product_key_hint": "mediasuper_accum",
+      "pds_files": [
+        "Industry Funds/MediaSuper/corporate.pds.pdf",
+        "Industry Funds/MediaSuper/industry-pds.pdf",
+        "Industry Funds/MediaSuper/personal-pds.pdf",
+        "Industry Funds/MediaSuper/sole-trader-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Mercer SmartSuper": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Mercer SmartSuper/MercerSmartSuper_HowYourSuperWorks.pdf",
+        "Retail Funds/Mercer SmartSuper/MercerSmartSuper_PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Mine Super (merged w Teamsuper)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Mine Super (merged w Teamsuper)/accumulation-choice_tmd_210826.pdf",
+        "Industry Funds/Mine Super (merged w Teamsuper)/super-product-disclosure-statement-pds-01october2026.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Mobi Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Mobi Super/product-disclosure-statement.pdf",
+        "Industry Funds/Mobi Super/target-market-determination.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "NGS Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/NGS Super/Accumulation-PDS-0726.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Ness Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Ness Super/NESS-Super-PDS.pdf",
+        "Industry Funds/Ness Super/Target-Market-Determination-NESS-Super.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Netwealth": {
+      "category": "Retail",
+      "product_key_hint": "netwealth_super_plus",
+      "pds_files": [
+        "Retail Funds/Netwealth/Netwealth Accelerator PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "One View Super (Diversa)": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/One View Super (Diversa)/map-yourchoice-super-aig.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Plum Super": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Plum Super/plum-fee-definitions-flyer.pdf",
+        "Retail Funds/Plum Super/plum-product-disclosure-statement.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Praemium": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Praemium/Praemium Super Accumulation TMD.pdf",
+        "Retail Funds/Praemium/Praemium Super Additional Information Guide.pdf",
+        "Retail Funds/Praemium/Praemium Super Product Disclosure Statement.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Prime Super": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Prime Super/Member-Guide.pdf",
+        "Industry Funds/Prime Super/PDS-Education-Division.pdf",
+        "Industry Funds/Prime Super/PDS-Health-Division.pdf",
+        "Industry Funds/Prime Super/PDS-Super-Division.pdf",
+        "Industry Funds/Prime Super/Target-Market-Determination-accumulation-account.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Qsuper": {
+      "category": "Industry",
+      "product_key_hint": "qsuper_accum",
+      "pds_files": [
+        "Industry Funds/Qsuper/Accumulation.pdf",
+        "Industry Funds/Qsuper/Income n Pension.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Resolution Life": {
+      "category": "Retail",
+      "product_key_hint": null,
+      "pds_files": [
+        "Retail Funds/Resolution Life/2025-GSA-PDS.pdf",
+        "Retail Funds/Resolution Life/Elevate Product Update+ elevate insurance pds_Oct2025 - combined.pdf",
+        "Retail Funds/Resolution Life/TMD_Guaranteed_Super_Account_Mar26.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Rest Super": {
+      "category": "Industry",
+      "product_key_hint": "rest_super_accum",
+      "pds_files": [
+        "Industry Funds/Rest Super/super-pds-a5.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Slate Super (Superhero)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Slate Super (Superhero)/Superhero-Super-PDS-20-October-2026.pdf",
+        "Industry Funds/Slate Super (Superhero)/Target-Market-Determination-Superhero-Super-20-October-2026.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Spirit Super (CareSuper)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Spirit Super (CareSuper)/member-pds.pdf",
+        "Industry Funds/Spirit Super (CareSuper)/super-tmd.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Super SA": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Super SA/Super-SA-Select-Product-Disclosure-Statement-PDS-and-form.pdf",
+        "Industry Funds/Super SA/Triple-S-Product-Disclosure-Statement-PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Team Super (TWU Super)": {
+      "category": "Industry",
+      "product_key_hint": null,
+      "pds_files": [
+        "Industry Funds/Team Super (TWU Super)/super-product-disclosure-statement-pds-26october2026.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "UniSuper": {
+      "category": "Industry",
+      "product_key_hint": "unisuper_accum",
+      "pds_files": [
+        "Industry Funds/UniSuper/accumulation-1-pds.pdf",
+        "Industry Funds/UniSuper/defined benefit division-accumulation-2-pds.pdf",
+        "Industry Funds/UniSuper/defined-benefit-indexed-pension-pds.pdf",
+        "Industry Funds/UniSuper/flexi-pension-pds.pdf",
+        "Industry Funds/UniSuper/lifetime-income-pds.pdf",
+        "Industry Funds/UniSuper/personal-account-pds.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    },
+    "Vanguard Super": {
+      "category": "Retail",
+      "product_key_hint": "vanguard_super_accum",
+      "pds_files": [
+        "Retail Funds/Vanguard Super/AU-Vanguard_Super-SpendSmart_and_TransitionSmart_PDS (1).pdf",
+        "Retail Funds/Vanguard Super/Vanguard_Super-SaveSmart_PDS.pdf"
+      ],
+      "latest_pds": null,
+      "latest_pds_date": null,
+      "undated_pds": true
+    }
+  }
+}

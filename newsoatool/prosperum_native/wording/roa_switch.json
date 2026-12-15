@@ -1,0 +1,149 @@
+{
+  "title": "Record of Advice - Investment Switch",
+  "version": "1.0",
+  "status": "Prosperum's 2026 'Sales and Purchases' ROA (Family B) with the FIXes in Prosperum Template Specs/roa_spec.md section 3 applied; reason/consequence/alternative banks are switched by rule (calc_switch.derive), never printed whole. Shared sections come from roa_no_change.json groups. Awaiting Prosperum / Banyan approval before client use.",
+  "source": "roa_spec.md section 3 (9 Family B ROAs, 2025-26)",
+  "switches": {
+    "automatic (calc_switch.derive)": "SharesTraded, NoSharesTraded, ManagedFundsTraded, CashReduced, CashWasOverweight, Realigned, CurrentOutsideThreshold, AnySales, MoreGrowthRisk, TermOrCreditProduct, PrivateCredit, CostChange, CapitalGains (cgt_total given and non-zero), Joint",
+    "Pension": "the account is in pension phase AND the sales raise cash for pension payments",
+    "PerformanceSale": "holdings are sold because of their performance (name them in PerformanceHoldings)",
+    "ProductReplacement": "a managed fund or super interest is disposed of and another acquired (s947D): full replacement table T_ProductReplacement required",
+    "Pearl": "client holds or is recommended a Pearl product/platform",
+    "HasOngoingFee": "client pays an ongoing advice fee"
+  },
+  "switch_defaults": {"Pension": false, "PerformanceSale": false, "ProductReplacement": false},
+  "codes": {
+    "SpecificReason": "REQUIRED: client-specific reason linked to their objective (s961B/s961G)",
+    "SpecificAlternative": "REQUIRED: one client-specific alternative considered and why rejected",
+    "BrokerageEstimate": "estimated brokerage on share/ETF trades (SharesTraded)",
+    "GrowthAmount": "amount moved from cash into growth assets (MoreGrowthRisk)",
+    "TermProduct": "term deposit / fixed-term product name and term (TermOrCreditProduct)",
+    "PerformanceHoldings": "holdings sold for performance (PerformanceSale)",
+    "tables": "T_CapitalGains (CapitalGains), T_BuySellSpread (ManagedFundsTraded), T_PdsLinks (always: products acquired), T_ProductReplacement (ProductReplacement)",
+    "plus": "every code in roa_no_change.json's cover / title page / disclosures"
+  },
+  "blocks": [
+    {"t": "use", "from": "roa_no_change", "id": "cover"},
+    {"t": "use", "from": "roa_no_change", "id": "title_page"},
+
+    {"t": "h1", "text": "Proposed Portfolio Recommendations"},
+    {"t": "p", "text": "After considering your current financial position, investment profile and financial objectives, as well as the current economic environment, we recommend that your funds be invested in the following manner:"},
+    {"t": "h2", "text": "Sales and Purchases"},
+    {"t": "h3", "text": "Sales"},
+    {"t": "slot", "name": "Sales"},
+    {"t": "h3", "text": "Purchases"},
+    {"t": "slot", "name": "Purchases"},
+    {"t": "h2", "text": "Proposed Portfolio"},
+    {"t": "slot", "name": "ProposedPortfolio"},
+
+    {"t": "h3", "text": "Consequences"},
+    {"t": "if", "when": "CapitalGains", "blocks": [
+      {"t": "bullets", "items": ["You may incur capital gains of {{CgtTotal}} on the recommended sales of your current investments. A detailed breakdown is shown below."]}
+    ]},
+    {"t": "if", "when": "SharesTraded", "blocks": [
+      {"t": "bullets", "items": ["You may incur transaction costs on the recommended sales and purchases."]}
+    ]},
+    {"t": "if", "when": "ManagedFundsTraded", "blocks": [
+      {"t": "bullets", "items": ["You will incur a buy sell spread on the recommended sales and purchases of managed funds."]}
+    ]},
+    {"t": "if", "when": "CostChange", "blocks": [
+      {"t": "bullets", "items": ["Your ongoing portfolio management costs are expected to {{CostDirection}} as a result of the recommended sales and purchases (from about {{CurrentManagementCosts}} to {{ProposedManagementCostsTotal}} a year)."]}
+    ]},
+    {"t": "if", "when": "MoreGrowthRisk", "blocks": [
+      {"t": "bullets", "items": ["Moving {{GrowthAmount}} from cash into growth investments means this money is no longer capital-guaranteed and you will be taking on more investment risk."]}
+    ]},
+    {"t": "if", "when": "TermOrCreditProduct", "blocks": [
+      {"t": "bullets", "items": ["{{TermProduct}} is invested for a fixed term. Early access may not be available or may incur a break cost or reduced return."]}
+    ]},
+    {"t": "if", "when": "PrivateCredit", "blocks": [
+      {"t": "bullets", "items": ["Private credit investments are not bank deposits and are not covered by the Government's Financial Claims Scheme. Returns are not guaranteed and capital can be lost if borrowers default."]}
+    ]},
+    {"t": "if", "when": "AnySales", "blocks": [
+      {"t": "bullets", "items": ["If we buy and sell assets, you may be out of the market. Markets may move, and you may end up buying the investments at a higher price than the day we sold out."]}
+    ]},
+    {"t": "bullets", "items": ["Please refer to the disclosure section further below for full details."]},
+    {"t": "if", "when": "CapitalGains", "blocks": [
+      {"t": "p", "text": "Capital Gain/Loss", "bold": true},
+      {"t": "p", "text": "We estimate you will realise the following capital gain/loss:"},
+      {"t": "slot", "name": "T_CapitalGains"}
+    ]},
+
+    {"t": "h2", "text": "Your Proposed Asset Allocation"},
+    {"t": "slot", "name": "ProposedAllocation"},
+    {"t": "break"},
+
+    {"t": "h1", "text": "Reasons for My Recommendation"},
+    {"t": "p", "text": "I believe the advice is appropriate to you as follows:"},
+    {"t": "bullets", "items": ["{{SpecificReason}}"]},
+    {"t": "if", "when": "CashReduced", "blocks": [{"t": "bullets", "items": ["We have reduced your current overweight domestic cash allocation."]}]},
+    {"t": "if", "when": "Realigned", "blocks": [{"t": "bullets", "items": ["The recommended holdings will realign your portfolio closer with your investment strategy and asset allocation outlined in your latest Statement of Advice."]}]},
+    {"t": "if", "when": "Pension", "blocks": [{"t": "bullets", "items": ["The recommended investment sales will help meet your ongoing pension payments."]}]},
+    {"t": "bullets", "items": ["I consider that the recommendations are appropriate for your overall portfolio. Your personal circumstances have not materially changed since your most recent Statement of Advice."]},
+
+    {"t": "use", "from": "roa_no_change", "id": "things_to_consider"},
+    {"t": "p", "text": "Please refer to the ‘Replacement Product Information’ below for other consequences and considerations of implementing the advice which you should consider before making any decision."},
+
+    {"t": "h3", "text": "Alternative Strategies Considered"},
+    {"t": "p", "text": "In formulating our recommendations, we also considered the following alternative strategies:"},
+    {"t": "bullets", "items": ["{{SpecificAlternative}}"]},
+    {"t": "if", "when": "CashWasOverweight", "blocks": [{"t": "bullets", "items": ["Retaining your overweight cash position. This alternative was rejected due to your current overweight domestic cash allocation. The recommended purchases will realign your portfolio closer with your investment strategy."]}]},
+    {"t": "if", "when": "CurrentOutsideThreshold", "blocks": [{"t": "bullets", "items": ["Retaining your current investment portfolio for the medium to long term. This alternative was rejected as your portfolio has materially deviated away from your recommended asset allocation and risk profile. The recommended purchases will realign your portfolio closer with your investment strategy."]}]},
+    {"t": "if", "when": "PerformanceSale", "blocks": [{"t": "bullets", "items": ["Retaining {{PerformanceHoldings}} for the medium to long term. This alternative was rejected due to the recent performance of the investments recommended for sale. We believe there are greater opportunities in the medium to long term by purchasing the recommended investments."]}]},
+
+    {"t": "h3", "text": "Replacement Product Information"},
+    {"t": "p", "text": "We have recommended the securities or managed fund changes outlined in the ‘Sales and Purchases’ section of this document. Please refer to ‘Reasons for My Recommendation’ for the likely benefits of these recommendations."},
+    {"t": "if", "when": "ProductReplacement", "blocks": [
+      {"t": "p", "text": "Because we have recommended that you dispose of an existing product and acquire another, the table below compares the costs of your existing and recommended products, together with any benefits you may lose and other significant consequences of the switch."},
+      {"t": "slot", "name": "T_ProductReplacement"}
+    ]},
+    {"t": "use", "from": "roa_no_change", "id": "further_information"},
+
+    {"t": "use", "from": "roa_no_change", "id": "disclosures_main"},
+    {"t": "h3", "text": "Transaction Costs and Brokerage"},
+    {"t": "if", "when": "SharesTraded", "blocks": [{"t": "p", "text": "You will incur estimated brokerage of {{BrokerageEstimate}} on the recommended share and ETF transactions."}]},
+    {"t": "if", "when": "NoSharesTraded", "blocks": [{"t": "p", "text": "Since there are no transactions involving shares or ETFs, there will be no transaction costs or brokerage."}]},
+    {"t": "use", "from": "roa_no_change", "id": "preparation_fee"},
+    {"t": "use", "from": "roa_no_change", "id": "notes"},
+    {"t": "if", "when": "ManagedFundsTraded", "blocks": [
+      {"t": "p", "text": "You may also incur a buy/sell spread on the purchase or disposal of managed funds, which represents the costs of purchase or redemption to the fund manager. Buy/sell spreads do not apply to shares or ETFs. Buy/sell spreads range from 0% to 2.50% and are built into the unit price of the fund. For example, on a $10,000 managed fund this is up to $250."},
+      {"t": "slot", "name": "T_BuySellSpread"}
+    ]},
+    {"t": "unless", "when": "ManagedFundsTraded", "blocks": [
+      {"t": "p", "text": "Since there are no transactions involving non-cash managed funds, there will be no buy/sell spread costs."}
+    ]},
+    {"t": "p", "text": "Management costs of your portfolio after the recommended changes:"},
+    {"t": "slot", "name": "ProposedManagementCosts"},
+    {"t": "small", "text": "* Note that the Management Costs (MCs) also include performance fees."},
+
+    {"t": "h1", "text": "Product Disclosure Statements (PDS) for Product Recommendations"},
+    {"t": "p", "text": "A PDS is a document or a set of documents that contain detailed information about a financial product, such as any significant benefits, risks, fees and other costs, and application. The following table shows the products recommended to you and their corresponding PDS."},
+    {"t": "slot", "name": "T_PdsLinks"},
+    {"t": "break"},
+
+    {"t": "h1", "text": "Authority to Proceed"},
+    {"t": "p", "text": "{{PreparedFor}}"},
+    {"t": "lines", "text": "{{AddresseeBlock}}"},
+    {"t": "unless", "when": "Joint", "blocks": [
+      {"t": "p", "text": "I have read and understood this Record of Advice prepared by my adviser and dated {{DocDate}}, including the disclosure of fees and commission associated with the implementation and ongoing management of the recommendations."},
+      {"t": "p", "text": "I confirm that the information provided by me and restated in this Record of Advice accurately summarises my current personal and financial position and my needs and objectives. I understand that if any of this information is incomplete or inaccurate then the advice may not be appropriate to my circumstances."},
+      {"t": "p", "text": "I understand that the recommendations in this Record of Advice have been prepared for my sole use and are current for a period of 60 days from the date of the Record of Advice. I acknowledge that after this time I should not implement the recommendations without further review from my adviser to ensure they remain appropriate."},
+      {"t": "p", "text": "I have received your Financial Services Guide and understood the contents."},
+      {"t": "p", "text": "I have received Product Disclosure Statements for all products recommended within this Record of Advice and any ‘Additional Information’ listed in this Record of Advice (where applicable)."},
+      {"t": "p", "text": "☐ I accept the recommendations offered in this document and authorise {{AdviserName}} to implement all recommendations."},
+      {"t": "p", "text": "☐ I agree to proceed as varied below. I understand that by choosing to implement a variation to the advice I risk making a financial decision that may be inappropriate to my needs."}
+    ]},
+    {"t": "if", "when": "Joint", "blocks": [
+      {"t": "p", "text": "We have read and understood this Record of Advice prepared by our adviser and dated {{DocDate}}, including the disclosure of fees and commission associated with the implementation and ongoing management of the recommendations."},
+      {"t": "p", "text": "We confirm that the information provided by us and restated in this Record of Advice accurately summarises our current personal and financial position and our needs and objectives. We understand that if any of this information is incomplete or inaccurate then the advice may not be appropriate to our circumstances."},
+      {"t": "p", "text": "We understand that the recommendations in this Record of Advice have been prepared for our sole use and are current for a period of 60 days from the date of the Record of Advice. We acknowledge that after this time we should not implement the recommendations without further review from our adviser to ensure they remain appropriate."},
+      {"t": "p", "text": "We have received your Financial Services Guide and understood the contents."},
+      {"t": "p", "text": "We have received Product Disclosure Statements for all products recommended within this Record of Advice and any ‘Additional Information’ listed in this Record of Advice (where applicable)."},
+      {"t": "p", "text": "☐ We accept the recommendations offered in this document and authorise {{AdviserName}} to implement all recommendations."},
+      {"t": "p", "text": "☐ We agree to proceed as varied below. We understand that by choosing to implement a variation to the advice we risk making a financial decision that may be inappropriate to our needs."}
+    ]},
+    {"t": "p", "text": "____________________________________________________________________________"},
+    {"t": "p", "text": "____________________________________________________________________________"},
+    {"t": "p", "text": "____________________________________________________________________________"},
+    {"t": "slot", "name": "Signatures"}
+  ]
+}

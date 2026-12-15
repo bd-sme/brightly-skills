@@ -1,0 +1,72 @@
+{
+  "title": "Ongoing Fee Arrangement - Renewal and Consent to Deduct Fees",
+  "version": "1.0",
+  "status": "Prosperum's 2026 'OFA' letter (one master; the drifting 'Fee_Consent_Template' version is retired) with the FIXes and legal-gap fixes G1-G7 in Prosperum Template Specs/ofa_feeconsent_spec.md applied. Banyan compliance to confirm the legal references and the fee-recipient wording before client use.",
+  "source": "ofa_feeconsent_spec.md sections 2-3 (14 letters, 2026)",
+  "switches": {
+    "Joint": "automatic: two signatories -> We/our, two signature columns",
+    "FeeEstimates": "automatic: any percentage-of-balance fee -> estimate note",
+    "AdditionalServices": "the client receives services beyond the standard two (list them in AdditionalServicesList, one per line)"
+  },
+  "switch_defaults": {"AdditionalServices": false},
+  "codes": {
+    "DocDate": "letter date (YYYY-MM-DD); must be on or before the renewal deadline (checked)",
+    "AddresseeBlock": "formal addressee and postal address, one item per line; same name order as the signatories",
+    "Salutation": "preferred first names joined with ' and '",
+    "PlatformIssuers": "the product issuer(s) that will deduct the fee, e.g. 'BT Funds Management Limited'",
+    "BalanceDate": "date of the balances behind percentage-fee estimates (FeeEstimates)",
+    "GstStatement": "e.g. 'All fees shown include GST.' (practice to confirm)",
+    "AdditionalServicesList": "one service per line (AdditionalServices)",
+    "ofa (data)": "anniversary_date, signatories [{name: 'Mr Alan Sampleton', table_name: 'Alan Sampleton'}], fees [...]"
+  },
+  "blocks": [
+    {"t": "p", "text": "{{DocDate}}"},
+    {"t": "lines", "text": "{{AddresseeBlock}}"},
+    {"t": "p", "text": "Dear {{Salutation}},"},
+
+    {"t": "h1", "text": "Consent to renew your ongoing fee arrangement and deduct fees from your account"},
+    {"t": "p", "text": "We are required to obtain your written consent to renew your ongoing fee arrangement, which includes consent for us to deduct the fees payable for our ongoing services for the 12 months from {{AnniversaryDate}} to {{PeriodEndDate}}."},
+    {"t": "p", "text": "You can terminate this ongoing fee arrangement at any time by notifying us by email, by phone or in writing, using the contact details below. If you terminate the arrangement, no further fees will be charged to you, and no further services will be provided by us."},
+
+    {"t": "h2", "text": "What fees are payable under my ongoing fee arrangement?"},
+    {"t": "p", "text": "The following ongoing fees will be payable to cover the services you are entitled to receive under the ongoing fee arrangement:"},
+    {"t": "slot", "name": "OfaFees"},
+    {"t": "if", "when": "FeeEstimates", "blocks": [
+      {"t": "small", "text": "* Where a fee is shown as a percentage of balance, the dollar amounts are an estimate based on the account balance at {{BalanceDate}}. The actual fee is calculated by applying the agreed percentage to your balance at the time each deduction is processed, so it will change as your balance changes."}
+    ]},
+    {"t": "small", "text": "{{GstStatement}}"},
+
+    {"t": "h2", "text": "What services am I entitled to receive under the ongoing fee arrangement?"},
+    {"t": "p", "text": "The services you are entitled to receive are:"},
+    {"t": "h3", "text": "Review Your Financial Plan"},
+    {"t": "p", "text": "We will review your plan, strategy, and investment portfolio on an annual basis. As part of this review, we will re-assess your personal circumstances, risk profile, needs and objectives."},
+    {"t": "p", "text": "If we recommend a significant change or there is a significant change to your personal circumstances, needs or objectives, we will provide you with a Statement of Advice (SoA) explaining the changes and our recommendations."},
+    {"t": "h3", "text": "Access"},
+    {"t": "p", "text": "You can contact us at any time if your circumstances have changed and, if you would like us to review these changes, we will do so."},
+    {"t": "p", "text": "Where you have queries or concerns, please contact us via telephone during business hours or email us at any time."},
+    {"t": "if", "when": "AdditionalServices", "blocks": [
+      {"t": "h3", "text": "Other services"},
+      {"t": "lines", "text": "{{AdditionalServicesList}}"}
+    ]},
+
+    {"t": "h2", "text": "Who is my financial adviser under this agreement?"},
+    {"t": "p", "text": "Your financial adviser is:"},
+    {"t": "p", "text": "{{AdviserName}}, ASIC Adviser Number {{AdviserARN}}", "bold": true},
+    {"t": "p", "text": "{{PracticeName}} (ABN {{PracticeABN}})"},
+    {"t": "p", "text": "Telephone: {{PracticePhone}}"},
+    {"t": "p", "text": "Email: {{AdviserEmail}}"},
+    {"t": "p", "text": "{{ARRelationship}} {{LicenseeName}}, AFSL No: {{AFSL}}"},
+    {"t": "p", "text": "Your ongoing fees are collected by {{LicenseeName}}, which distributes them in full to {{PracticeShortName}}."},
+
+    {"t": "h2", "text": "How long will my consent last?"},
+    {"t": "p", "text": "If you choose not to provide your consent to renew the ongoing fee arrangement, no further fees will be charged, or services provided, after {{RenewalDeadline}}."},
+    {"t": "p", "text": "If you do renew the ongoing fee arrangement, your next anniversary day will be {{NextAnniversaryDate}} and your consent will expire on {{NextRenewalDeadline}}. We will contact you before then with instructions about how you can renew your ongoing fee arrangement."},
+
+    {"t": "h2", "text": "Your consent to deduct fees from your account"},
+    {"t": "p", "text": "{{IorWe}} consent to the renewal of {{MyOrOur}} ongoing fee arrangement and to the payment of the ongoing advice fees set out above, and authorise {{PlatformIssuers}} to deduct these fees from the account(s) listed, for the period up to {{NextRenewalDeadline}}."},
+    {"t": "slot", "name": "Signatures"},
+    {"t": "p", "text": "You may withdraw your consent to the deduction of fees at any time by notifying us, or by notifying {{PlatformIssuers}} directly."},
+    {"t": "small", "text": "{{PracticeName}} ABN {{PracticeABN}} · {{PracticeAddress}} · Postal: {{PracticePostalAddress}} · {{PracticePhone}} · {{ARRelationship}} {{LicenseeName}} AFSL {{AFSL}}"},
+    {"t": "small", "text": "Office use: signed consent received on ____ / ____ / ________"}
+  ]
+}

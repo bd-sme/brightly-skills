@@ -1,0 +1,60 @@
+{
+  "_comment": "Mirrors the 'Documents to request' lists in https://gbxcaillin.github.io/scope/ (lean lists, 2026-11-20). 'types' are the document types read_docs.py classifies; 'per_partner' means one is needed for each partner; 'aliases' are earlier wordings of the same request, so scope PDFs made before a wording change still match. Everything else a module needs is asked on the follow-up call ('Cover in the follow-up call' in the scope tool) and recorded as client-stated. Keep in sync with the scope tool.",
+  "_principle": "Ask for a document only when a figure drives the recommendation and the client can't reasonably tell us. Everything else is a question.",
+  "modules": {
+    "About the client": {
+      "docs": [],
+      "_note": "No documents by default: income and employment come from the fact finder and the statements. Payslips or a notice of assessment only if the licensee's file standard asks for income evidence, or Tax planning is in scope."
+    },
+    "Super and insurance": {
+      "docs": [],
+      "_note": "The scope tool has no document list for this module (always in scope). These are read when present and reported as extras.",
+      "extras": ["super_statement", "insurance_statement"]
+    },
+    "Cash flow and budgeting": {
+      "docs": [
+        {"text": "3 months of statements for your main everyday account (the one your pay goes into)",
+         "aliases": ["3 months of statements for every bank and credit card account"],
+         "types": ["bank_statement", "credit_card", "offset_account"], "min_months": 3, "coverage": "main"},
+        {"text": "Any budget already kept", "types": ["budget"], "optional": true},
+        {"text": "Centrelink income statement, if receiving payments", "types": ["centrelink"], "optional": true}
+      ]
+    },
+    "Mortgage and debt": {
+      "docs": [
+        {"text": "Latest statement for each loan (a banking app screenshot is fine)",
+         "aliases": ["Latest statement for each loan"], "types": ["home_loan"]}
+      ]
+    },
+    "Investment property": {
+      "docs": [
+        {"text": "Latest statement for each investment loan", "aliases": ["Loan statements"], "types": ["home_loan"]},
+        {"text": "Property manager annual summary or rental statements", "types": ["rental_statement"]}
+      ]
+    },
+    "Investments outside super": {
+      "docs": [
+        {"text": "Holdings statement (or app screenshot) from each platform or broker",
+         "aliases": ["Holdings statements from each platform or broker"], "types": ["holdings_statement"]}
+      ]
+    },
+    "Tax planning": {
+      "docs": [
+        {"text": "Latest notice of assessment, each partner",
+         "aliases": ["Tax returns and notices of assessment, last 2 years, both partners"],
+         "types": ["noa", "tax_return"], "per_partner": true},
+        {"text": "Carry-forward contribution figures from myGov (a screenshot is fine)",
+         "aliases": ["Carry-forward contribution figures from myGov"], "types": ["carry_forward"]}
+      ]
+    },
+    "Education funding": {
+      "docs": []
+    },
+    "Wider estate planning": {
+      "docs": [
+        {"text": "Current wills, if you have them", "aliases": ["Current wills and powers of attorney"],
+         "types": ["will_poa"], "optional": true}
+      ]
+    }
+  }
+}

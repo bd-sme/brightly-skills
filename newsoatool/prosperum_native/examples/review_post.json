@@ -1,0 +1,1117 @@
+{
+ "_note": "Fictional client for tests and as a model for Brightly. No real client data. Same Sampleton household and holdings as examples/roa_no_change.json.",
+ "document": "review_post",
+ "AdviserName": "Scott Brouwer",
+ "DocDate": "2026-11-12",
+ "AddresseeBlock": "Mr Alan Sampleton and Mrs Beth Sampleton\n12 Example Street\nSANDRINGHAM VIC 3191",
+ "Salutation": "Alan and Beth",
+ "PreparedFor": "Mr Alan Sampleton and Mrs Beth Sampleton",
+ "SituationNames": "Alan and Beth Sampleton",
+ "Client2FirstName": "Beth",
+ "SmsfName": "Sampleton Super Fund",
+ "Entity1Name": "Sampleton Super Fund",
+ "PeriodEndDate": "2026-09-30",
+ "ValuationDate": "2026-10-28",
+ "switches": {
+  "HasSmsf": true,
+  "Entity1": true,
+  "Entity1Smsf": true,
+  "ManagedPortfolio": true,
+  "HasTrades": true,
+  "AdviceDocumentIssued": true,
+  "OsaRequired": true
+ },
+ "portfolio": [
+  {
+   "entity": "Alan and Beth Sampleton (Joint)",
+   "accounts": [
+    {
+     "name": "Bank cash account (ending 2290)",
+     "holdings": [
+      {
+       "name": "Cash Management Account (DO NOT USE)",
+       "class": "Domestic Cash",
+       "value": 40000
+      }
+     ]
+    },
+    {
+     "name": "Pearl Wealth (ending 7731)",
+     "holdings": [
+      {
+       "name": "Platform Cash",
+       "class": "Domestic Cash",
+       "value": 6000,
+       "mc_pct": 0
+      },
+      {
+       "name": "Pearl X Balanced Model",
+       "class": "Domestic Equity",
+       "value": 180000,
+       "mc_pct": 0.55
+      },
+      {
+       "name": "Global Equity ETF",
+       "class": "International Equity",
+       "value": 90000,
+       "mc_pct": 0.18
+      },
+      {
+       "name": "Australian Bond Fund",
+       "class": "Domestic Fixed Interest",
+       "value": 120000,
+       "mc_pct": 0.35
+      },
+      {
+       "name": "N/A",
+       "class": "Domestic Cash",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entity": "Sampleton Super Fund",
+   "accounts": [
+    {
+     "name": "SMSF Wrap (ending 4410)",
+     "holdings": [
+      {
+       "name": "Term Deposit 12 months",
+       "class": "Domestic Cash",
+       "value": 210000,
+       "mc_pct": 0
+      },
+      {
+       "name": "Australian Shares Fund",
+       "class": "Domestic Equity",
+       "value": 60000,
+       "mc_pct": 0.85
+      },
+      {
+       "name": "International Shares Fund",
+       "class": "International Equity",
+       "value": 30000,
+       "mc_pct": 0.95
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "allocation": {
+  "profile_name": "Balanced",
+  "profile": {
+   "Domestic Cash": 5,
+   "Domestic Fixed Interest": 35,
+   "Domestic Equity": 30,
+   "Domestic Property": 5,
+   "International Equity": 25
+  },
+  "ranges": {
+   "Domestic Cash": [
+    0.0,
+    40.0
+   ],
+   "Domestic Fixed Interest": [
+    20.0,
+    60.0
+   ],
+   "Domestic Equity": [
+    10.0,
+    70.0
+   ],
+   "Domestic Property": [
+    0.0,
+    10.0
+   ],
+   "International Equity": [
+    10.0,
+    60.0
+   ]
+  },
+  "growth_threshold": 5
+ },
+ "tables": {
+  "PersonalDetails": {
+   "head": [
+    "Description",
+    "Alan",
+    "Beth"
+   ],
+   "rows": [
+    [
+     "Age",
+     "66",
+     "63"
+    ],
+    [
+     "Date of birth",
+     "14/03/1960",
+     "22/07/1963"
+    ],
+    [
+     "Marital status",
+     "Married",
+     "Married"
+    ],
+    [
+     "Australian Tax Resident",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Preferred Contact",
+     "0400 000 001, alan@example.com",
+     "0400 000 002, beth@example.com"
+    ],
+    [
+     "Preferred Address",
+     "12 Example Street, Sandringham VIC 3191",
+     "12 Example Street, Sandringham VIC 3191"
+    ],
+    [
+     "Employment",
+     "",
+     ""
+    ],
+    [
+     "Job Title",
+     "Retired",
+     "Practice Manager"
+    ],
+    [
+     "Employment Status",
+     "Retired",
+     "Employed part time"
+    ],
+    [
+     "Health",
+     "",
+     ""
+    ],
+    [
+     "Current state of health",
+     "Good",
+     "Good"
+    ],
+    [
+     "Smoker?",
+     "No",
+     "No"
+    ],
+    [
+     "Private health insurance",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Estate Planning",
+     "",
+     ""
+    ],
+    [
+     "Do you have a Will?",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Enduring Power of Attorney?",
+     "Yes",
+     "No"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "group1",
+    "row",
+    "row",
+    "group1",
+    "row",
+    "row",
+    "row",
+    "group1",
+    "row",
+    "row"
+   ]
+  },
+  "Dependants": {
+   "head": [
+    "Name",
+    "Date of birth",
+    "Dependent until age"
+   ],
+   "rows": [],
+   "empty": "You have no children/dependants or do not wish to include them."
+  },
+  "Income": {
+   "head": [
+    "Income",
+    "Owner",
+    "Amount (p.a.)"
+   ],
+   "rows": [
+    [
+     "Salary ($1,730.77 fortnightly)",
+     "Beth",
+     "$45,000"
+    ],
+    [
+     "Account-based pension ($750.00 monthly)",
+     "Alan",
+     "$9,000"
+    ],
+    [
+     "Investment income",
+     "Joint",
+     "$6,000"
+    ],
+    [
+     "Total income (per annum)",
+     "",
+     "$60,000"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Expenditure": {
+   "head": [
+    "Expense",
+    "Owner",
+    "Amount (p.a.)"
+   ],
+   "rows": [
+    [
+     "Living expenses",
+     "Joint",
+     "$62,000"
+    ],
+    [
+     "Home and contents insurance",
+     "Joint",
+     "$2,400"
+    ],
+    [
+     "Life insurance premium",
+     "Beth",
+     "$1,145"
+    ],
+    [
+     "Total expenses (per annum)",
+     "",
+     "$65,545"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "LifestyleAssets": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Home",
+     "Joint",
+     "$1,450,000"
+    ],
+    [
+     "Home contents",
+     "Joint",
+     "$50,000"
+    ],
+    [
+     "Motor vehicle",
+     "Joint",
+     "$30,000"
+    ],
+    [
+     "Total",
+     "",
+     "$1,530,000"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "InvestmentAssets": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Pearl Wealth (ending 7731)",
+     "Joint",
+     "$396,000"
+    ],
+    [
+     "Bank cash account (ending 2290)",
+     "Joint",
+     "$40,000"
+    ],
+    [
+     "Total",
+     "",
+     "$436,000"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Liabilities": {
+   "head": [
+    "Description",
+    "Details",
+    "Owner",
+    "Outstanding"
+   ],
+   "rows": [],
+   "empty": "You do not have any liabilities."
+  },
+  "Super": {
+   "head": [
+    "Description",
+    "Insurance",
+    "Beneficiaries",
+    "Current Balance"
+   ],
+   "rows": [],
+   "empty": "You have no superannuation funds outside your self-managed superannuation fund."
+  },
+  "Pensions": {
+   "head": [
+    "Description",
+    "Type",
+    "Beneficiaries",
+    "Current Balance"
+   ],
+   "rows": [],
+   "empty": "You have no pension funds outside your self-managed superannuation fund."
+  },
+  "Insurance": {
+   "head": [
+    "Cover",
+    "Type",
+    "Sub-Type",
+    "Life Insured",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Beth Sampleton",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "TAL - Accelerated Protection (ending 4821)",
+     "",
+     "",
+     "",
+     "$95.40 Monthly, stepped"
+    ],
+    [
+     "Life",
+     "Death",
+     "–",
+     "Beth Sampleton",
+     "$250,000"
+    ]
+   ],
+   "kinds": [
+    "group1",
+    "group2",
+    "row"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Entity1Details": {
+   "head": [
+    "Description",
+    "Details"
+   ],
+   "rows": [
+    [
+     "Name of Fund",
+     "Sampleton Super Fund"
+    ],
+    [
+     "Type of Fund",
+     "Self-managed superannuation fund"
+    ],
+    [
+     "ABN",
+     "11 222 333 444"
+    ],
+    [
+     "Trustee(s)",
+     "Sampleton Nominees Pty Ltd (corporate trustee)"
+    ],
+    [
+     "Director(s)",
+     "Alan Sampleton, Beth Sampleton"
+    ],
+    [
+     "Complying status",
+     "Complying"
+    ],
+    [
+     "Date of Trust Deed",
+     "01 July 2012"
+    ],
+    [
+     "Location of Deed",
+     "Prosperum Wealth office"
+    ]
+   ]
+  },
+  "Entity1Members": {
+   "head": [
+    "Member Name",
+    "Interest",
+    "Balance"
+   ],
+   "rows": [
+    [
+     "Alan Sampleton",
+     "Account-based pension",
+     "$180,000"
+    ],
+    [
+     "Beth Sampleton",
+     "Accumulation",
+     "$120,000"
+    ],
+    [
+     "Total",
+     "",
+     "$300,000"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Entity1Income": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Employer contributions (Beth)",
+     "Sampleton Super Fund",
+     "$5,175"
+    ],
+    [
+     "Investment income",
+     "Sampleton Super Fund",
+     "$9,000"
+    ],
+    [
+     "Total",
+     "",
+     "$14,175"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Entity1Expenditure": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Pension payments (Alan)",
+     "Sampleton Super Fund",
+     "$9,000"
+    ],
+    [
+     "Administration and audit",
+     "Sampleton Super Fund",
+     "$3,500"
+    ],
+    [
+     "Total",
+     "",
+     "$12,500"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Entity1LifestyleAssets": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [],
+   "empty": "You do not have any lifestyle assets under Sampleton Super Fund."
+  },
+  "Entity1InvestmentAssets": {
+   "head": [
+    "Description",
+    "Owner",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "SMSF Wrap (ending 4410)",
+     "Sampleton Super Fund",
+     "$300,000"
+    ],
+    [
+     "Total",
+     "",
+     "$300,000"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "total"
+   ],
+   "aligns": [
+    "left",
+    "left",
+    "right"
+   ]
+  },
+  "Entity1Liabilities": {
+   "head": [
+    "Description",
+    "Details",
+    "Owner",
+    "Outstanding"
+   ],
+   "rows": [],
+   "empty": "You do not have any liabilities under Sampleton Super Fund."
+  },
+  "Entity1Insurance": {
+   "head": [
+    "Cover",
+    "Type",
+    "Sub-Type",
+    "Life Insured",
+    "Amount"
+   ],
+   "rows": [],
+   "empty": "You have no insurance policies under Sampleton Super Fund."
+  },
+  "Objectives": {
+   "head": [
+    "Timeframe",
+    "Objective",
+    "Progress"
+   ],
+   "rows": [
+    [
+     "Short Term",
+     "Keep $40,000 in cash for emergencies and planned travel.",
+     "On Track"
+    ],
+    [
+     "Medium Term",
+     "Withdraw a $100,000 lump sum from your super fund in early 2027 to renovate your home.",
+     "On Track"
+    ],
+    [
+     "Long Term",
+     "Fund a comfortable retirement income of $70,000 a year once Beth retires.",
+     "Partially met"
+    ]
+   ]
+  },
+  "PortfolioSummary": {
+   "head": [
+    "Entity",
+    "Portfolio Balance",
+    "Income & Growth",
+    "12-Month Return*"
+   ],
+   "rows": [
+    [
+     "Alan and Beth Sampleton (Joint)",
+     "$436,000.00",
+     "$45,000.00",
+     "11.36%"
+    ],
+    [
+     "Sampleton Super Fund",
+     "$300,000.00",
+     "$23,325.00",
+     "8.16%"
+    ],
+    [
+     "Grand Total",
+     "$736,000.00",
+     "$68,325.00",
+     "10.02%"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "grand"
+   ],
+   "aligns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "PortfolioMovement": {
+   "head": [
+    "Movement in Funds",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Portfolio Opening Balance",
+     "$682,000.00"
+    ],
+    [
+     "Additions",
+     "$5,175.00"
+    ],
+    [
+     "Withdrawals",
+     "$(9,000.00)"
+    ],
+    [
+     "Fees and Taxes",
+     "$(4,500.00)"
+    ],
+    [
+     "Reinvested Income",
+     "$14,000.00"
+    ],
+    [
+     "Growth",
+     "$48,325.00"
+    ],
+    [
+     "Portfolio Closing Balance",
+     "$736,000.00"
+    ],
+    [
+     "Total Income Received",
+     "$6,000.00"
+    ],
+    [
+     "Period Internal Rate of Return (After Fees)",
+     "10.02%"
+    ],
+    [
+     "Annualised Internal Rate of Return (After Fees)",
+     "10.02%"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "total",
+    "row",
+    "row",
+    "row"
+   ],
+   "aligns": [
+    "left",
+    "right"
+   ]
+  },
+  "EntityPerformance": {
+   "head": [
+    "Entity",
+    "Portfolio Value",
+    "12-Month Return"
+   ],
+   "rows": [
+    [
+     "Alan and Beth Sampleton (Joint)",
+     "$436,000.00",
+     "11.36%"
+    ],
+    [
+     "Sampleton Super Fund",
+     "$300,000.00",
+     "8.16%"
+    ],
+    [
+     "Grand Total",
+     "$736,000.00",
+     "10.02%"
+    ]
+   ],
+   "kinds": [
+    "row",
+    "row",
+    "grand"
+   ],
+   "aligns": [
+    "left",
+    "right",
+    "right"
+   ]
+  },
+  "Performance": {
+   "head": [
+    "Investment",
+    "Market Value At Start",
+    "Market Value At End",
+    "Income and Growth",
+    "12 Month Return"
+   ],
+   "rows": [
+    [
+     "Alan and Beth Sampleton (Joint)",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Bank cash account (ending 2290)",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Cash Management Account",
+     "$35,000.00",
+     "$40,000.00",
+     "$1,500.00",
+     "4.20%"
+    ],
+    [
+     "Subtotal",
+     "$35,000.00",
+     "$40,000.00",
+     "$1,500.00",
+     "4.20%"
+    ],
+    [
+     "Pearl Wealth (ending 7731)",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Platform Cash",
+     "$8,000.00",
+     "$6,000.00",
+     "$300.00",
+     "3.80%"
+    ],
+    [
+     "Pearl X Balanced Model",
+     "$160,000.00",
+     "$180,000.00",
+     "$24,200.00",
+     "15.13%"
+    ],
+    [
+     "Global Equity ETF",
+     "$78,000.00",
+     "$90,000.00",
+     "$13,500.00",
+     "17.31%"
+    ],
+    [
+     "Australian Bond Fund",
+     "$115,000.00",
+     "$120,000.00",
+     "$5,500.00",
+     "4.78%"
+    ],
+    [
+     "Subtotal",
+     "$361,000.00",
+     "$396,000.00",
+     "$43,500.00",
+     "12.05%"
+    ],
+    [
+     "Total for Alan and Beth Sampleton (Joint)",
+     "$396,000.00",
+     "$436,000.00",
+     "$45,000.00",
+     "11.36%"
+    ],
+    [
+     "Sampleton Super Fund",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SMSF Wrap (ending 4410)",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Term Deposit 12 months",
+     "$205,000.00",
+     "$210,000.00",
+     "$9,325.00",
+     "4.55%"
+    ],
+    [
+     "Australian Shares Fund",
+     "$55,000.00",
+     "$60,000.00",
+     "$8,500.00",
+     "15.45%"
+    ],
+    [
+     "International Shares Fund",
+     "$26,000.00",
+     "$30,000.00",
+     "$5,500.00",
+     "21.15%"
+    ],
+    [
+     "Subtotal",
+     "$286,000.00",
+     "$300,000.00",
+     "$23,325.00",
+     "8.16%"
+    ],
+    [
+     "Total for Sampleton Super Fund",
+     "$286,000.00",
+     "$300,000.00",
+     "$23,325.00",
+     "8.16%"
+    ],
+    [
+     "Grand Total",
+     "$682,000.00",
+     "$736,000.00",
+     "$68,325.00",
+     "10.02%"
+    ]
+   ],
+   "kinds": [
+    "group1",
+    "group2",
+    "row",
+    "subtotal",
+    "group2",
+    "row",
+    "row",
+    "row",
+    "row",
+    "subtotal",
+    "total",
+    "group1",
+    "group2",
+    "row",
+    "row",
+    "row",
+    "subtotal",
+    "total",
+    "grand"
+   ],
+   "aligns": [
+    "left",
+    "right",
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "PurchasesSales": {
+   "head": [
+    "Trade Date",
+    "Quantity",
+    "Unit Price",
+    "Total Amount"
+   ],
+   "rows": [
+    [
+     "Sampleton Super Fund",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Purchases",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SMSF Wrap (ending 4410) - International Shares Fund",
+     "",
+     "",
+     ""
+    ],
+    [
+     "16 Mar 2026",
+     "4,000.0000",
+     "$1.2500",
+     "$5,000.00"
+    ],
+    [
+     "Sales",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SMSF Wrap (ending 4410) - Australian Shares Fund",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2 Jun 2026",
+     "2,000.0000",
+     "$2.5000",
+     "$5,000.00"
+    ]
+   ],
+   "kinds": [
+    "group1",
+    "group2",
+    "group3",
+    "row",
+    "group2",
+    "group3",
+    "row"
+   ],
+   "aligns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "MeetingSummary": {
+   "head": [
+    "Topic",
+    "What we discussed"
+   ],
+   "rows": [
+    [
+     "Your circumstances",
+     "You confirmed that your circumstances are as shown in this report. Beth plans to keep working part time until July 2028."
+    ],
+    [
+     "Your home renovation",
+     "You still plan to withdraw $100,000 from your super fund in early 2027 for the renovation. The cash held in the fund is set aside for this."
+    ],
+    [
+     "Your investments",
+     "We reviewed your portfolio's performance and asset allocation over the 12 months to 30 September 2026."
+    ],
+    [
+     "Estate planning",
+     "Beth does not yet have an Enduring Power of Attorney. You will speak with your solicitor about putting one in place."
+    ],
+    [
+     "Our services and fees",
+     "We went through the services we provide and the fees you pay. The fee details are in your fee consent form."
+    ]
+   ]
+  }
+ },
+ "DataDate": "2026-10-28",
+ "MeetingDate": "2026-11-12",
+ "AdviceDocument": "Record of Advice",
+ "AdviceDocumentDate": "2026-11-12",
+ "FeeConsentFormTitle": "Consent to renew your ongoing fee arrangement and deduct fees from your account",
+ "Client1FullName": "Mr Alan Sampleton",
+ "Client2FullName": "Mrs Beth Sampleton"
+}

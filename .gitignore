@@ -1,0 +1,11 @@
+﻿# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated web build output
+client-fee-comparison/web/

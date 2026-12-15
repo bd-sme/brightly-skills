@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "ff_path": "C:\\dev\\brightly-skills\\tests\\fixtures\\synthetic\\whitfield\\Fact_Finder_Whitfield.xlsx",
+    "extracted_at": "2026-09-02T19:22:30"
+  },
+  "inputs": {
+    "current_age": 41,
+    "retirement_age": 65,
+    "annual_gross_income": 250000.0,
+    "partner_gross_income": 175000.0,
+    "partner_at_income": 0.0,
+    "years_income_to_leave_family": 1,
+    "outstanding_mortgage": 310000.0,
+    "other_debts": 410000.0,
+    "investment_property_debt": 410000.0,
+    "manual_other_debts_cell": 40000.0,
+    "super_available_to_dependants": 342650.0,
+    "super_funds": [
+      {
+        "name": "Mercer Super Trust",
+        "balance": 342650.0,
+        "product_key": "mercer_smartsuper"
+      },
+      {
+        "name": "TAL",
+        "balance": 0.0,
+        "product_key": null
+      }
+    ],
+    "liquid_savings": 65000.0,
+    "children_ages": [
+      11,
+      8
+    ],
+    "existing_life_cover": 0.0,
+    "existing_tpd_inside_super": 0.0,
+    "existing_tpd_outside_super": 0.0,
+    "existing_ip_monthly": 0.0,
+    "weeks_sick_leave": 4.0,
+    "existing_trauma_cover": 0.0,
+    "spare_income_monthly": 800.0,
+    "ip_benefit_period": "NOT CONFIRMED",
+    "ip_waiting_period_manual": "",
+    "manual_life_retention_note": ""
+  },
+  "flags": {
+    "other_debts_flagged": true,
+    "years_income_to_leave_family_defaulted": true,
+    "ip_benefit_period_confirmed": false,
+    "manual_other_debts_cell_mismatch": true,
+    "partner_at_zeroed_lito": false,
+    "sick_leave_converted_from_hours": false,
+    "income_from_freetext": true,
+    "income_freetext_raw": "$185k base + $65k annual bonus",
+    "super_funds_unresolved": true
+  },
+  "overrides_applied": []
+}

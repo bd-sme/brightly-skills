@@ -1,0 +1,176 @@
+{
+  "_about": "Practice (Corporate Authorised Representative) details for advice documents. Select with config \"practice\" (soatool) or input \"practice\" (roa_fill); brightday is the default. Templates are relative to newsoatool/. Colours are hex without '#'. \"replace\" lists [Brightday text, practice text] pairs, applied to the practice's templates and again to each finished SOA/ROA, where {{AdviserName}} and the other codes are filled.",
+  "brightday": {
+    "name": "Brightday Australia Pty Ltd",
+    "short_name": "Brightday Australia",
+    "car_number": "1313063",
+    "phone": "1300 640 891",
+    "address": "Level 3 South, 350 Collins Street, Melbourne VIC 3000",
+    "email": "clientservices@brightday.com.au",
+    "website": "www.brightday.com.au",
+    "soa_template": "Master_SOA_Template.docx",
+    "roa_template": "ROA_No_Change_Template.docx",
+    "ofa_template": "Ongoing Fee Agreement and Consent Form BDA.docx",
+    "pearl_related": true,
+    "palette": {},
+    "advisers": {},
+    "replace": [],
+    "detect": [
+      "Brightday Australia",
+      "Brightday",
+      "Thomas Strmecki",
+      "Tom Strmecki",
+      "Strmecki"
+    ]
+  },
+  "prosperum": {
+    "name": "Prosperum Wealth Pty Ltd",
+    "short_name": "Prosperum Wealth",
+    "abn": "62 035 996 132",
+    "car_number": "413758",
+    "phone": "03 9595 3855",
+    "address": "Level 19 & 20, Como Office Tower, 644 Chapel Street, South Yarra VIC 3141",
+    "postal_address": "PO Box 7090, Brighton VIC 3186",
+    "email": "",
+    "website": "www.prosperum.com.au",
+    "soa_template": "practices/prosperum/Master_SOA_Template.docx",
+    "roa_template": "practices/prosperum/ROA_No_Change_Template.docx",
+    "ofa_template": null,
+    "pearl_related": false,
+    "palette": {
+      "navy": "003366",
+      "blue": "005491",
+      "sky": "2192CA",
+      "aqua": "6ECCEE",
+      "tint": "E3F1F9",
+      "charcoal": "1B1919"
+    },
+    "recolour": {
+      "123559": "003366",
+      "1D2951": "003366",
+      "16274D": "003366",
+      "960145": "005491",
+      "E6006E": "005491",
+      "FCE4D6": "E3F1F9"
+    },
+    "chart": {
+      "navy": "#003366",
+      "accent": "#2192CA"
+    },
+    "advisers": {
+      "Scott Brouwer": {
+        "arn": "283906",
+        "email": "adviser1@example.com",
+        "title": "Senior Financial Planner",
+        "credentials": "CFP®",
+        "signoff": "Scott Brouwer CFP®",
+        "relationship": "Authorised Representative of",
+        "director_statement": "I, Scott Brouwer, am a Director of Prosperum Wealth Pty Ltd and a Director of Banyan Securities Pty Ltd."
+      },
+      "David Jennings": {
+        "arn": "246002",
+        "email": "adviser2@example.com",
+        "title": "Financial Adviser",
+        "credentials": "",
+        "signoff": "David Jennings",
+        "relationship": "Authorised Representative of",
+        "director_statement": ""
+      }
+    },
+    "replace": [
+      [
+        "Payable to Brightday Australia",
+        "Payable to Prosperum Wealth"
+      ],
+      [
+        "Brightday Australia (your adviser)",
+        "Prosperum Wealth (your adviser)"
+      ],
+      [
+        "Thomas Strmecki is an authorised representative (No. 1314745) of",
+        "{{AdviserName}} is an authorised representative (No. {{AdviserARN}}) of"
+      ],
+      [
+        "Brightday Australia Pty Ltd (CAR: 1313063)",
+        "Prosperum Wealth Pty Ltd (CAR: 413758)"
+      ],
+      [
+        "Welcome to Brightday Australia!",
+        "Welcome to Prosperum Wealth!"
+      ],
+      [
+        "Level 3 South, 350 Collins Street,",
+        "Level 19 & 20, Como Office Tower,"
+      ],
+      [
+        "Melbourne VIC 3000",
+        "644 Chapel Street, South Yarra VIC 3141"
+      ],
+      [
+        "on 1300 640 891 or email at clientservices@brightday.com.au",
+        "on 03 9595 3855 or email {{AdviserEmail}}"
+      ],
+      [
+        "T 1300 640 891",
+        "T 03 9595 3855"
+      ],
+      [
+        "E: clientservices@brightday.com.au",
+        "E: {{AdviserEmail}}"
+      ],
+      [
+        "clientservices@brightday.com.au",
+        "{{AdviserEmail}}"
+      ],
+      [
+        "Brightday recommends",
+        "We recommend"
+      ],
+      [
+        "Brightday Australia Pty Ltd",
+        "Prosperum Wealth Pty Ltd"
+      ],
+      [
+        "Brightday Australia Team",
+        "Prosperum Wealth Team"
+      ],
+      [
+        "Brightday Australia",
+        "Prosperum Wealth"
+      ],
+      [
+        "Thomas Strmecki",
+        "{{AdviserName}}"
+      ],
+      [
+        "1314745",
+        "{{AdviserARN}}"
+      ],
+      [
+        "1313063",
+        "413758"
+      ],
+      [
+        "1300 640 891",
+        "03 9595 3855"
+      ],
+      [
+        "or email at {{AdviserEmail}}",
+        "or email {{AdviserEmail}}"
+      ]
+    ],
+    "_open_items": [
+      "ABN: 2026 client documents print 62 035 996 131 (Scott) and 79 609 452 226 (David, likely Banyan's); this file holds 62 035 996 132 - confirm with Prosperum/Banyan",
+      "Address: most 2026 documents print Level 1, 181 Bay Street, Brighton VIC 3186; this file holds South Yarra - confirm",
+      "David Jennings: confirm ARN 246002 on the Financial Advisers Register and his current post-nominals (sign-off left as name only)",
+      "Relationship wording: 2026 docs mix 'Staff of', 'of' and 'Authorised Representative of' Banyan - templates use 'Authorised Representative of'"
+    ],
+    "detect": [
+      "Prosperum",
+      "Prosperum Wealth",
+      "Scott Brouwer",
+      "David Jennings"
+    ]
+  },
+  "_about_detect": "Practice selection (house rule, CLAUDE.md): practice.detect(notes) matches each practice's \"detect\" words (whole words, case-insensitive). Exactly one practice matched -> use it; none or more than one -> ask."
+}

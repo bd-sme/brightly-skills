@@ -1,0 +1,97 @@
+{
+  "Pearl Lite|Balanced": {
+    "return_5yr": 6.45,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Lite|Conservative": {
+    "return_5yr": 4.25,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Lite|Growth": {
+    "return_5yr": 7.97,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Lite|High Conviction": {
+    "return_5yr": 10.69,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Lite|High Growth": {
+    "return_5yr": 8.9,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Lite|Moderate": {
+    "return_5yr": 5.38,
+    "mgt_fee": 0.3,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|Balanced": {
+    "return_5yr": 6.67,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|Conservative": {
+    "return_5yr": 4.4,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|Growth": {
+    "return_5yr": 8.36,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|Growth Ethical": {
+    "return_5yr": 7.91,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|High Conviction": {
+    "return_5yr": 9.33,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|High Growth": {
+    "return_5yr": 9.27,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl Plus|Moderate": {
+    "return_5yr": 5.58,
+    "mgt_fee": 0.77,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|Balanced": {
+    "return_5yr": 6.5,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|Conservative": {
+    "return_5yr": 4.31,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|Growth": {
+    "return_5yr": 8.17,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|High Conviction": {
+    "return_5yr": 10.99,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|High Growth": {
+    "return_5yr": 9.08,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  },
+  "Pearl X|Moderate": {
+    "return_5yr": 5.46,
+    "mgt_fee": 0.55,
+    "as_at": "2026-11-30"
+  }
+}

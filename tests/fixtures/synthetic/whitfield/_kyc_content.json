@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "client_full_name": "Marcus Whitfield"
+  },
+  "section1": {
+    "paraplanning": {
+      "platform": "DASH",
+      "risk_profile": "High Growth",
+      "model": "Pearl X",
+      "insurance": "In line with insurance SOP. Income protection and Life/TPD in scope. Trauma insurance: not in scope for this engagement. Existing TAL policies (two stacked Life/TPD, total $1.8M) flagged for over-insurance review before any new cover is quoted — see further notes.",
+      "further_notes": "Two stacked TAL Life/TPD policies on file (policy TAL-PN-774213 and TAL-PN-891026) — combined exposure $1,800,000 against a client-stated target far lower. Needs review before any new underwritten cover is added. Salary sacrifice not included in this advice, per client instruction."
+    },
+    "goals": {
+      "super": {
+        "scope": "In Scope",
+        "narrative": [
+          "You mentioned you'd been meaning to review your super \"now that the balance has actually grown into something worth paying attention to.\" Your goal is to make sure Elena's super is on track too, given you're both contributing."
+        ]
+      },
+      "insurance": {
+        "scope": "In Scope",
+        "narrative": [
+          "Your main concern was making sure the kids are looked after if anything happens to you — you said \"that's really the whole point, isn't it.\" You'd also like the two TAL policies looked at properly rather than just adding more cover on top."
+        ]
+      },
+      "contributions": {
+        "scope": "Not in Scope",
+        "narrative": [
+          "Salary sacrifice was explicitly excluded from this advice, per your instruction — you'd prefer to review it separately once the super consolidation and insurance review are settled."
+        ]
+      },
+      "estate_planning": {
+        "scope": "Scoped in limited to beneficiaries",
+        "narrative": [
+          "You and Elena haven't yet finalised a will, though you've discussed it. Your goal is to establish a binding non-lapsing nomination on your super so it goes to Elena without question."
+        ]
+      },
+      "retirement": {
+        "narrative": [
+          "You're aiming to retire at 65, and you said you'd \"rather sort the insurance and the super fund out now than leave it and regret it later.\""
+        ]
+      }
+    },
+    "risk_profile_note": "Assessed over the phone; client comfortable with a growth-oriented strategy given the 20+ year horizon.",
+    "risk_profile": {
+      "q1": "Stayed invested through the 2020 downturn — didn't change anything.",
+      "q2": "Figured it would recover eventually and didn't want to lock in a loss.",
+      "q3": "Comfortable — wouldn't sell growth assets after a crash.",
+      "q4": "Moderate — has held shares personally for about 8 years.",
+      "q5": "Comfortable with more growth assets than the 70% default, closer to 90%.",
+      "q6": "Confident he could hold that strategy for 10+ years without wavering.",
+      "recommendation": "High Growth"
+    }
+  },
+  "section2": {
+    "header": {
+      "client": "Marcus Whitfield",
+      "adviser": "Thomas Strmecki",
+      "date": "14 August 2026",
+      "method": "Telephone",
+      "purpose": "Initial KYC consultation",
+      "kyc_researcher": "KYC research conducted by Thomas Strmecki."
+    },
+    "scope_discussion": "Marcus Whitfield confirmed super, insurance, retirement planning and limited estate planning (beneficiaries) are in scope for this engagement. Salary sacrifice was explicitly excluded, and trauma insurance was not raised as a priority.",
+    "general_discussion": "Marcus works as a Site Operations Manager for Ridgeline Resources Pty Ltd, based in Success, WA. Income is a base-plus-bonus structure. Marcus estimated liquid savings (cash and shares held outside superannuation) at approximately $30,000 during the call.",
+    "client_goals": "Marcus's primary goal is protecting his family's financial position — reviewing and consolidating existing insurance rather than layering on more, and making sure super is working as hard as it can for both him and Elena Whitfield.",
+    "personal_insurance": "Marcus currently holds default group cover through Mercer Super Trust (Life $250,000 / TPD $250,000) plus two separate, stacked TAL policies obtained at different times — the second rollover-funded. Tom flagged the combined TAL exposure as likely over-insurance and recommended a proper review before any new cover is added. No income protection or trauma cover currently in place; IP is being scoped in for this engagement, trauma is not.",
+    "risk_profile_discussion": "Marcus described staying invested through past downturns and expressed comfort with a growth-weighted allocation given his time horizon to retirement.",
+    "recommended_risk_profile": "High Growth",
+    "super_product_discussion": "Current balance of $342,650 held in Mercer Super Trust's MySuper Growth option. Pearl X on DASH was discussed as the recommended platform going forward.",
+    "estate_planning_discussion": "No will currently signed. Marcus would like to establish a binding non-lapsing nomination on his super in favour of Elena Whitfield.",
+    "advice_fees": "Standard fee structure discussed and understood."
+  }
+}

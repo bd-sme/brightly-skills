@@ -1,0 +1,130 @@
+{
+  "_about": "Single source of wording for advice-document blocks shared by the SOA (newsoatool), the ROA templates and soa-compliance-check. Edit the wording HERE, then run newsoatool/tools/apply_advice_blocks.py to rebuild the templates. Written in Brightday's own words (not copied from any licensee template). DRAFT: compliance to approve before deployment. Fields in {{double braces}} are filled by the SOA/ROA engine.",
+  "version": "2026-10-13 draft 1",
+  "fields": {
+    "AdviceCurrencyDays": "How many days the advice stays current. Practice setting `advice_currency_days`, default 30 (pending licensee decision between 30 and 90).",
+    "LicenseeName": "Licensee name from the practice profile (`licensee_name`), default Banyan Securities Pty Ltd.",
+    "FixedTermMonths": "Fixed-term service length in months (`fixed_term_months`); only used when further_service = fixed_term."
+  },
+  "accuracy": {
+    "id": "C1",
+    "lead": "Accuracy and completeness of your information:",
+    "text": "This advice is based on the personal information, goals and circumstances you gave us. If any of that information is incomplete or inaccurate, our advice may not be appropriate for you. Please check the details in this document carefully and tell us straight away if anything is wrong, missing or has changed, so that we can check whether our advice still suits you."
+  },
+  "disclaimers": {
+    "id": "C2",
+    "heading": "Disclaimers",
+    "intro": "Please read these important points about this advice.",
+    "items": [
+      {
+        "lead": "Use of this advice:",
+        "text": "This advice has been prepared for you, based on your personal circumstances at the date of this document. It must not be used by anyone else or for any other purpose."
+      },
+      {
+        "lead": "How long this advice stays current:",
+        "text": "This advice is current for {{AdviceCurrencyDays}} days from the date of this document. If you have not acted on it within that time, or if your circumstances, the products or market conditions change, please contact us before you go ahead so that we can check whether it is still appropriate."
+      },
+      {
+        "lead": "Projections and estimates:",
+        "text": "Figures, projections and comparisons in this document are estimates based on the assumptions stated. They are not forecasts or guarantees, and actual results will differ."
+      },
+      {
+        "lead": "Past performance:",
+        "text": "Past performance is not a reliable indicator of future performance, and the value of investments can go down as well as up."
+      },
+      {
+        "lead": "Approved products:",
+        "text": "We can only recommend products on the approved product list of {{LicenseeName}}, our licensee. The products recommended in this document were selected from that list."
+      },
+      {
+        "lead": "Changes in the law:",
+        "text": "Tax, superannuation and social security rules change often. This advice is based on the law as we understand it at the date of this document."
+      }
+    ]
+  },
+  "further_service": {
+    "id": "C5",
+    "heading": "Further Advice and Service",
+    "ongoing": "You have chosen to receive our ongoing service. The services you will receive, and the fees for them, are set out in the Fees section of this document and in the Ongoing Fee Agreement and Consent Form. The arrangement does not renew automatically: each year we will ask you to renew it in writing, and you can end it at any time by telling us in writing. The Ongoing Fee Agreement and Consent Form explains when fees stop.",
+    "fixed_term": "You have chosen a fixed-term service. It runs for {{FixedTermMonths}} months from the date you accept this advice, and then ends unless you and we agree in writing to continue. The services and fees for the term are set out in the Fees section of this document. You can end the arrangement earlier by telling us in writing.",
+    "none": "This advice covers only the matters described in the Scope of Your Advice section. We are not providing an ongoing service or review as part of this engagement, and we will not monitor your circumstances or the products recommended once the advice has been implemented. If you would like further advice or a review later, please contact us. We will agree the fee with you before we start."
+  },
+  "atp": {
+    "id": "C7",
+    "accuracy_ack": "I confirm that the information I gave you is accurate and complete, and that I have told you about any changes since we last spoke.",
+    "privacy_consent": "I consent to Brightday Australia Pty Ltd and {{LicenseeName}} collecting, using and disclosing my personal information to the product providers and service providers named in this Statement of Advice, for the purpose of implementing this advice. I understand that the Privacy Policy explains how my information is handled.",
+    "documents_mda": ", Supplementary Financial Services Guide (FSG), and MDA Contract and Investment Program.",
+    "documents_non_mda": " and Supplementary Financial Services Guide (FSG).",
+    "documents_note": "End of the ATP acknowledgement that starts \"I have read, understood, and retained copies of the Product Disclosure Statements relating to products recommended in this SoA\" ({{ATPDocumentsTail}}). Pearl Lite (SAA) is not an MDA, so its SOAs do not name the MDA Contract and Investment Program (owner, 23 Nov 2026); the non-MDA ending is the finalised Pearl Lite (SAA) v2.3 templates' wording."
+  },
+  "roa": {
+    "id": "C9/C10",
+    "supplements": "This Record of Advice supplements our previous advice dated {{PreviousAdviceDate}} ({{PreviousAdviceType}}). You can ask us for a copy of that advice at any time, at no cost.",
+    "circumstances_same": "You told us on {{MeetingDate}} that your relevant circumstances have not changed significantly since that advice.",
+    "circumstances_changed": "Since that advice, the following changes in your circumstances have been taken into account: {{CircumstancesChanges}}",
+    "costs_same": "The fees, costs, commissions and interests described in our previous advice have not changed.",
+    "costs_changed": "The following fees, costs or interests have changed since our previous advice: {{CostChanges}}",
+    "cooling_off": "If you buy or change a financial product as a result of this advice, you may have a cooling-off period. Details are in the Product Disclosure Statement for that product.",
+    "recommendation_no_change": "After considering your current financial position, investment profile and objectives, we recommend that no changes are made to your investments.",
+    "reasons_intro": "We believe this advice is appropriate for you because:",
+    "reasons": [
+      "Your investments continue to align with your goals.",
+      "Your investments remain in line with your risk profile, investment strategy and asset allocation in your latest advice."
+    ],
+    "reasons_circumstances": "Your circumstances have not changed significantly since that advice.",
+    "alternatives": "We also considered making changes to your current investments. We did not recommend this because there has been no change to your goals, risk profile, investment strategy or asset allocation.",
+    "fsg_copy": "For the latest Financial Services Guide, please visit our website or ask us. We can give you another copy of the Financial Services Guide, or of your previous advice, at no cost.",
+    "preparation_fee": "There is no fee payable for preparing this Record of Advice.",
+    "review_intro": "At our review we looked at how you are tracking against the goals recorded in your previous advice.",
+    "goals_headers": [
+      "Goal",
+      "Target or timeframe",
+      "Where you are now",
+      "Status"
+    ]
+  },
+  "pearl_lite": {
+    "about": "Pearl Lite (non-MDA) wording for the master SOA template (paraplanner request, 1 Dec 2026), taken from the finalised 'Pearl Lite (SAA) <model> Template v2.3' files in Admin/Templates/Finalised Templates. Changes from those files: the recommended portfolio is named with {{RecommendedProduct}} (client documents say Pearl Lite, never SAA; the High Conviction file named the High Growth portfolio). The first sentence of each alternative is followed by a red adviser prompt to personalise it.",
+    "rec2_sentence": {
+      "High Conviction": "This portfolio concentrates your super investments in the manager's high-conviction ideas, with the aim of giving each position the potential to contribute meaningfully to long-term outcomes.",
+      "default": "This portfolio is structured to spread your investments across a broad range of asset classes, with the aim of maximising growth potential while maintaining an appropriate level of risk management."
+    },
+    "rec2_low_turnover": "The portfolio is structured to remain invested over time, with periodic (typically annual) rebalancing rather than frequent repositioning, which preserves the compounding effect a long-term, low-turnover investment approach can potentially offer.",
+    "mda_alternative": {
+      "Balanced": {
+        "title": "Investing in a Balanced MDA Model Portfolio",
+        "paragraphs": [
+          "In your conversation with our adviser, you have indicated a preference for safety and averse to take “a large risk”",
+          "In light of this, we considered a Balanced MDA Model Portfolio, Pearl Plus Balanced. With approximately 60% exposure to growth assets, it aligns with your risk profile. However, this portfolio carries an approximate 16% allocation to individual listed shares, which introduces a meaningful degree of concentration risk as individual stocks can experience sharp price declines during periods of market volatility.",
+          "In contrast, our recommended portfolio, {{RecommendedProduct}}, invests solely in Exchange Traded Funds (ETFs) which reduces concentration risk by diversifying across broad market exposure through a large number of holdings, making them a suitable option based on your preferences. Additionally, {{RecommendedProduct}} carries a lower ongoing cost, which better preserves your balance over time.",
+          "As such, we have discounted this alternative and have instead recommended the {{RecommendedProduct}} portfolio."
+        ]
+      },
+      "Growth": {
+        "title": "Investing in a Growth MDA Model Portfolio",
+        "paragraphs": [
+          "In your conversation with our adviser, you have indicated a preference for maximising the long-term growth of your superannuation given that you have a long investment horizon.",
+          "In light of this, we also considered investing your super into one of our Growth MDA Model Portfolios with approximately 90% exposure to growth assets. While this option offers broad market participation and aligns with your growth objective, we have not recommended it because, given your current super balance, the MDA management fees would represent a relatively high cost compared to the value of your portfolio. As a result, this option is currently less cost-effective.",
+          "As such, we have discounted this alternative and have instead recommended the {{RecommendedProduct}} portfolio, which consists mostly of equity ETFs and managed funds. With 90% allocated to growth assets, this portfolio directly addresses your goal of maximising returns in a cost-effective structure that is well-suited to your current balance."
+        ]
+      },
+      "High Conviction": {
+        "title": "Investing in a High Conviction MDA Model Portfolio",
+        "paragraphs": [
+          "In your conversation with our adviser, you have indicated a preference for maximising the long-term growth of your superannuation given that you have a long investment horizon.",
+          "In light of this, we also considered investing your super into one of our High Conviction MDA Model Portfolios with approximately 98% exposure to growth assets. While this option offers broad market participation and aligns with your growth objective, we have not recommended it because, given your current super balance, the MDA management fees would represent a relatively high cost compared to the value of your portfolio. As a result, this option is currently less cost-effective.",
+          "As such, we have discounted this alternative and have instead recommended the {{RecommendedProduct}} portfolio, which consists mostly of equity ETFs and managed funds. With 98% allocated to growth assets, this portfolio directly addresses your goal of maximising returns in a cost-effective structure that is well-suited to your current balance."
+        ]
+      },
+      "High Growth": {
+        "title": "Investing in a High Growth MDA Model Portfolio",
+        "paragraphs": [
+          "In your conversation with our adviser, you have indicated a preference for maximising the long-term growth of your superannuation given that you have a long investment horizon.",
+          "In light of this, we also considered investing your super into one of our High Growth MDA Model Portfolios with approximately 90% exposure to growth assets. While this option offers broad market participation and aligns with your growth objective, we have not recommended it because, given your current super balance, the MDA management fees would represent a relatively high cost compared to the value of your portfolio. As a result, this option is currently less cost-effective.",
+          "As such, we have discounted this alternative and have instead recommended the {{RecommendedProduct}} portfolio, which consists mostly of equity ETFs and managed funds. With 90% allocated to growth assets, this portfolio directly addresses your goal of maximising returns in a cost-effective structure that is well-suited to your current balance."
+        ]
+      }
+    },
+    "personalise_prompt": "[ADVISER: personalise this sentence to the client]"
+  }
+}

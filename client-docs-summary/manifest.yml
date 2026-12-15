@@ -1,0 +1,13 @@
+# Klyp skill manifest (D-63). Validated by `klyp-skill lint`. No status field: the branch is the state.
+name: client-docs-summary
+owner: "slack:U05T4DPREJ2"
+version: "0.1.0"
+# Every command SKILL.md tells the agent to run, by its root-owned deployed path.
+# Scripts carry #!/opt/homebrew/bin/python3 and mode 0755; the interpreter itself is not declared.
+binaries:
+  - /Users/<ops-host>/.openclaw/workspace/skills/custom/shared/onedrive_find.py
+  - /Users/<ops-host>/.openclaw/workspace/skills/custom/client-docs-reader/scripts/read_docs.py
+  - /Users/<ops-host>/.openclaw/workspace/skills/custom/client-docs-summary/scripts/build_summary.py
+  - /Users/<ops-host>/.openclaw/workspace/skills/custom/client-docs-summary/scripts/changelog.py
+env: []
+network: []

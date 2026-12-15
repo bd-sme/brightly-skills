@@ -1,0 +1,955 @@
+{
+  "_schema": {
+    "description": "Fee schedule per product. All rates are decimals (0.0030 = 0.30% p.a.). All fixed fees are $ p.a.",
+    "fields": {
+      "name": "Display name",
+      "type": "super | pension | idps",
+      "admin_tiers": "Marginal tiers: list of {up_to: balance ceiling ($, null = no ceiling), rate: % p.a. as decimal}. Balance above the last tier's up_to is charged at 0% unless a final tier with up_to null exists.",
+      "admin_fee_max_pa": "Cap on the tiered % admin fee in $ p.a. (null = no cap)",
+      "admin_fee_min_pa": "Minimum tiered % admin fee in $ p.a. (null = none)",
+      "fixed_fee_pa": "Fixed account-keeping fee $ p.a.",
+      "expense_recovery_fixed_pa": "Expense recovery / trustee levy fixed $ p.a.",
+      "expense_recovery_pct": "Expense recovery / ORFR as % of balance (decimal)",
+      "min_cash_pct": "Required minimum cash allocation (decimal of balance)",
+      "cash_margin_pct": "Fee margin the operator retains on the cash account (decimal, applied to cash balance); counts as administration cost",
+      "family_grouping": "true if linked accounts aggregate for tier calculation",
+      "default_icr_pct": "ICR of flagship/typical diversified option, used only when the user does not specify investments",
+      "default_txn_pct": "Disclosed transaction costs of that option",
+      "notes": "Free text caveats",
+      "as_at": "Date the figures were captured",
+      "source": "Document to verify against",
+      "verified": "false, or date last verified against the current PDS",
+      "activity_fees": "Optional. Transaction/activity fees shown under the 'Transaction Fees' section of the SOA-style comparison (contingent \u2014 shown for transparency, excluded from the p.a. Total). Object: {brokerage_pct, brokerage_fixed, switch_fixed, switch_pct, buysell_pct, buysell_fixed}. buysell defaults to the disclosed investment transaction_costs when omitted. May also be set per-account in the scenario (account overrides product).",
+      "mda": "Optional. Managed-account / MDA layer (e.g. DASH Investment Services) shown as its own section and INCLUDED in the Total. Object: {name, admin_fixed_pa, provider_pct, management_pct}. Usually supplied per-account in the scenario because management_pct depends on the chosen model portfolio.",
+      "pds_example": "Optional. PDS worked-dollar example used to verify calc output. Object: {balance, option, admin_fees_pa, investment_fees_pa, transaction_costs_pa, total_fees_pa, note, source}. Run calc_fees.py --verify-pds to check all products with this field."
+    }
+  },
+  "_disclaimer": "Indicative figures compiled from public PDS/fee guides. VERIFY against the current PDS before use in advice. Update entries and set 'verified' when checked.",
+  "products": {
+    "hub24_super_choice": {
+      "name": "HUB24 Super (Choice menu)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.0036
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0026
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.0016
+        },
+        {
+          "up_to": null,
+          "rate": 0.0006
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 180,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Admin (Choice/full menu): 0.36% to $250k, 0.26% to $500k, 0.16% to $1m, 0.06% above (marginal), min $180 p.a. A 0.10% p.a. listed-securities fee applies to listed holdings; ORFR/expense recovery not separately modelled. Investment is option-specific. Verified vs HUB24 Super PDS.",
+      "as_at": "2026 (HUB24 Super PDS)",
+      "source": "HUB24 Super PDS Part I & II \u2014 Superfund PDS/Retail Funds/Hub24/Product Disclosure Statement (Part I and Part II).pdf",
+      "verified": "2026-08-20"
+    },
+    "hub24_invest_choice": {
+      "name": "HUB24 Invest (IDPS, Choice menu)",
+      "type": "idps",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.003
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.002
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.001
+        },
+        {
+          "up_to": 5000000,
+          "rate": 0.0005
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 180,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "IDPS \u2014 no trustee/ORFR levies. Verify current tier rates.",
+      "as_at": "2025 (indicative)",
+      "source": "HUB24 Invest IDPS Guide",
+      "verified": false
+    },
+    "netwealth_super_plus": {
+      "name": "Netwealth Super Accelerator Plus",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.0037
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0027
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.0017
+        },
+        {
+          "up_to": 2500000,
+          "rate": 0.0006
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 550,
+      "fixed_fee_pa": 240,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.00023,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Super Accelerator PLUS. Account fee = greater of $550 p.a. or (tiered % + $240 p.a.): 0.37% to $250k, 0.27% to $500k, 0.17% to $1m, 0.06% to $2.5m, nil above. PLUS 0.023% ORFR (capped $300). Modelled $50k admin ~$561 vs PDS cost-of-product $587.21 (~$26 residual \u2014 minor member/trustee component not itemised). Investment option-specific. Family fee rebate may apply.",
+      "as_at": "2025-10-01 (Netwealth Super Accelerator PDS)",
+      "source": "Netwealth Super Accelerator PDS (1 Oct 2025), p.25 \u2014 Superfund PDS/Retail Funds/Netwealth/Netwealth Accelerator PDS.pdf",
+      "verified": "2026-08-20"
+    },
+    "netwealth_wealth_accelerator_plus": {
+      "name": "Netwealth Wealth Accelerator Plus (IDPS)",
+      "type": "idps",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.003
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.002
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "No admin % above $1m. Verify current rates.",
+      "as_at": "2025 (indicative)",
+      "source": "Netwealth Wealth Accelerator IDPS Guide",
+      "verified": false
+    },
+    "cfs_edge_super": {
+      "name": "CFS Edge Super",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 500000,
+          "rate": 0.0025
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": 3000000,
+          "rate": 0.0005
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 60,
+      "expense_recovery_pct": 0.0002,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "CFS Edge (wrap) is NOT in the Superfund PDS folder \u2014 the folder's 'CFS' PDF is FirstChoice Wholesale (see cfs_firstchoice_wholesale_super). Edge admin tiers here are indicative (~0.25% to $500k, 0.15% to $1m, 0.05% to $3m) \u2014 confirm against the CFS Edge PDS.",
+      "as_at": "2026 (CFS Edge Super & Pension PDS)",
+      "source": "CFS Edge Super & Pension PDS \u2014 Superfund PDS/Retail Funds/CFS/CFS Super & Pension part 1.pdf (+ part 2)",
+      "verified": false
+    },
+    "cfs_firstchoice_wholesale_super": {
+      "name": "CFS FirstChoice Wholesale Personal Super",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 100000,
+          "rate": 0.002
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.001
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Admin 0.20% p.a. flat, reduced by portfolio rebate (nil $0-$100k, 0.05% next $400k, 0.10% next $500k, 0.20% over $1m) -> effective 0.20% to $100k, 0.15% to $500k, 0.10% to $1m, nil above. Investment & transaction option-specific (investment 0.09-1.43%; default 0.60% used). Verified vs FirstChoice Wholesale PDS Part 2.",
+      "as_at": "2026 (CFS FirstChoice Wholesale PDS)",
+      "source": "CFS FirstChoice Wholesale Personal Super PDS Part 2, p.4 \u2014 Superfund PDS/Retail Funds/CFS/CFS Super & Pension part 2.pdf",
+      "verified": "2026-08-20"
+    },
+    "bt_panorama_full": {
+      "name": "BT Panorama Super (Full menu)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 1000000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 540,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Full menu: account-based fee $540 p.a. ($400 if grouped with other Panorama accounts) PLUS asset-based 0.15% p.a. to $1m, nil above. (Focus menu account fee $60; Compact $240.) No separate ORFR shown in the summary. Investment & transaction option-specific. Verified vs BT Panorama Super PDS.",
+      "as_at": "2026 (BT Panorama Super PDS)",
+      "source": "BT Panorama Super PDS, p.34 (bt.com.au, fetched 2026-08-20 \u2014 not in Superfund PDS folder)",
+      "verified": "2026-08-20"
+    },
+    "macquarie_consolidator2_super": {
+      "name": "Macquarie Wrap Consolidator II Super",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.0025
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.0005
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 100,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Verify \u2014 Macquarie repriced Consolidator II; check current tiers and expense recovery.",
+      "as_at": "2025 (indicative)",
+      "source": "Macquarie Wrap Consolidator II Super PDS",
+      "verified": false
+    },
+    "australiansuper_accum": {
+      "name": "AustralianSuper (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": 350,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0052,
+      "default_txn_pct": 0.0007,
+      "notes": "$1/week + 0.10% p.a. capped at $350. Balanced option ICR + txn costs bundled in defaults. Adviser fees deductible only via licensed arrangements \u2014 verify.",
+      "as_at": "2025 (indicative)",
+      "source": "AustralianSuper PDS / Fees and costs guide",
+      "verified": false,
+      "pds_example": {
+        "balance": 50000,
+        "option": "Balanced (MySuper)",
+        "admin_fees_pa": 102,
+        "investment_fees_pa": 235,
+        "transaction_costs_pa": 30,
+        "total_fees_pa": 367,
+        "note": "admin = 0.10% x $50,000 ($50) + $1/week flat ($52) = $102. Both components required \u2014 the flat fee is the most commonly missed.",
+        "source": "AustralianSuper fees-costs page \u2014 Examples of annual fees and costs, super account, balance of $50,000"
+      }
+    },
+    "art_super_savings": {
+      "name": "Australian Retirement Trust Super Savings (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": 500,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 62.4,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.000496,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0051,
+      "default_txn_pct": 0.0005,
+      "notes": "$1.20/week + 0.10% (capped) + trustee/reserve component. Verify cap and components \u2014 ART has repriced since merger.",
+      "as_at": "2025 (indicative)",
+      "source": "ART Super Savings PDS / Fee guide",
+      "verified": false,
+      "pds_example": {
+        "balance": 50000,
+        "option": "Lifecycle Investment Strategy \u2013 High Growth Pool (MySuper default)",
+        "admin_fees_pa": 137.2,
+        "investment_fees_pa": 255.0,
+        "transaction_costs_pa": 25.0,
+        "total_fees_pa": 417.2,
+        "source": "ART Super Savings Guide PDS (cdne.australianretirementtrust.com.au), verified 2026-08-20"
+      }
+    },
+    "hostplus_accum": {
+      "name": "Hostplus (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": 500,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 78,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 2.2e-05,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.008,
+      "default_txn_pct": 0.0008,
+      "notes": "$1.50/week + %-based admin (capped). Balanced ICR default. Verify current structure.",
+      "as_at": "2025 (indicative)",
+      "source": "Hostplus PDS / Fees handbook",
+      "verified": false,
+      "pds_example": {
+        "balance": 50000,
+        "option": "Balanced (MySuper)",
+        "admin_fees_pa": 129.1,
+        "investment_fees_pa": 400.0,
+        "transaction_costs_pa": 40.0,
+        "total_fees_pa": 569.1,
+        "source": "Hostplus fees-charges page (hostplus.com.au), verified 2026-08-20"
+      }
+    },
+    "dash_super_simplifier": {
+      "name": "DASH Super Simplifier",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 500000,
+          "rate": 0.00352
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.00138,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.004,
+      "default_txn_pct": 0,
+      "notes": "Administration fee 0.352% p.a. on the first $500,000 (nil above $500k). PLUS expense recovery 0.05% p.a. and excess administration expenses 0.088% p.a. (paid from Fund reserves, not deducted from the account, but part of the PDS administration fees and costs; included like other funds' reserve-funded costs) = expense_recovery_pct 0.138%. PDS 1-year example: 0.49% p.a. admin fees and costs. A cash account (higher of 2% of FUM or $2,000) is required and attracts a 1.5% p.a. cash management fee \u2014 disclosed in the PDS but not shown as a separate line in the SOA fee-comparison table; add via custom_fees if you need it itemised. Platform fees net of GST/RITC. Investment fee, MDA (DASH Investment Services) and adviser fees are separate \u2014 supply per scenario.",
+      "as_at": "2026-10-01",
+      "source": "Super Simplifier PDS, 1 October 2026, Fees and costs summary p.19 (Superfund PDS/Retail Funds/Dash/20261001-Super Simplifier Product Disclosure Statement (PDS).pdf). Previously 18 Dec 2024 PDS: expense recovery 0.03%, excess admin expenses 0.026% (not modelled).",
+      "verified": true
+    },
+    "dash_wealth_simplifier": {
+      "name": "DASH Wealth Simplifier (Brightday)",
+      "type": "idps",
+      "admin_tiers": [
+        {
+          "up_to": 2000000,
+          "rate": 0.00165
+        }
+      ],
+      "admin_fee_max_pa": 3000,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.004,
+      "default_txn_pct": 0,
+      "notes": "Administration fee 0.165% p.a. to $2m, capped at $3,000 p.a. Brightday-negotiated concessions applied: annual admin minimum ($420 PDS) waived; managed-fund transaction fees waived; account establishment fee nil. Family group cap $5,000 p.a. across up to 4 linked accounts (approximated here by the per-account $3,000 cap \u2014 verify group cap for multi-account families). Fees inclusive of GST net of RITC.",
+      "as_at": "2025-07-01",
+      "source": "Wealth Simplifier PDS, 1 July 2025, s.11 (Brightday-negotiated concessions applied)",
+      "verified": false
+    },
+    "aware_super_accum": {
+      "name": "Aware Super (Accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0015
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0001,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0052,
+      "default_txn_pct": 0.00065,
+      "notes": "Admin 0.15% p.a. + $52 p.a. + 0.01% p.a. additional admin. Investment (MySuper Lifecycle) ~0.47-0.57% (0.52% used); txn ~0.065%. Verified vs Future Saver PDS. (%-admin cap not modelled \u2014 confirm for balances >$500k.)",
+      "as_at": "2026 (Aware Super Future Saver PDS)",
+      "source": "Aware Super Future Saver PDS \u2014 Superfund PDS/Industry Funds/Aware Super/Future-Saver-Employed n Personal.pdf",
+      "verified": "2026-08-20",
+      "pds_example": {
+        "balance": 50000,
+        "option": "MySuper Lifecycle \u2013 Grow stage (age 55 and under)",
+        "admin_fees_pa": 132.0,
+        "investment_fees_pa": 285.0,
+        "transaction_costs_pa": 35.0,
+        "total_fees_pa": 452.0,
+        "source": "Aware Super member fees page (aware.com.au), verified 2026-08-20"
+      }
+    },
+    "rest_super_accum": {
+      "name": "Rest Super (Accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0019
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 78,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0047,
+      "default_txn_pct": 0.0009,
+      "notes": "Admin $78 p.a. ($1.50/wk) + 0.19% p.a.; investment (Growth default) 0.47%; txn 0.09%. Matches PDS worked example ($50k = $453). Rest not in the Superfund PDS folder; figures from the Rest fees page.",
+      "as_at": "2026 (Rest Super fees page)",
+      "source": "Rest Super fees page (rest.com.au), verified 2026-08-20 (via PDS worked example)",
+      "verified": "2026-08-20",
+      "pds_example": {
+        "balance": 50000,
+        "option": "Growth (most members' default option)",
+        "admin_fees_pa": 173.0,
+        "investment_fees_pa": 235.0,
+        "transaction_costs_pa": 45.0,
+        "total_fees_pa": 453.0,
+        "source": "Rest Super fees page (rest.com.au), verified 2026-08-20"
+      }
+    },
+    "cbus_accum": {
+      "name": "Cbus Super (Accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0019
+        }
+      ],
+      "admin_fee_max_pa": 1000,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0007,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0044,
+      "default_txn_pct": 0.0012,
+      "notes": "Admin $1.00/week ($52 p.a.) + 0.19% p.a. Investment (Growth/MySuper) 0.44% p.a.; txn 0.12% p.a. Verified vs Cbus Industry Super PDS.",
+      "as_at": "2026 (Cbus Industry Super PDS)",
+      "source": "Cbus Industry Super PDS \u2014 Superfund PDS/Industry Funds/CBUS/Cbus-Industry-Super-PDS.pdf",
+      "verified": "2026-08-20",
+      "pds_example": {
+        "balance": 50000,
+        "option": "Growth (MySuper)",
+        "admin_fees_pa": 182,
+        "investment_fees_pa": 220,
+        "transaction_costs_pa": 60,
+        "total_fees_pa": 462,
+        "note": "Admin = $52 flat + 0.19%\u00d7$50k ($95) + 0.07% indirect from reserves ($35) = $182. Cap of $1,000 p.a. applies to the 0.19% tiered component only.",
+        "source": "Cbus Super Fees and Costs guide \u2014 Example of annual fees and costs, Growth (MySuper), Balance of $50,000"
+      }
+    },
+    "praemium_supersma_super": {
+      "name": "Praemium SuperSMA",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.003
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0025
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": 3000000,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0002,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0,
+      "notes": "INDICATIVE \u2014 administration schedule not yet verified against the Praemium SuperSMA PDS. Tiered admin approx 0.30%/0.25%/0.15%/0.10% plus ~0.02% expense recovery. VERIFY before use in advice.",
+      "as_at": "2025 (indicative)",
+      "source": "Praemium SuperSMA PDS / Investment Menu (VERIFY)",
+      "verified": false,
+      "quarantined": true,
+      "quarantine_reason": "administration schedule was never verified against the Praemium SuperSMA PDS (the tiers here are an estimate). Refused in advice output until someone verifies admin_tiers/expense_recovery against the current PDS, sets verified:true and removes this flag."
+    },
+    "unisuper_accum": {
+      "name": "UniSuper (Personal Account)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": 96,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 96,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0043,
+      "default_txn_pct": 0.0008,
+      "notes": "Admin = lesser of $96 or 2% of balance p.a. (=$96 flat for balances >=$4,800; no %-based admin). Investment (Balanced MySuper) 0.43% p.a.; txn 0.08% p.a. Verified vs UniSuper Personal Account PDS.",
+      "as_at": "2026 (UniSuper Personal Account PDS)",
+      "source": "UniSuper Personal Account PDS \u2014 Superfund PDS/Industry Funds/UniSuper/personal-account-pds.pdf",
+      "verified": "2026-08-20"
+    },
+    "hesta_accum": {
+      "name": "HESTA (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 500000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0003,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0049,
+      "default_txn_pct": 0.0004,
+      "notes": "Admin $52 p.a. + 0.15% p.a. (%-admin not charged above $500k) + 0.03% p.a. additional. Investment (Balanced Growth) 0.49% p.a.; txn 0.04% p.a. Verified vs HESTA Super PDS.",
+      "as_at": "2026 (HESTA Super PDS)",
+      "source": "HESTA Super PDS \u2014 Superfund PDS/Industry Funds/Hesta Super/HESTA-super-PDS.pdf",
+      "verified": "2026-08-20",
+      "pds_example": {
+        "balance": 50000,
+        "option": "Balanced Growth (HESTA MySuper)",
+        "admin_fees_pa": 142.0,
+        "investment_fees_pa": 245.0,
+        "transaction_costs_pa": 20.0,
+        "total_fees_pa": 407.0,
+        "source": "HESTA Super PDS (hesta.com.au), verified 2026-08-20"
+      }
+    },
+    "caresuper_accum": {
+      "name": "CareSuper (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0015
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 67.6,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0,
+      "notes": "Administration fees and costs $67.60 p.a. + 0.15% of account (MySuper). Verified against the CareSuper Member PDS in the Superfund PDS folder.",
+      "as_at": "2026 (CareSuper Member PDS)",
+      "source": "CareSuper Member PDS \u2014 Superfund PDS/Industry Funds/CareSuper/member-pds.pdf",
+      "verified": "2026-08-20"
+    },
+    "acclaim_amg_super": {
+      "name": "Acclaim Super (AMG Super wrap)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0054
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.004,
+      "default_txn_pct": 0.0,
+      "notes": "Acclaim Wealth / AMG Super wrap (Fund ABN 52 091 082 058, Trustee Equity Trustees). Admin ~0.54% p.a. DERIVED from a client statement (admin fees $3,404 over ~1.53yr on ~$408k avg), NOT a verified PDS. Investment ICR is a blended estimate across a diversified ETF portfolio incl. ~14% cash. Verify against the AMG Super PDS / Acclaim fee schedule.",
+      "as_at": "2026 (client-statement estimate)",
+      "source": "Acclaim Super client report 21/10/2024-04/05/2026",
+      "verified": false
+    },
+    "acclaim_super": {
+      "name": "Acclaim Super (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 250000,
+          "rate": 0.0049
+        },
+        {
+          "up_to": 500000,
+          "rate": 0.0039
+        },
+        {
+          "up_to": 750000,
+          "rate": 0.0029
+        },
+        {
+          "up_to": 1000000,
+          "rate": 0.001
+        },
+        {
+          "up_to": 2000000,
+          "rate": 0.0003
+        },
+        {
+          "up_to": null,
+          "rate": 0.0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 220,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0.0035,
+      "family_grouping": false,
+      "default_icr_pct": 0.0055,
+      "default_txn_pct": 0.0,
+      "notes": "Admin: $220 p.a. flat + tiered % (0.49% first $250k, 0.39% next $250k, 0.29% next $250k, 0.10% next $250k, 0.03% next $1M, nil above $2M). Cash margin up to 0.35% p.a. No buy-sell spread or switching fee. Default ICR estimated ~0.55% p.a. for high-growth AMG options \u2014 verify against Acclaim AIB for actual investment option.",
+      "as_at": "2024-03 (PDS Mar 2024; Jul 2026 administrator change \u2014 fees to be re-verified)",
+      "source": "Acclaim Super & Pension PDS March 2024, p.5 (Section 6)",
+      "verified": false
+    },
+    "mediasuper_accum": {
+      "name": "Media Super (accumulation)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0019
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0044,
+      "default_txn_pct": 0.0012,
+      "notes": "Media Super merged into Cbus (2022); fees per Cbus: admin $1/week ($52 p.a.) + 0.19% p.a.; investment 0.44%; txn 0.12%. Verified vs PDS.",
+      "as_at": "2026 (PDS)",
+      "source": "Media Super Industry PDS \u2014 Superfund PDS/Industry Funds/MediaSuper/industry-pds.pdf",
+      "verified": "2026-08-20"
+    },
+    "qsuper_accum": {
+      "name": "QSuper Accumulation (Lifetime Outlook)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0006
+        }
+      ],
+      "admin_fee_max_pa": 500,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 57.2,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0041,
+      "default_txn_pct": 0.0005,
+      "as_at": "2026-07-01",
+      "source": "QSuper Accumulation Account PDS (1 July 2026)",
+      "verified": true,
+      "notes": "Admin: .10/week (.20 p.a.) + 0.06% p.a. capped at  p.a. Investment fee 0.41% p.a. for Lifetime Outlook. Transaction costs 0.05% p.a. QSuper is part of Australian Retirement Trust ABN 60 905 115 063."
+    },
+    "mlc_super_accum": {
+      "name": "MLC MasterKey Super & Pension",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0021
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 78,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0006,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0089,
+      "default_txn_pct": 0.0003,
+      "notes": "Admin 0.21% p.a. + $78 p.a. ($1.50/wk) + ~0.06% p.a. (reserves 0.04% + trustee levy 0.02%). Investment (MLC Balanced) 0.89% (incl 0.14% perf fee); txn 0.03%. Verified vs MLC Super & Pension PDS.",
+      "as_at": "2026 (PDS)",
+      "source": "MLC Super & Pension PDS \u2014 Superfund PDS/Retail Funds/MLC Super/Super & Pension.pdf",
+      "verified": "2026-08-20"
+    },
+    "vanguard_super_accum": {
+      "name": "Vanguard Super SaveSmart",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 300000,
+          "rate": 0.0028
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 0,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.0005,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0021,
+      "default_txn_pct": 0.0002,
+      "notes": "Admin 0.28% p.a. (not charged on balance above $300,000) + 0.05% p.a. ORFR (charged on full balance). Investment (MySuper Lifecycle) 0.21% p.a.; transaction 0.02% p.a. Buy-sell spread 0.00-0.08% (contingent, excluded). Combined admin+investment capped at 3% for balances <$6,000. Verified vs PDS.",
+      "as_at": "2026 (Vanguard Super SaveSmart PDS)",
+      "source": "Vanguard Super SaveSmart PDS \u2014 Superfund PDS/Retail Funds/Vanguard Super/Vanguard_Super-SaveSmart_PDS.pdf",
+      "verified": "2026-08-20"
+    },
+    "amp_mynorth_super": {
+      "name": "AMP MyNorth Super (Choice menu)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.0028
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 180,
+      "fixed_fee_pa": 180,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.000119,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0085,
+      "default_txn_pct": 0.001,
+      "notes": "Choice menu. Admin fee = greater of $180 p.a. or tiered % (Choice 0.00-0.28%; modelled at the 0.28% top rate + $180 minimum \u2014 the % steps down for large balances, so this may overstate admin above ~$500k) PLUS $180 p.a. account fee + 0.010% trustee + 0.0019% reserves. Investment is managed-portfolio-specific (0.84-0.86% for the balanced/equity examples; default 0.85% \u2014 supply the chosen portfolio's fee). Transaction 0.00-0.15% (option-specific). Cash account investment fee 1.40% p.a. on cash. Select menu admin is 0.00-0.20%. Verified vs PDS worked examples (Ex.5: $50k Balanced = $869.30).",
+      "as_at": "2026 (AMP MyNorth Super/Pension PDS)",
+      "source": "AMP MyNorth Super/Pension PDS \u2014 Superfund PDS/Retail Funds/Amp Mynorth/my-north-super-pension-pds Part A.pdf",
+      "verified": "2026-08-20"
+    },
+    "australiansuper_pension": {
+      "name": "AustralianSuper (Choice Income / pension)",
+      "type": "pension",
+      "admin_tiers": [
+        {
+          "up_to": null,
+          "rate": 0.001
+        }
+      ],
+      "admin_fee_max_pa": 600,
+      "admin_fee_min_pa": 0,
+      "fixed_fee_pa": 52,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0047,
+      "default_txn_pct": 0.0006,
+      "notes": "Choice Income / TTR Income pension account. Administration: $1/week flat ($52 p.a.) + 0.10% p.a. CAPPED AT $600 p.a. (not $350 \u2014 cap differs from accumulation). UPCOMING CHANGE: admin fees for Choice Income / TTR Income accounts changing effective 1 November 2026 \u2014 re-verify at australiansuper.com/FeeChange.",
+      "as_at": "2026-08-20",
+      "source": "AustralianSuper \u2014 australiansuper.com/why-choose-us/fees-costs",
+      "verified": "2026-08-20",
+      "pds_example": {
+        "balance": 50000,
+        "option": "Balanced (MySuper)",
+        "admin_fees_pa": 102,
+        "investment_fees_pa": 235,
+        "transaction_costs_pa": 30,
+        "total_fees_pa": 367,
+        "note": "Admin fee cap is $600 p.a. for pension accounts (vs $350 for accumulation). Otherwise fees match Balanced option structure.",
+        "source": "AustralianSuper PDS \u2014 Balanced option, $50,000 balance, assumed same as accumulation"
+      }
+    },
+    "netwealth_super_core": {
+      "name": "Netwealth Super Accelerator Core",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 750000,
+          "rate": 0.0015
+        },
+        {
+          "up_to": null,
+          "rate": 0
+        }
+      ],
+      "admin_fee_max_pa": null,
+      "admin_fee_min_pa": 225,
+      "fixed_fee_pa": 60,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.00023,
+      "min_cash_pct": 0.01,
+      "cash_margin_pct": 0,
+      "family_grouping": true,
+      "default_icr_pct": 0.006,
+      "default_txn_pct": 0.001,
+      "notes": "Super Accelerator CORE (limited menu). Account fee = greater of $225 p.a. or (0.15% on $0-$750k, nil above, + $60 p.a.). PLUS 0.023% ORFR (capped $300). Modelled $50k admin ~$237 vs PDS cost-of-product $243.65. Investment option-specific.",
+      "as_at": "2025-10-01 (Netwealth Super Accelerator PDS)",
+      "source": "Netwealth Super Accelerator PDS (1 Oct 2025), p.22 \u2014 Superfund PDS/Retail Funds/Netwealth/Netwealth Accelerator PDS.pdf",
+      "verified": "2026-08-20"
+    },
+    "amp_super_fund": {
+      "name": "AMP Super Fund (SignatureSuper)",
+      "type": "super",
+      "admin_tiers": [
+        {
+          "up_to": 500000,
+          "rate": 0.0019
+        },
+        {
+          "up_to": null,
+          "rate": 0.0
+        }
+      ],
+      "admin_fee_max_pa": 950,
+      "admin_fee_min_pa": null,
+      "fixed_fee_pa": 78,
+      "expense_recovery_fixed_pa": 0,
+      "expense_recovery_pct": 0.00063,
+      "min_cash_pct": 0,
+      "cash_margin_pct": 0,
+      "family_grouping": false,
+      "default_icr_pct": 0.0047,
+      "default_txn_pct": 0.0005,
+      "notes": "AMP Super (aka SignatureSuper), USI AMP0195AU, trustee N.M. Superannuation Pty Ltd ABN 31 008 428 322. Admin fee: $78 p.a. fixed + 0.19% p.a. sliding (capped $950 p.a., equivalent to 0% above $500k) + 0.014% p.a. trustee fee (from account) + 0.049% p.a. paid from fund assets. Combined trustee+expense recovery = 0.063% p.a. modelled as expense_recovery_pct. Investment fees for non-MySuper options (e.g. Future Directions Balanced) are NOT in the main PDS \u2014 sourced from the investment guide at amp.com.au/ampsuper. Default ICR of 0.47% is for AMP MySuper Lifestages 1970s (from PDS). For Future Directions Balanced, supply explicit icr_pct from the investment guide. Transaction cost allowance: 0\u20130.18% pa (option-specific range per PDS; default 0.05%).",
+      "as_at": "2026-07-01",
+      "source": "AMP Super PDS dated 25 May 2026 + PDS update effective 1 July 2026 (trustee fee 0.015%\u21920.014%); investment guide for option-specific ICRs",
+      "verified": "2026-09-01"
+    }
+  }
+}

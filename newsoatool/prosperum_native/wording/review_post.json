@@ -1,0 +1,976 @@
+{
+  "title": "Annual Review - Post-meeting",
+  "version": "1.0",
+  "status": "Prosperum's 2026 XPLAN/iComply 'Annual Review' wording (8 pre-meeting, 4 post-meeting samples, both advisers) with every FIX in Prosperum Template Specs/review_spec.md sections 2-4 and 7 applied. Awaiting Prosperum / Banyan approval before client use (open items: review_spec.md section 8).",
+  "source": "review_spec.md 2, 3, 4, 7 (4 post-meeting Annual Reviews, 2026). B7 is a short client meeting summary; the 22-question meeting record is the adviser file note in review_agenda.json and never goes to the client",
+  "switches": {
+    "Joint": "automatic: Client2FirstName given -> 'you both' / 'investors'",
+    "AdviserIsDirector": "automatic from practices.json (not used in this document)",
+    "AllocationVariance": "automatic from the asset allocation (not used in this document)",
+    "HasSmsf": "a personal SMSF is shown further below as an entity -> pointer sentence under Superannuation Funds (SmsfName)",
+    "Entity1": "print an A3.2 section for Entity1Name (SMSF, company or trust); leave false for entities whose tables are all empty",
+    "Entity2": "as Entity1",
+    "Entity3": "as Entity1 (more than three entities: see engine gaps)",
+    "Entity1Smsf": "Entity1 is an SMSF -> Member Details table",
+    "Entity2Smsf": "as Entity1Smsf",
+    "Entity3Smsf": "as Entity1Smsf",
+    "SplitProfiles": "clients' individual profiles differ and a joint profile is set -> client 1, client 2, then joint block",
+    "ManagedPortfolio": "any holding is a Pearl / MDA / SMA managed portfolio -> active allocation comment + managed-portfolio trades note",
+    "HasPortfolio": "at least one entity has platform data -> Investment Review",
+    "PortfolioClosed": "every entity's closing value is under $1 -> closed/transferred sentence instead (set HasPortfolio false)",
+    "PerformanceAvailable": "the feed has performance data for the period (false -> 'Performance data not available for this period.')",
+    "PlatformTransfer": "additions/withdrawals include a platform transfer -> note (OldPlatform, NewPlatform)",
+    "HasTrades": "there are cash trades outside a managed portfolio -> Purchases and Sales table",
+    "AdviceDocumentIssued": "REQUIRED (no default): an ROA/SoA records the meeting outcome -> refer to it (AdviceDocument, AdviceDocumentDate)",
+    "OsaRequired": "new arrangement or terms changed -> Ongoing Service Agreement letter (Banyan to confirm, spec D-08); renewals use the OFA form alone"
+  },
+  "switch_defaults": {
+    "HasSmsf": false,
+    "Entity1": false,
+    "Entity2": false,
+    "Entity3": false,
+    "Entity1Smsf": false,
+    "Entity2Smsf": false,
+    "Entity3Smsf": false,
+    "SplitProfiles": false,
+    "ManagedPortfolio": false,
+    "HasPortfolio": true,
+    "PortfolioClosed": false,
+    "PerformanceAvailable": true,
+    "PlatformTransfer": false,
+    "HasTrades": false,
+    "OsaRequired": false
+  },
+  "codes": {
+    "DocDate": "the MEETING date (YYYY-MM-DD): the post-meeting report is regenerated at the meeting (D-13)",
+    "AddresseeBlock": "formal addressee and postal address, one item per line (\\n); single formal style per ofa_feeconsent_spec.md 2.2",
+    "Salutation": "preferred first names joined with ' and ' (also used as the body-text form of address)",
+    "PreparedFor": "formal names for the cover, same people as the salutation",
+    "SituationNames": "legal first names and surname for the A3.1 heading, e.g. 'Alan and Beth Sampleton'",
+    "SmsfName": "the FUND's name, never the corporate trustee's (HasSmsf)",
+    "Entity1Name..Entity3Name": "entity name for each A3.2 section (Entity1..Entity3); SMSF = fund name",
+    "ProfileName": "household / joint risk profile (automatic from allocation.profile_name)",
+    "Client1PrefName, Client2PrefName, Client1ProfileName, Client2ProfileName": "SplitProfiles only",
+    "PeriodEndDate": "last month-end before the run date (performance period end)",
+    "ValuationDate": "date of the platform holdings valuation",
+    "OldPlatform, NewPlatform": "PlatformTransfer only",
+    "ClosedPlatform": "PortfolioClosed only",
+    "DataDate": "date the report data (fact find, holdings) is as at",
+    "MeetingDate": "review meeting date",
+    "AdviceDocument": "'Record of Advice' | 'Statement of Advice' (AdviceDocumentIssued)",
+    "AdviceDocumentDate": "date of that ROA/SoA (AdviceDocumentIssued)",
+    "FeeConsentFormTitle": "exact title of the companion fee consent form (OsaRequired)",
+    "Client1FullName, Client2FullName": "OSA signatories, title and full name; same people and order as AddresseeBlock and Salutation (OsaRequired)"
+  },
+  "tables": {
+    "T_PersonalDetails": "ONE table for singles and couples: head ['Description', c1_pref, (c2_pref)]; rows Age, Date of birth (DD/MM/YYYY), Marital status, Australian Tax Resident, (Resident Status), Preferred Contact, Preferred Address; group1 rows 'Employment', 'Health', 'Estate Planning'; EPOA normalised Yes/No; blanks 'Not provided'; no blank rows",
+    "T_Dependants": "head Name | Date of birth | Dependent until age; empty: 'You have no children/dependants or do not wish to include them.'",
+    "T_Income": "head Income | Owner | Amount (p.a.); description only (no XPLAN 'Category (desc)'); annual = amount x periods (checked upstream); no duplicate benefits; total row 'Total income (per annum)'",
+    "T_Expenditure": "head Expense | Owner | Amount (p.a.); no policy/account numbers in labels; no placeholder amounts; total 'Total expenses (per annum)'; empty: 'You have no expenditure under your personal name.'",
+    "T_LifestyleAssets / T_InvestmentAssets": "head Description | Owner | Amount; total row 'Total'; no $0 closed accounts; empty: 'You do not have any lifestyle assets.' / 'You do not have any investment assets.'",
+    "T_Liabilities": "head Description | Details | Owner | Outstanding; no '(0.00% rate)' when unknown; empty: 'You do not have any liabilities.' or 'You have chosen to not disclose information on your liabilities to us.'",
+    "T_Super": "head Description | Insurance | Beneficiaries | Current Balance; group1 row per member; member no. masked to last 4; balance '–' if unknown; lapsed/expired nominations flagged to the agenda (Q9); empty: 'You have no superannuation funds.'",
+    "T_Pensions": "head Description | Type | Beneficiaries | Current Balance; correct pension type (defined benefit != Allocated Pension); empty: 'You have no pension funds.'",
+    "T_Insurance": "head Cover | Type | Sub-Type | Life Insured | Amount; group1 row per life insured, group2 row per policy '<insurer> - <product> (ending nnnn)' with the premium; reject unknown insurer or $0 premium; empty: 'You have no personal insurance policies under your personal name.' or 'You have chosen to not disclose information on your insurance to us.'",
+    "T_EntityNDetails": "SMSF: Name of Fund, Type of Fund, ABN (NN NNN NNN NNN), Trustee(s) (current structure only), Director(s), Complying status, Date of Trust Deed, Location of Deed. Company/trust: Name, Trading name, ABN, Total issued shares, Director(s), Shareholder(s). NEVER a TFN row",
+    "T_EntityNMembers": "EntityNSmsf only; empty: 'You have not provided any member details.'",
+    "T_EntityN<Income|Expenditure|LifestyleAssets|InvestmentAssets|Liabilities|Insurance>": "as the personal tables, head 'Description | Owner | Amount'; empty states end 'under <entity name>.'; no SMSF-internal labels",
+    "T_Benchmark (and T_Client1Benchmark / T_Client2Benchmark)": "head Asset Class | Recommended Target Asset Allocation | Minimum | Maximum; rows in the Asset Allocation order (Domestic Cash, Domestic Fixed Interest, International Cash, International Fixed Interest, Total for Defensive Assets, Domestic Equity, Domestic Property, International Equity, International Property, Total for Growth Assets, Total); MUST be the house benchmark for ProfileName and the same numbers as allocation.profile; 0% rows '0.00% | – | –'",
+    "T_Objectives": "head Timeframe | Objective | Progress; second person; pre-meeting Progress = 'To be reviewed at our meeting'; post-meeting = On Track | Partially met | Not on track | Achieved; never empty (stop and flag instead)",
+    "T_PortfolioSummary": "head Entity | Portfolio Balance | Income & Growth | 12-Month Return*; no $0/0.00% entity rows; Income & Growth reconciles to reinvested income + income received + growth; grand row 'Grand Total'",
+    "T_PortfolioMovement": "two columns; Opening, Additions, Withdrawals $(n), Fees and Taxes, Reinvested Income, Growth, Closing, Total Income Received, Period IRR (After Fees), Annualised IRR (After Fees); must reconcile +/-$1",
+    "T_EntityPerformance": "head Entity | Portfolio Value | 12-Month Return",
+    "T_Performance": "head Investment | Market Value At Start | Market Value At End | Income and Growth | 12 Month Return; group1 entity, group2 account; '(sold during the period)' / '(bought during the period)'; failed cell '–' (flagged), never an XPLAN error",
+    "T_PurchasesSales": "HasTrades; head Trade Date | Quantity | Unit Price | Total Amount; group1 entity, group2 Purchases/Sales, group3 account - security; no $0 corporate actions; no managed-portfolio rebalance trades",
+    "T_MeetingSummary": "head Topic | What we discussed; 3-6 rows in client language, second person, spell-checked; no third-party health/family detail; no market commentary as a reason for decisions; no recommendations"
+  },
+  "blocks": [
+    {
+      "t": "title",
+      "text": "Annual Review"
+    },
+    {
+      "t": "p",
+      "text": "Prepared for:",
+      "bold": true
+    },
+    {
+      "t": "p",
+      "text": "{{PreparedFor}}"
+    },
+    {
+      "t": "p",
+      "text": "{{DocDate}}"
+    },
+    {
+      "t": "p",
+      "text": "Information in this report is as at {{DataDate}}."
+    },
+    {
+      "t": "p",
+      "text": "Prepared by {{AdviserName}} (ASIC Adviser No. {{AdviserARN}}), {{ARRelationship}} {{LicenseeName}}, Australian Financial Services Licence No. {{AFSL}}. {{PracticeName}}, ABN {{PracticeABN}}, {{PracticeAddress}}. Telephone {{PracticePhone}}. Email {{AdviserEmail}}."
+    },
+    {
+      "t": "small",
+      "text": "This document contains information supplied by third parties. Whilst every effort and care has been exercised, the details herein are based on information believed to be accurate and reliable. However, no warranty of accuracy, reliability or completeness is given (save for any statutory liability which cannot be excluded), therefore no responsibility or liability can be accepted for errors or omissions."
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "p",
+      "text": "{{DocDate}}"
+    },
+    {
+      "t": "lines",
+      "text": "{{AddresseeBlock}}"
+    },
+    {
+      "t": "p",
+      "text": "Dear {{Salutation}},"
+    },
+    {
+      "t": "p",
+      "text": "About Your Review",
+      "bold": true
+    },
+    {
+      "t": "p",
+      "text": "Thank you for the opportunity to review your financial affairs. As part of this review I will re-assess your personal circumstances, risk profile, needs and objectives."
+    },
+    {
+      "t": "p",
+      "text": "Reviewing your financial affairs regularly helps us check your progress towards your goals. This report gives you an overall picture of how you are tracking towards them, detailed information on your investments, and the opportunity to make sure we have your current details on file."
+    },
+    {
+      "t": "p",
+      "text": "Please be aware this review report does not contain nor is it intended to convey any recommendations. If I recommend a significant change or there is a significant change to your personal circumstances, needs or objectives, I will provide you with a Statement of Advice explaining the changes and my recommendations. If we agree no change is needed, I will confirm this in a Record of Advice."
+    },
+    {
+      "t": "p",
+      "text": "Please take the time to review the report. If you find any personal information is no longer up to date, or you have any questions about the report, please contact me."
+    },
+    {
+      "t": "p",
+      "text": "We look forward to working with you to help you achieve your financial goals and objectives."
+    },
+    {
+      "t": "p",
+      "text": "Yours sincerely,"
+    },
+    {
+      "t": "p",
+      "text": "{{AdviserSignoff}}"
+    },
+    {
+      "t": "p",
+      "text": "{{PracticeShortName}}"
+    },
+    {
+      "t": "p",
+      "text": "{{ARRelationship}} {{LicenseeName}}, AFSL {{AFSL}}"
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Your Personal and Financial Position"
+    },
+    {
+      "t": "p",
+      "text": "Here is the current summary of the relevant aspects of your personal and financial details that you have provided to us since the beginning of our services to you."
+    },
+    {
+      "t": "h2",
+      "text": "{{SituationNames}}'s Current Situation"
+    },
+    {
+      "t": "slot",
+      "name": "T_PersonalDetails"
+    },
+    {
+      "t": "h3",
+      "text": "Children/Dependants"
+    },
+    {
+      "t": "slot",
+      "name": "T_Dependants"
+    },
+    {
+      "t": "h3",
+      "text": "Income"
+    },
+    {
+      "t": "slot",
+      "name": "T_Income"
+    },
+    {
+      "t": "h3",
+      "text": "Expenditure"
+    },
+    {
+      "t": "slot",
+      "name": "T_Expenditure"
+    },
+    {
+      "t": "h3",
+      "text": "Lifestyle Assets"
+    },
+    {
+      "t": "slot",
+      "name": "T_LifestyleAssets"
+    },
+    {
+      "t": "h3",
+      "text": "Investment Assets"
+    },
+    {
+      "t": "slot",
+      "name": "T_InvestmentAssets"
+    },
+    {
+      "t": "h3",
+      "text": "Liabilities"
+    },
+    {
+      "t": "slot",
+      "name": "T_Liabilities"
+    },
+    {
+      "t": "h3",
+      "text": "Superannuation Funds"
+    },
+    {
+      "t": "slot",
+      "name": "T_Super"
+    },
+    {
+      "t": "if",
+      "when": "HasSmsf",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Details of your self-managed superannuation fund, {{SmsfName}}, are shown further below."
+        }
+      ]
+    },
+    {
+      "t": "h3",
+      "text": "Pension Funds"
+    },
+    {
+      "t": "slot",
+      "name": "T_Pensions"
+    },
+    {
+      "t": "h3",
+      "text": "Personal Insurance Policies"
+    },
+    {
+      "t": "slot",
+      "name": "T_Insurance"
+    },
+    {
+      "t": "if",
+      "when": "Entity1",
+      "blocks": [
+        {
+          "t": "h2",
+          "text": "{{Entity1Name}}'s Current Financial Situation"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1Details"
+        },
+        {
+          "t": "if",
+          "when": "Entity1Smsf",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Member Details"
+            },
+            {
+              "t": "slot",
+              "name": "T_Entity1Members"
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Income"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1Income"
+        },
+        {
+          "t": "h3",
+          "text": "Expenditure"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1Expenditure"
+        },
+        {
+          "t": "h3",
+          "text": "Lifestyle Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1LifestyleAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Investment Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1InvestmentAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Liabilities"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1Liabilities"
+        },
+        {
+          "t": "h3",
+          "text": "Insurance Policies"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity1Insurance"
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "when": "Entity2",
+      "blocks": [
+        {
+          "t": "h2",
+          "text": "{{Entity2Name}}'s Current Financial Situation"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2Details"
+        },
+        {
+          "t": "if",
+          "when": "Entity2Smsf",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Member Details"
+            },
+            {
+              "t": "slot",
+              "name": "T_Entity2Members"
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Income"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2Income"
+        },
+        {
+          "t": "h3",
+          "text": "Expenditure"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2Expenditure"
+        },
+        {
+          "t": "h3",
+          "text": "Lifestyle Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2LifestyleAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Investment Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2InvestmentAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Liabilities"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2Liabilities"
+        },
+        {
+          "t": "h3",
+          "text": "Insurance Policies"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity2Insurance"
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "when": "Entity3",
+      "blocks": [
+        {
+          "t": "h2",
+          "text": "{{Entity3Name}}'s Current Financial Situation"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3Details"
+        },
+        {
+          "t": "if",
+          "when": "Entity3Smsf",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Member Details"
+            },
+            {
+              "t": "slot",
+              "name": "T_Entity3Members"
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Income"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3Income"
+        },
+        {
+          "t": "h3",
+          "text": "Expenditure"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3Expenditure"
+        },
+        {
+          "t": "h3",
+          "text": "Lifestyle Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3LifestyleAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Investment Assets"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3InvestmentAssets"
+        },
+        {
+          "t": "h3",
+          "text": "Liabilities"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3Liabilities"
+        },
+        {
+          "t": "h3",
+          "text": "Insurance Policies"
+        },
+        {
+          "t": "slot",
+          "name": "T_Entity3Insurance"
+        }
+      ]
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Risk Profile"
+    },
+    {
+      "t": "p",
+      "text": "We discussed your attitude to investment risk and your degree of concern regarding several investment related issues. As we discussed, we assess your appetite for, and tolerance of, investment risk to assist us to develop an investment strategy appropriate to your particular circumstances, your concerns around inflation, taxation, capital security, liquidity, current income, ease of management, and estate planning."
+    },
+    {
+      "t": "p",
+      "text": "When designing a portfolio consistent with your risk profile, we considered your preferences, the appropriate exposure to investment sectors and asset classes such as cash, fixed interest, listed property, and shares."
+    },
+    {
+      "t": "unless",
+      "when": "SplitProfiles",
+      "blocks": [
+        {
+          "t": "if",
+          "when": "Joint",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "{{Salutation}}, based on your previous responses to the Risk Profile Questionnaire, your investment history and our discussions about your preferences, experience and knowledge, we have classified you both as ‘{{ProfileName}}’ investors."
+            }
+          ]
+        },
+        {
+          "t": "unless",
+          "when": "Joint",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "{{Salutation}}, based on your previous responses to the Risk Profile Questionnaire, your investment history and our discussions about your preferences, experience and knowledge, we have classified you as a ‘{{ProfileName}}’ investor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "when": "SplitProfiles",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "{{Client1PrefName}}, based on your previous responses to the Risk Profile Questionnaire, your investment history and our discussions about your preferences, experience and knowledge, we have classified you as a ‘{{Client1ProfileName}}’ investor."
+        },
+        {
+          "t": "p",
+          "text": "The following table illustrates the Benchmark Asset Allocation for a ‘{{Client1ProfileName}}’ investor."
+        },
+        {
+          "t": "slot",
+          "name": "T_Client1Benchmark"
+        },
+        {
+          "t": "p",
+          "text": "{{Client2PrefName}}, based on your previous responses to the Risk Profile Questionnaire, your investment history and our discussions about your preferences, experience and knowledge, we have classified you as a ‘{{Client2ProfileName}}’ investor."
+        },
+        {
+          "t": "p",
+          "text": "The following table illustrates the Benchmark Asset Allocation for a ‘{{Client2ProfileName}}’ investor."
+        },
+        {
+          "t": "slot",
+          "name": "T_Client2Benchmark"
+        },
+        {
+          "t": "p",
+          "text": "{{Salutation}}, based on your previous responses to the Risk Profile Questionnaire, your investment history and our discussions about your preferences, experience and knowledge, we have classified your joint risk profile as ‘{{ProfileName}}’."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "The following table illustrates the Benchmark Asset Allocation for a ‘{{ProfileName}}’ investor."
+    },
+    {
+      "t": "slot",
+      "name": "Benchmark"
+    },
+    {
+      "t": "if",
+      "when": "ManagedPortfolio",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Comments:",
+          "bold": true
+        },
+        {
+          "t": "p",
+          "text": "The growth assets and defensive assets mix and your exposure to each of the underlying asset classes will vary over time due to a number of reasons. Your portfolio will be invested taking an active approach to asset allocation and any shorter-term preferences you may have. Therefore, your exposure to each of the asset classes will vary. The active asset allocation will be based on your needs and objectives, transaction costs, market conditions, our research and investment views. The allocation will also be impacted by market movements within each of the asset classes."
+        }
+      ]
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Needs and Objectives"
+    },
+    {
+      "t": "p",
+      "text": "At our meeting, we discussed many issues that are important to you, including objectives, financial situation and needs which were prioritised. These are outlined below, with my assessment of your progress:"
+    },
+    {
+      "t": "slot",
+      "name": "T_Objectives"
+    },
+    {
+      "t": "if",
+      "when": "HasPortfolio",
+      "blocks": [
+        {
+          "t": "break"
+        },
+        {
+          "t": "h1",
+          "text": "Investment Review"
+        },
+        {
+          "t": "h3",
+          "text": "Portfolio Summary"
+        },
+        {
+          "t": "if",
+          "when": "PerformanceAvailable",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "{{Salutation}}, over the 12 months to {{PeriodEndDate}} each of your portfolios has reported the following in performance and movement in funds:"
+            },
+            {
+              "t": "slot",
+              "name": "T_PortfolioSummary"
+            },
+            {
+              "t": "small",
+              "text": "*Internal rate of return after fees for the period, not annualised where the period is under 12 months. Past performance is not a reliable indicator of future performance."
+            },
+            {
+              "t": "slot",
+              "name": "T_PortfolioMovement"
+            },
+            {
+              "t": "if",
+              "when": "PlatformTransfer",
+              "blocks": [
+                {
+                  "t": "p",
+                  "text": "Additions and withdrawals include the transfer of your portfolio from {{OldPlatform}} to {{NewPlatform}}."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "unless",
+          "when": "PerformanceAvailable",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Performance data not available for this period."
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Portfolio Valuation"
+        },
+        {
+          "t": "slot",
+          "name": "PortfolioValuation"
+        },
+        {
+          "t": "slot",
+          "name": "AssetAllocation"
+        },
+        {
+          "t": "if",
+          "when": "PerformanceAvailable",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Portfolio Performance"
+            },
+            {
+              "t": "p",
+              "text": "The current value and the returns of your investments are shown below:"
+            },
+            {
+              "t": "slot",
+              "name": "T_EntityPerformance"
+            },
+            {
+              "t": "p",
+              "text": "The following table shows the performance for each investment fund in your portfolios over the 12-month period:"
+            },
+            {
+              "t": "slot",
+              "name": "T_Performance"
+            }
+          ]
+        },
+        {
+          "t": "if",
+          "when": "HasTrades",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Purchases and Sales"
+            },
+            {
+              "t": "p",
+              "text": "The following table shows a record of your purchases and sales in the last 12 months."
+            },
+            {
+              "t": "slot",
+              "name": "T_PurchasesSales"
+            }
+          ]
+        },
+        {
+          "t": "if",
+          "when": "ManagedPortfolio",
+          "blocks": [
+            {
+              "t": "unless",
+              "when": "HasTrades",
+              "blocks": [
+                {
+                  "t": "h3",
+                  "text": "Purchases and Sales"
+                }
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Trades in your managed portfolio are made by the portfolio manager. A full transaction list is available on request or on your platform statement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "when": "PortfolioClosed",
+      "blocks": [
+        {
+          "t": "break"
+        },
+        {
+          "t": "h1",
+          "text": "Investment Review"
+        },
+        {
+          "t": "p",
+          "text": "Your portfolio administered through {{ClosedPlatform}} was closed/transferred during the period. A valuation is not shown."
+        }
+      ]
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Summary of Our Meeting"
+    },
+    {
+      "t": "p",
+      "text": "Thank you for meeting with me on {{MeetingDate}}. Below is a short summary of what we discussed. This summary does not contain any recommendations."
+    },
+    {
+      "t": "slot",
+      "name": "T_MeetingSummary"
+    },
+    {
+      "t": "if",
+      "when": "AdviceDocumentIssued",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "The advice arising from our meeting is set out in your {{AdviceDocument}} dated {{AdviceDocumentDate}}. Please read it together with this report."
+        }
+      ]
+    },
+    {
+      "t": "unless",
+      "when": "AdviceDocumentIssued",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "If any advice arises from our meeting, I will provide it to you in a Statement of Advice or Record of Advice."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "If anything in this summary is not as you remember it, or your circumstances change, please contact me."
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Important Information"
+    },
+    {
+      "t": "p",
+      "text": "Values and returns in this report are based on information provided by your platform and product providers as at {{PeriodEndDate}} (performance) and {{ValuationDate}} (valuations). Returns are shown after fees unless stated otherwise. Past performance is not a reliable indicator of future performance. This report is a summary of your current position and does not contain personal advice. Any recommendation will be provided to you in a Statement of Advice or Record of Advice."
+    },
+    {
+      "t": "if",
+      "when": "OsaRequired",
+      "blocks": [
+        {
+          "t": "break"
+        },
+        {
+          "t": "p",
+          "text": "{{MeetingDate}}"
+        },
+        {
+          "t": "lines",
+          "text": "{{AddresseeBlock}}"
+        },
+        {
+          "t": "p",
+          "text": "Dear {{Salutation}},"
+        },
+        {
+          "t": "h1",
+          "text": "Ongoing Service Agreement"
+        },
+        {
+          "t": "p",
+          "text": "As your financial adviser, our role is to provide advice that helps you work towards your financial goals."
+        },
+        {
+          "t": "p",
+          "text": "The purpose of this letter is to set out the terms and conditions of our services, while the attached form, ‘{{FeeConsentFormTitle}}’, details the services we will provide, the fees payable, and the account from which these fees will be deducted. We cannot enter into an Ongoing Service Agreement without this agreement, and the fee consent signed and dated by you."
+        },
+        {
+          "t": "p",
+          "text": "Our advice fees may be partially or fully tax deductible; you should consult your registered tax agent or accountant to obtain specific advice about the tax-deductibility of our fees."
+        },
+        {
+          "t": "p",
+          "text": "If we provide advice and for any reason you elect not to proceed with the recommendations, you will be liable for the associated fees to cover the cost or expense incurred for work already undertaken on your behalf."
+        },
+        {
+          "t": "p",
+          "text": "If your circumstances, or the scope of the advice you require, changes significantly and a new Statement of Advice is required, additional advice preparation fees may be payable. This will be discussed with you and agreed to prior to any work commencing."
+        },
+        {
+          "t": "p",
+          "text": "Fees can be paid by way of deduction from your investments/super; however, you may elect to pay by cheque or direct debit. You can nominate and amend your chosen method of payment at any time. If you change how you want to pay your fees, we will provide you with another fee consent form."
+        },
+        {
+          "t": "h3",
+          "text": "Commencement and Terms of the Agreement"
+        },
+        {
+          "t": "p",
+          "text": "The commencement date of this arrangement is the date you sign this agreement. Upon signing this agreement, any existing service agreement between us is deemed to be automatically terminated and replaced by this agreement."
+        },
+        {
+          "t": "p",
+          "text": "We may amend the terms on which we provide our services (including the fees we charge for those services) by the mutual agreement of the parties, or by providing you 30 days’ written notice."
+        },
+        {
+          "t": "h3",
+          "text": "Renewing this agreement"
+        },
+        {
+          "t": "p",
+          "text": "You will be required to consent to renew this agreement and continue to deduct ongoing fees annually."
+        },
+        {
+          "t": "p",
+          "text": "We will provide you with a Fee Consent Form to renew your ongoing fee deduction within 60 days before the 12-month anniversary of you entering into this agreement, or no later than 150 days after the anniversary date. The Fee Consent Form will explain the services we will provide, and the fees we will charge, for the following year. If you wish to renew the agreement, you will need to sign, date and return that form to us within the timeframe specified at that time."
+        },
+        {
+          "t": "h3",
+          "text": "Termination"
+        },
+        {
+          "t": "p",
+          "text": "You may terminate or vary the agreement at any time by notifying us in writing. You may also vary or withdraw your consent to the deduction of advice fees at any time by providing written notice to us, your account provider or superannuation fund."
+        },
+        {
+          "t": "p",
+          "text": "We may also terminate the agreement at any time by providing written notice to you."
+        },
+        {
+          "t": "p",
+          "text": "If this agreement expires or is terminated, no further advice will be provided, or fees charged."
+        },
+        {
+          "t": "h3",
+          "text": "Your Participation"
+        },
+        {
+          "t": "p",
+          "text": "To ensure that the services provided continue to meet your needs, your participation is important. As part of this participation, you agree to provide me with all the information required to provide the service you have requested, and to engage with us for a review of your situation."
+        },
+        {
+          "t": "p",
+          "text": "If you choose to withhold or are unable to provide information, or you have provided inaccurate information, then there is a risk that I may not be able to provide you with advice or that the advice I provide is not appropriate for your personal circumstances. If this situation arises, I will warn you of the consequences and ask that you reconsider your stance before proceeding."
+        },
+        {
+          "t": "h3",
+          "text": "Your Acknowledgement"
+        },
+        {
+          "t": "p",
+          "text": "We have discussed these terms, and you have had the opportunity to clarify anything that is unclear. If you have any further queries, please ask me for clarification before agreeing to proceed with the service."
+        },
+        {
+          "t": "p",
+          "text": "If you wish to proceed with the service, please acknowledge this by signing below and returning it to me."
+        },
+        {
+          "t": "p",
+          "text": "By entering into an Ongoing Service Agreement with us, you:"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "agree to be bound by the terms and conditions of this agreement;",
+            "acknowledge that this agreement will continue, subject to your annual renewal, until such time as either party provides notice of termination in writing;",
+            "have read, understood and agree to the services we will provide, and the fees you will be charged, in the attached form, ‘{{FeeConsentFormTitle}}’;",
+            "acknowledge that entering into this agreement will automatically replace and terminate any existing service agreement between us; and",
+            "acknowledge that on termination we will cease charging you fees and cease providing you with the services under this agreement."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Signed: ___________________________________"
+        },
+        {
+          "t": "p",
+          "text": "{{Client1FullName}}"
+        },
+        {
+          "t": "p",
+          "text": "Date: ____ / ____ / ________"
+        },
+        {
+          "t": "if",
+          "when": "Joint",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Signed: ___________________________________"
+            },
+            {
+              "t": "p",
+              "text": "{{Client2FullName}}"
+            },
+            {
+              "t": "p",
+              "text": "Date: ____ / ____ / ________"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "allocation_mode": "review"
+}

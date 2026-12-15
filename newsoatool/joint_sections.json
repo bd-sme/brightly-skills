@@ -1,0 +1,41 @@
+{
+  "_comment": "Joint SOA section map (newsoatool/JOINT_SOA_PLAN.md). Keys are Heading 1 titles, normalised: lower case, every run of non-letters/digits replaced by one space. A title not listed here is treated as per_person (nothing is dropped) and flagged for review. shared = kept once (partner A's copy; flagged if B's differs). per_person = partner A's copy then partner B's, each labelled with the person's name. Moved to per_person 2026-11-16 after the first real couple: Risk vs Return (each person's balance projections), Our investment strategy (current fund and return), Appendix 6 (PDS/TMD of each person's model).",
+  "preface": "shared",
+  "shared": [
+    "further information",
+    "further advice and service",
+    "important information",
+    "next steps",
+    "appendix 2 background to strategy recommendations",
+    "appendix 3 managed discretionary account mda",
+    "appendix 8 insurance needs analysis methodology formulas and technical reference"
+  ],
+  "per_person": [
+    "executive summary",
+    "your goals and objectives",
+    "our recommended strategies",
+    "scope of your advice",
+    "advice limitations",
+    "your personal details",
+    "your risk profile",
+    "our strategy recommendations",
+    "fees charges commissions other interests",
+    "salary sacrifice into your superannuation make personal deductible contributions into your superannuation",
+    "estate planning",
+    "investment recommendations",
+    "replacement of product information",
+    "reason for recommended product solution",
+    "other superannuation strategies considered",
+    "implementation",
+    "authority to proceed",
+    "authorisation to collect information",
+    "appendix 1 current underlying investment overview and retirement pathway",
+    "appendix 4 portfolio risk return",
+    "appendix 5 platform fee comparison assumptions",
+    "appendix 7 background to insurance recommendations",
+    "managed discretionary account service agreement",
+    "risk vs return the impact of inflation",
+    "our investment strategy",
+    "appendix 6 product disclosure statements and target market determinations"
+  ]
+}

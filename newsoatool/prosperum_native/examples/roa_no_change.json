@@ -1,0 +1,42 @@
+{
+  "_note": "Fictional client for tests and as a model for Brightly. No real client data.",
+  "document": "roa_no_change",
+  "AdviserName": "Scott Brouwer",
+  "DocDate": "2026-11-12",
+  "AddresseeBlock": "Mr Alan and Mrs Beth Sampleton\n12 Example Street\nSandringham VIC 3191",
+  "Salutation": "Alan and Beth",
+  "PreparedFor": "Mr Alan Sampleton and Mrs Beth Sampleton",
+  "Client2FirstName": "Beth",
+  "MeetingMode": "in our meeting",
+  "MeetingDate": "2026-11-05",
+  "PreviousSoADate": "2023-10-01",
+  "PrimaryObjective": "funding a comfortable retirement income",
+  "OngoingFee": "$4,400.00 p.a.",
+  "OsaDate": "2026-09-30",
+  "switches": {"Pearl": true, "HasOngoingFee": true},
+  "portfolio": [
+    {"entity": "Alan and Beth Sampleton (Joint)", "accounts": [
+      {"name": "Bank cash account - Alan and Beth Sampleton", "holdings": [
+        {"name": "Cash Management Account (DO NOT USE)", "class": "Domestic Cash", "value": 40000}]},
+      {"name": "Pearl Wealth - Alan and Beth Sampleton", "holdings": [
+        {"name": "Platform Cash", "class": "Domestic Cash", "value": 6000, "mc_pct": 0},
+        {"name": "Pearl X Balanced Model", "class": "Domestic Equity", "value": 180000, "mc_pct": 0.55},
+        {"name": "Global Equity ETF", "class": "International Equity", "value": 90000, "mc_pct": 0.18},
+        {"name": "Australian Bond Fund", "class": "Domestic Fixed Interest", "value": 120000, "mc_pct": 0.35},
+        {"name": "N/A", "class": "Domestic Cash", "value": 0}]}]},
+    {"entity": "Sampleton Super Fund", "accounts": [
+      {"name": "SMSF Wrap - Sampleton Super Fund", "holdings": [
+        {"name": "Term Deposit 12 months", "class": "Domestic Cash", "value": 210000, "mc_pct": 0},
+        {"name": "Australian Shares Fund", "class": "Domestic Equity", "value": 60000, "mc_pct": 0.85},
+        {"name": "International Shares Fund", "class": "International Equity", "value": 30000, "mc_pct": 0.95}]}]}
+  ],
+  "allocation": {
+    "profile_name": "Balanced",
+    "profile": {"Domestic Cash": 5, "Domestic Fixed Interest": 35, "Domestic Equity": 30, "Domestic Property": 5, "International Equity": 25},
+    "threshold": 10,
+    "reasons": {
+      "Sampleton Super Fund": "the fund is holding cash to pay the lump sum you plan to withdraw in early 2027, as discussed in our meeting.",
+      "combined": "the higher cash holding in your super fund is set aside for your planned 2027 withdrawal."
+    }
+  }
+}

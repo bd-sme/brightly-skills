@@ -1,0 +1,688 @@
+{
+  "_source": "Brightday Pearl Fact Sheets (SharePoint: Admin ( Do Not Touch )/Templates/Pearl Factsheets)",
+  "_as_at": "31 May 2026",
+  "_note": "Mgt Fee = DASH managed-account management fee (the SOA 'MDA Management Fee'); ICR = underlying investment cost (the SOA 'Investment Fee'). MDA operator fees (admin + provider) are constant and given in mda_operator. Refresh with build_pearl_data.py when new factsheets are published.",
+  "_naming": "Client-facing names used in SOAs map to factsheet families: Pearl Lite = Pearl X (SAA); Pearl X = Pearl X (DAA); Pearl Plus = Pearl Plus. Each portfolio's `client_name`/`aliases` accept either name.",
+  "mda_operator": {
+    "name": "DASH Investment Services",
+    "admin_fixed_pa": 120,
+    "provider_pct": 0.0003,
+    "source": "DASH Managed Account Service — Schedule 2 / SOA fee disclosure"
+  },
+  "portfolios": {
+    "pearl_plus_balanced": {
+      "name": "Pearl Plus Balanced",
+      "client_name": "Pearl Plus Balanced",
+      "aliases": [
+        "M0019",
+        "Pearl Plus Balanced"
+      ],
+      "model_code": "M0019",
+      "family": "Pearl Plus",
+      "client_family": "Pearl Plus",
+      "risk_profile": "Balanced",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0077,
+      "icr_pct": 0.0032,
+      "is_mda": true,
+      "growth_pct": 60,
+      "defensive_pct": 40,
+      "asset_allocation": {
+        "Alternative Assets": 3.0,
+        "Australian Shares": 24.0,
+        "Cash": 8.0,
+        "Fixed Income": 36.0,
+        "International Shares": 24.0,
+        "Real Assets": 5.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 1.7e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_plus_conservative": {
+      "name": "Pearl Plus Conservative",
+      "client_name": "Pearl Plus Conservative",
+      "aliases": [
+        "M0017",
+        "Pearl Plus Conservative"
+      ],
+      "model_code": "M0017",
+      "family": "Pearl Plus",
+      "client_family": "Pearl Plus",
+      "risk_profile": "Conservative",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0077,
+      "icr_pct": 0.0038,
+      "is_mda": true,
+      "growth_pct": 30,
+      "defensive_pct": 70,
+      "asset_allocation": {
+        "Australian Shares": 12.0,
+        "Cash": 12.0,
+        "Fixed Income": 60.0,
+        "International Shares": 12.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001009,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_plus_growth": {
+      "name": "Pearl Plus Growth",
+      "client_name": "Pearl Plus Growth",
+      "aliases": [
+        "M0020",
+        "Pearl Plus Growth"
+      ],
+      "model_code": "M0020",
+      "family": "Pearl Plus",
+      "client_family": "Pearl Plus",
+      "risk_profile": "Growth",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0077,
+      "icr_pct": 0.0029,
+      "is_mda": true,
+      "growth_pct": 80,
+      "defensive_pct": 20,
+      "asset_allocation": {
+        "Alternative Assets": 5.0,
+        "Australian Shares": 32.0,
+        "Cash": 5.0,
+        "Fixed Income": 20.0,
+        "International Shares": 32.0,
+        "Real Assets": 6.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 2e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_plus_high_growth": {
+      "name": "Pearl Plus High Growth",
+      "client_name": "Pearl Plus High Growth",
+      "aliases": [
+        "M0021",
+        "Pearl Plus High Growth"
+      ],
+      "model_code": "M0021",
+      "family": "Pearl Plus",
+      "client_family": "Pearl Plus",
+      "risk_profile": "High Growth",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0077,
+      "icr_pct": 0.0028,
+      "is_mda": true,
+      "growth_pct": 90,
+      "defensive_pct": 10,
+      "asset_allocation": {
+        "Alternative Assets": 5.0,
+        "Australian Shares": 35.0,
+        "Cash": 4.0,
+        "Fixed Income": 13.0,
+        "International Shares": 36.0,
+        "Real Assets": 7.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000999,
+        "buysell_pct": 0.000133,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_plus_moderate": {
+      "name": "Pearl Plus Moderate",
+      "client_name": "Pearl Plus Moderate",
+      "aliases": [
+        "M0018",
+        "Pearl Plus Moderate"
+      ],
+      "model_code": "M0018",
+      "family": "Pearl Plus",
+      "client_family": "Pearl Plus",
+      "risk_profile": "Moderate",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0077,
+      "icr_pct": 0.0034,
+      "is_mda": true,
+      "growth_pct": 45,
+      "defensive_pct": 55,
+      "asset_allocation": {
+        "Alternative Assets": 2.0,
+        "Australian Shares": 18.0,
+        "Cash": 10.0,
+        "Fixed Income": 48.0,
+        "International Shares": 18.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.00102,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_balanced": {
+      "name": "Pearl X (DAA) Balanced",
+      "client_name": "Pearl X Balanced",
+      "aliases": [
+        "M0013",
+        "Pearl X (DAA) Balanced",
+        "Pearl X Balanced"
+      ],
+      "model_code": "M0013",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "Balanced",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.004,
+      "is_mda": true,
+      "growth_pct": 60,
+      "defensive_pct": 40,
+      "asset_allocation": {
+        "Alternative Assets": 3.0,
+        "Australian Shares": 24.0,
+        "Cash": 8.0,
+        "Fixed Income": 36.0,
+        "International Shares": 24.0,
+        "Real Assets": 5.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 1.7e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_conservative": {
+      "name": "Pearl X (DAA) Conservative",
+      "client_name": "Pearl X Conservative",
+      "aliases": [
+        "M0011",
+        "Pearl X (DAA) Conservative",
+        "Pearl X Conservative"
+      ],
+      "model_code": "M0011",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "Conservative",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0042,
+      "is_mda": true,
+      "growth_pct": 30,
+      "defensive_pct": 70,
+      "asset_allocation": {
+        "Australian Shares": 12.0,
+        "Cash": 12.0,
+        "Fixed Income": 60.0,
+        "International Shares": 12.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001009,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_growth": {
+      "name": "Pearl X (DAA) Growth",
+      "client_name": "Pearl X Growth",
+      "aliases": [
+        "M0014",
+        "Pearl X (DAA) Growth",
+        "Pearl X Growth"
+      ],
+      "model_code": "M0014",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "Growth",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0039,
+      "is_mda": true,
+      "growth_pct": 80,
+      "defensive_pct": 20,
+      "asset_allocation": {
+        "Alternative Assets": 5.0,
+        "Australian Shares": 32.0,
+        "Cash": 5.0,
+        "Fixed Income": 20.0,
+        "International Shares": 32.0,
+        "Real Assets": 6.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 2e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_high_conviction": {
+      "name": "Pearl X (DAA) High Conviction",
+      "client_name": "Pearl X High Conviction",
+      "aliases": [
+        "M0016",
+        "Pearl X (DAA) High Conviction",
+        "Pearl X High Conviction"
+      ],
+      "model_code": "M0016",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "High Conviction",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0044,
+      "is_mda": true,
+      "growth_pct": 98,
+      "defensive_pct": 2,
+      "asset_allocation": {
+        "Alternative Assets": 5.0,
+        "Australian Shares": 34.0,
+        "Cash": 4.0,
+        "Fixed Income": 7.0,
+        "International Shares": 45.0,
+        "Real Assets": 5.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000926,
+        "buysell_pct": 0.000402,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_high_growth": {
+      "name": "Pearl X (DAA) High Growth",
+      "client_name": "Pearl X High Growth",
+      "aliases": [
+        "M0015",
+        "Pearl X (DAA) High Growth",
+        "Pearl X High Growth"
+      ],
+      "model_code": "M0015",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "High Growth",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.004,
+      "is_mda": true,
+      "growth_pct": 90,
+      "defensive_pct": 10,
+      "asset_allocation": {
+        "Alternative Assets": 5.0,
+        "Australian Shares": 35.0,
+        "Cash": 4.0,
+        "Fixed Income": 13.0,
+        "International Shares": 36.0,
+        "Real Assets": 7.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000999,
+        "buysell_pct": 0.000133,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_daa_moderate": {
+      "name": "Pearl X (DAA) Moderate",
+      "client_name": "Pearl X Moderate",
+      "aliases": [
+        "M0012",
+        "Pearl X (DAA) Moderate",
+        "Pearl X Moderate"
+      ],
+      "model_code": "M0012",
+      "family": "Pearl X (DAA)",
+      "client_family": "Pearl X",
+      "risk_profile": "Moderate",
+      "mda_operator_applies": true,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.004,
+      "is_mda": true,
+      "growth_pct": 45,
+      "defensive_pct": 55,
+      "asset_allocation": {
+        "Alternative Assets": 2.0,
+        "Australian Shares": 18.0,
+        "Cash": 10.0,
+        "Fixed Income": 48.0,
+        "International Shares": 18.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.00102,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_balanced": {
+      "name": "Pearl X (SAA) Balanced",
+      "client_name": "Pearl Lite Balanced",
+      "aliases": [
+        "M0003",
+        "Pearl Lite Balanced",
+        "Pearl X (SAA) Balanced"
+      ],
+      "model_code": "M0003",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "Balanced",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.003,
+      "is_mda": true,
+      "growth_pct": 60,
+      "defensive_pct": 40,
+      "asset_allocation": {
+        "Alternative Assets": 2.0,
+        "Australian Shares": 28.0,
+        "Cash": 6.0,
+        "Fixed Income": 34.0,
+        "International Shares": 28.0,
+        "Real Assets": 2.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 1.7e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_conservative": {
+      "name": "Pearl X (SAA) Conservative",
+      "client_name": "Pearl Lite Conservative",
+      "aliases": [
+        "M0001",
+        "Pearl Lite Conservative",
+        "Pearl X (SAA) Conservative"
+      ],
+      "model_code": "M0001",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "Conservative",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.003,
+      "is_mda": true,
+      "growth_pct": 30,
+      "defensive_pct": 70,
+      "asset_allocation": {
+        "Australian Shares": 14.0,
+        "Cash": 10.0,
+        "Fixed Income": 60.0,
+        "International Shares": 14.0,
+        "Real Assets": 2.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001009,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_esg_balanced": {
+      "name": "Pearl X (SAA) ESG Balanced",
+      "client_name": "Pearl Lite ESG Balanced",
+      "aliases": [
+        "M0008",
+        "Pearl Lite ESG Balanced",
+        "Pearl X (SAA) ESG Balanced"
+      ],
+      "model_code": "M0008",
+      "family": "Pearl X (SAA) ESG",
+      "client_family": "Pearl Lite ESG",
+      "risk_profile": "Balanced",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0039,
+      "is_mda": true,
+      "growth_pct": null,
+      "defensive_pct": null,
+      "asset_allocation": {
+        "Australian Shares": 30.0,
+        "Cash": 6.0,
+        "Fixed Income": 34.0,
+        "International Shares": 30.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 1.7e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_esg_growth": {
+      "name": "Pearl X (SAA) ESG Growth",
+      "client_name": "Pearl Lite ESG Growth",
+      "aliases": [
+        "M0009",
+        "Pearl Lite ESG Growth",
+        "Pearl X (SAA) ESG Growth"
+      ],
+      "model_code": "M0009",
+      "family": "Pearl X (SAA) ESG",
+      "client_family": "Pearl Lite ESG",
+      "risk_profile": "Growth",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0044,
+      "is_mda": true,
+      "growth_pct": null,
+      "defensive_pct": null,
+      "asset_allocation": {
+        "Australian Shares": 40.0,
+        "Cash": 4.0,
+        "Fixed Income": 16.0,
+        "International Shares": 40.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 2e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_esg_high_growth": {
+      "name": "Pearl X (SAA) ESG High Growth",
+      "client_name": "Pearl Lite ESG High Growth",
+      "aliases": [
+        "M0010",
+        "Pearl Lite ESG High Growth",
+        "Pearl X (SAA) ESG High Growth"
+      ],
+      "model_code": "M0010",
+      "family": "Pearl X (SAA) ESG",
+      "client_family": "Pearl Lite ESG",
+      "risk_profile": "High Growth",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0047,
+      "is_mda": true,
+      "growth_pct": null,
+      "defensive_pct": null,
+      "asset_allocation": {
+        "Australian Shares": 45.0,
+        "Cash": 3.0,
+        "Fixed Income": 7.0,
+        "International Shares": 45.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000999,
+        "buysell_pct": 0.000133,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_esg_moderate": {
+      "name": "Pearl X (SAA) ESG Moderate",
+      "client_name": "Pearl Lite ESG Moderate",
+      "aliases": [
+        "M0007",
+        "Pearl Lite ESG Moderate",
+        "Pearl X (SAA) ESG Moderate"
+      ],
+      "model_code": "M0007",
+      "family": "Pearl X (SAA) ESG",
+      "client_family": "Pearl Lite ESG",
+      "risk_profile": "Moderate",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.0055,
+      "icr_pct": 0.0036,
+      "is_mda": true,
+      "growth_pct": null,
+      "defensive_pct": null,
+      "asset_allocation": {
+        "Australian Shares": 22.5,
+        "Cash": 8.0,
+        "Fixed Income": 47.0,
+        "International Shares": 22.5
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.00102,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_growth": {
+      "name": "Pearl X (SAA) Growth",
+      "client_name": "Pearl Lite Growth",
+      "aliases": [
+        "M0004",
+        "Pearl Lite Growth",
+        "Pearl X (SAA) Growth"
+      ],
+      "model_code": "M0004",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "Growth",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.0029,
+      "is_mda": true,
+      "growth_pct": 80,
+      "defensive_pct": 20,
+      "asset_allocation": {
+        "Alternative Assets": 2.0,
+        "Australian Shares": 37.0,
+        "Cash": 4.0,
+        "Fixed Income": 16.0,
+        "International Shares": 37.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.001038,
+        "buysell_pct": 2e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_high_conviction": {
+      "name": "Pearl X (SAA) High Conviction",
+      "client_name": "Pearl Lite High Conviction",
+      "aliases": [
+        "M0006",
+        "Pearl Lite High Conviction",
+        "Pearl X (SAA) High Conviction"
+      ],
+      "model_code": "M0006",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "High Conviction",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.0036,
+      "is_mda": true,
+      "growth_pct": 98,
+      "defensive_pct": 2,
+      "asset_allocation": {
+        "Australian Shares": 42.0,
+        "Cash": 2.0,
+        "International Shares": 56.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000926,
+        "buysell_pct": 0.000402,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_high_growth": {
+      "name": "Pearl X (SAA) High Growth",
+      "client_name": "Pearl Lite High Growth",
+      "aliases": [
+        "M0005",
+        "Pearl Lite High Growth",
+        "Pearl X (SAA) High Growth"
+      ],
+      "model_code": "M0005",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "High Growth",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.0031,
+      "is_mda": true,
+      "growth_pct": 90,
+      "defensive_pct": 10,
+      "asset_allocation": {
+        "Alternative Assets": 2.0,
+        "Australian Shares": 42.0,
+        "Cash": 3.0,
+        "Fixed Income": 7.0,
+        "International Shares": 42.0,
+        "Real Assets": 4.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.000999,
+        "buysell_pct": 0.000133,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    },
+    "pearl_x_saa_moderate": {
+      "name": "Pearl X (SAA) Moderate",
+      "client_name": "Pearl Lite Moderate",
+      "aliases": [
+        "M0002",
+        "Pearl Lite Moderate",
+        "Pearl X (SAA) Moderate"
+      ],
+      "model_code": "M0002",
+      "family": "Pearl X (SAA)",
+      "client_family": "Pearl Lite",
+      "risk_profile": "Moderate",
+      "mda_operator_applies": false,
+      "mda_management_pct": 0.003,
+      "icr_pct": 0.003,
+      "is_mda": true,
+      "growth_pct": 45,
+      "defensive_pct": 55,
+      "asset_allocation": {
+        "Australian Shares": 21.0,
+        "Cash": 9.0,
+        "Fixed Income": 46.0,
+        "International Shares": 22.0,
+        "Real Assets": 2.0
+      },
+      "activity_fees": {
+        "brokerage_pct": 0.00102,
+        "buysell_pct": 1.3e-05,
+        "switch_fixed": 0.0,
+        "source": "DASH PDS listed-securities brokerage 0.11% + underlying managed-fund buy/sell spreads; net per-model figures from ProductRex outputs; DASH switching fee Nil per PDS"
+      }
+    }
+  },
+  "_activity_fees_note": "activity_fees per portfolio = one-off establishment transaction costs (contingent, excluded from p.a. Total): brokerage_pct (0.11% DASH PDS on listed/ETF holdings, net of the model's ETF share) + buysell_pct (underlying managed funds' PDS buy/sell spreads, net of the model). switch_fixed=0 (DASH PDS: no switching fee)."
+}

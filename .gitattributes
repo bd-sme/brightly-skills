@@ -1,0 +1,12 @@
+# Normalise line endings — the repo mixed CRLF (soatool) with LF elsewhere.
+# Text files are stored LF in git and checked out LF; Git decides text vs binary.
+* text=auto eol=lf
+
+# Explicit binaries — never touch these.
+*.docx binary
+*.xlsx binary
+*.doc  binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

@@ -1,0 +1,45 @@
+{
+  "client": "Marcus Whitfield",
+  "columns": [
+    {
+      "label": "Current \u2014 Mercer Super Trust",
+      "accounts": [
+        {
+          "product": "Mercer Super Trust",
+          "balance": 342650,
+          "account_type": "Accumulation",
+          "custom_fees": {
+            "name": "Mercer Super Trust",
+            "admin_tiers": [
+              {
+                "up_to": null,
+                "rate": 0.005
+              }
+            ],
+            "fixed_fee_pa": 78
+          },
+          "investments": [
+            {
+              "name": "MySuper Growth",
+              "weight": 1.0,
+              "icr_pct": 0.0058
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Recommended \u2014 DASH Super Simplifier",
+      "accounts": [
+        {
+          "product": "dash_super_simplifier",
+          "balance": 342650,
+          "pearl_portfolio": "Pearl X High Growth",
+          "adviser_fees": {
+            "ongoing_pct": 0.011
+          }
+        }
+      ]
+    }
+  ]
+}

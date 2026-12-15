@@ -1,0 +1,1212 @@
+# Omni Life Occupation List
+
+Omni Life's occupation titles, used by kycnote to map each client to the **one Omni Life
+occupation that best fits what they actually do day to day**. That title is what goes on
+the insurance quote and application, so it drives premium, cover availability and
+insurability in general — a wrong or understated title means a wrong quote, or a
+non-disclosure problem at claim time.
+
+**Status: titles only — no occupation classes or cover restrictions yet.** This list does
+not say which class an occupation is rated, or whether IP/TPD is declined or restricted
+for it. Until Omni Life's class ratings are added here, kycnote must **not** state a class
+or tell anyone a client can or can't get cover. It matches the title and flags the
+underwriting-sensitive markers below, for confirmation with Omni Life underwriting.
+
+## How to match
+
+1. Start from the fact-finder occupation **and** the job tasks described on the call /
+   in `additional_comments` / the manual-labour flag. Match on duties, not the job title
+   the client's employer uses.
+2. Pick the **most specific variant** that is true for the client — it is usually the one
+   that changes the rating:
+   - **(qualified)** vs unqualified, and apprentice year (first / intermediate / final)
+   - **(over 10m) / (above 10m)** vs (under 10m) — working at heights
+   - **(field work)** vs office-only
+   - **(working from home)**
+   - **(long distance)** driving
+   - **Mining — underground …** vs surface Mining; **Oil and gas — offshore** vs onshore
+   - **(owner/manager)** vs hands-on worker; **(manual work)** vs (admin / light manual only)
+3. If two titles fit equally, give both and say what would decide between them (e.g.
+   "Electrician or Mining — electrician — confirm whether the role is on a mine site").
+4. If nothing fits, use the closest **Generic** category below and say so — never invent
+   a title that is not on this list.
+
+### Generic categories (Omni Life's own fallback groupings)
+
+1 Professional · 2 White collar qualified · 3 Medical · 4 Clerical, no manual ·
+5 Clerical, light manual · 6 Qualified blue collar / trades · 7 Unqualified blue collar ·
+8 Heavy manual · 9 Special risk
+
+### Underwriting-sensitive markers — always flag for the paraplanner
+
+Heights over 10m · underground or offshore work · explosives / shotfiring / blasting /
+bomb disposal · diving · aviation (pilot, RAAF flying, aerial / agricultural / test pilot,
+balloonist) · armed security, special-weapons / rescue / dog-squad police · combat or
+contact sport and stunt work (boxer, stunt person, footballer, acrobat) · asbestos ·
+long-distance driving · heavy manual labour (Generic 8) · anything matching Generic 9
+Special risk · not working (Unemployed, Student, Homemaker, Retired, Pensioner — income
+protection generally needs current paid employment).
+
+---
+
+## A
+
+- Abalone diver
+- Abattoir inspector
+- Abattoir supervisor
+- Account executive
+- Accountant
+- Accountant (qualified)
+- Accounts clerk
+- Acrobat
+- Actor
+- Actuary
+- Actuary (qualified)
+- Acupuncturist
+- Acupuncturist (qualified)
+- Advertising specialist
+- Aerial photographer
+- Aerobics instructor
+- Aeronautical engineer
+- Aged or disabled person carer
+- Agricultural adviser
+- Agricultural and horticultural harvester
+- Agricultural engineer
+- Agricultural pilot
+- Agricultural scientist
+- Agronomist
+- Agronomist (field work)
+- Air traffic controller
+- Aircraft maintenance engineer
+- Aircraft pilot
+- Aircraft refueller
+- Aircraft safety equipment worker
+- Airline staff
+- Airline staff (office work)
+- Alarm installer / fixer
+- Ambulance officer
+- Ammunition worker
+- Amusement centre employee
+- Amusement centre manager
+- Anaesthetist
+- Anatomist / physiologist
+- Animal attendant
+- Animal breeder, trainer, groomer
+- Antenna erector (over 10m)
+- Antenna erector (under 10m)
+- Anthropologist
+- Antique dealer
+- Apiarist
+- Apparel cutter
+- Application and analyst programmer
+- Aquaculture farmer
+- Archaeologist
+- Archaeologist (field work)
+- Architect
+- Architect (field work)
+- Architectural draftsperson
+- Archivist
+- Armoured car escort
+- Art dealer
+- Artificial inseminator
+- Artist — freelance
+- Asbestos industry worker or miner
+- Astronomer
+- Attorney
+- Auctioneer
+- Auctioneer — livestock
+- Auctioneer — real estate
+- Audiologist
+- Audiometrist
+- Auditor
+- Auditor (qualified)
+- Author
+- Automotive electrician
+- Automotive electrician (qualified)
+- Avon/Amway/Tupperware seller or distributor
+
+## B
+
+- Backhoe operator
+- Bacteriologist
+- Baggage handler
+- Bailiff or sheriff
+- Baker
+- Baker (final year apprenticeship)
+- Baker (first year apprenticeship)
+- Baker (intermediate year apprenticeship)
+- Baker (qualified)
+- Balloonist
+- Bank clerk
+- Bank manager
+- Bank worker
+- Bar attendant
+- Bar manager
+- Bar manager (with bar work)
+- Barista
+- Barrister
+- Battery or tyre sales
+- Battery repairs and fitting
+- Beach inspector
+- Beautician
+- Beautician (working from home)
+- Beef cattle farmer (owner/manager)
+- Betting agency (TAB) branch manager
+- Betting agency (TAB) counter clerk
+- Bicycle dealer or repairer
+- Binder and finisher
+- Biochemist
+- Biologist
+- Biomedical engineer
+- Blacksmith
+- Blasting worker
+- Blind/awning/screen installer
+- Boarding house manager
+- Boarding kennel proprietor
+- Boat builder and repairer
+- Boat builder and repairer (qualified)
+- Boat salesperson
+- Bobcat operator
+- Boilermaker
+- Boilermaker (qualified)
+- Bomb disposal
+- Book editor
+- Bookkeeper
+- Botanist
+- Botanist (field work)
+- Bottle shop attendant
+- Bouncer / crowd control
+- Boxer
+- Bread vendor (deliveries)
+- Brewery / distillery — chemist
+- Brewery / distillery — worker
+- Brick cleaner
+- Bricklayer
+- Bricklayer (qualified)
+- Bricklayer's labourer
+- Broadcasting technician
+- Builder (final year apprenticeship)
+- Builder (first year apprenticeship)
+- Builder (intermediate year apprenticeship)
+- Builder's labourer
+- Building industry, supervisor
+- Building inspector
+- Building insulation installer
+- Building wrecker
+- Bulldozer operator
+- Bus driver
+- Bus driver (long distance)
+- Business analyst
+- Business analyst (qualified)
+- Business development manager
+- Business manager
+- Butcher
+- Butler
+
+## C
+
+- Cabinetmaker
+- Cabinetmaker (qualified)
+- Cable jointer
+- Cable or wire maker
+- Cable TV installer
+- Cake decorator
+- Call centre worker
+- Camera operator (film, television or video)
+- Canteen worker
+- Canvas goods manufacturer
+- Car park attendant
+- Car salesperson
+- Car wash employee
+- Car wrecker
+- Caravan park and camping ground manager
+- Cardiologist
+- Careers counsellor
+- Caretaker
+- Carpenter
+- Carpenter (final year apprenticeship)
+- Carpenter (first year apprenticeship)
+- Carpenter (intermediate year apprenticeship)
+- Carpenter (qualified)
+- Carpenter and joiner
+- Carpet cleaner
+- Carpet layer
+- Cartographer
+- Casino cashier
+- Casino manager
+- Casino worker
+- Caterer
+- Caterer (qualified)
+- Ceiling fixer
+- Ceiling fixer (qualified)
+- Cellarman / bartender
+- Cement production plant operator
+- Cement renderer
+- Cemetery or crematorium worker
+- Chauffeur
+- Checkout operator / cashier
+- Checkout supervisor
+- Chef / cook
+- Chef / cook (final year apprenticeship)
+- Chef / cook (first year apprenticeship)
+- Chef / cook (intermediate year apprenticeship)
+- Chemical engineer
+- Chemist
+- Chief executive officer/general manager
+- Chief executive officer/general manager (qualified)
+- Child care co-ordinator
+- Child care worker
+- Child care worker (working from home)
+- Chimney sweep
+- Chiropodist
+- Chiropractor
+- Circus performer
+- Civil engineer
+- Cleaner
+- Clerk
+- Clerk of court / articled clerk
+- Clothing machinist
+- Clothing patternmaker
+- Club manager — licensed premises
+- Coal miner
+- Commentator — radio or television
+- Commercial or office cleaner
+- Commodities trader
+- Communications linesperson (over 10m)
+- Communications linesperson (under 10m)
+- Communications technician
+- Community worker
+- Company secretary
+- Composer
+- Compositor
+- Computer programmer
+- Computer programmer (qualified)
+- Computer salesperson
+- Computing professional
+- Computing support technician
+- Concierge
+- Concrete contractor
+- Concrete cutter
+- Concrete finisher
+- Concrete form worker (under 10m)
+- Concrete paving driver
+- Concrete steel fixer (under 10m)
+- Concreter
+- Confectioner
+- Conservator
+- Construction plant operator
+- Construction project manager
+- Construction rigger (over 10m)
+- Construction rigger (under 10m)
+- Conveyancer
+- Cook
+- Cook (qualified)
+- Coppersmith
+- Copywriter
+- Coroner
+- Counsellor
+- Courier
+- Courier — car
+- Courier — cyclist
+- Courier — motorcyclist
+- Courier — van / truck
+- Court or legal secretary
+- Court orderly
+- Crane chaser
+- Crane, hoist, or lift operator
+- Credit and loans officer
+- Credit clerk
+- Crop farmer (owner/manager)
+- Croupier
+- Customer service manager
+- Customs inspector
+
+## D
+
+- Dairy farmer (owner / manager)
+- Dairy process worker
+- Dance teacher
+- Dancer or choreographer
+- Data entry operator
+- Debt collector
+- Debt collector (field work)
+- Deck hand
+- Defence force member
+- Delicatessen employee
+- Delivery driver
+- Demolition worker
+- Demolition worker (explosives)
+- Dental hygienist
+- Dental nurse
+- Dental prosthetist
+- Dental specialist
+- Dental surgeon
+- Dental technician
+- Dentist
+- Department store (deliveries)
+- Dermatologist
+- Despatch clerk
+- Diamond — cutter, polisher, setter
+- Die maker
+- Dietitian
+- Director of nursing
+- Director / producer (film, television, radio or stage)
+- Disabilities service officer
+- Disc jockey (DJ)
+- Diver
+- Doctor
+- Dog breeder
+- Dog groomer
+- Dog trainer
+- Domestic cleaner
+- Domestic housekeeper / cleaner
+- Door-to-door salesperson
+- Drainer
+- Draper
+- Draughtsperson
+- Dredger operator
+- Dressmaker
+- Dressmaker (working from home)
+- Driller
+- Driver — coach
+- Driver — coach (long distance)
+- Driving instructor
+- Drover
+- Dry cleaner
+- Dry cleaner (owner / manager)
+
+## E
+
+- Earthmoving contractor (owner/operator)
+- Earthmoving labourer
+- Economist
+- Editor
+- Education inspector
+- Education officer
+- Electrical engineer
+- Electrical fitter
+- Electrical powerline tradesperson
+- Electrician
+- Electrician (final year apprenticeship)
+- Electrician (first year apprenticeship)
+- Electrician (intermediate year apprenticeship)
+- Electronic equipment tradesperson
+- Electronics engineer
+- Electroplater
+- Elevator mechanic / installer
+- Embalmer
+- Employment agent
+- Enameller
+- Endocrinologist
+- Endodontist
+- Engraver
+- Enrolled nurse
+- Entertainer
+- Entomologist
+- Environmental scientist
+- Equipment hire — repair / service
+- Estimator
+- Event manager
+- Excavator operator
+- Exterior designer / decorator
+
+## F
+
+- Farm hand
+- Farm overseer / manager
+- Farrier
+- Fashion designer
+- Fast food / takeaway employee
+- Fencing contractor
+- Ferry captain
+- Fibreglass worker
+- Film and video editor
+- Film distributor
+- Film technician
+- Financial dealer and broker
+- Financial planner
+- Firefighter
+- Fishing hand
+- Fishmonger
+- Fitness centre manager
+- Fitness instructor
+- Fitter
+- Flight attendant
+- Flight engineer
+- Floor sander / finisher
+- Florist
+- Florist (deliveries)
+- Flying instructor
+- Food technologist
+- Footballer
+- Footwear production machine operator
+- Foreman
+- Forest timber worker
+- Forester
+- Forklift driver
+- Foundry worker
+- French polisher / furniture finisher
+- Fruit and nut grower (owner / manager)
+- Fruit packer/picker
+- Fruiterer/greengrocer
+- Funeral director
+- Furniture removalist
+- Furniture restorer
+- Furrier
+- Futures trader
+
+## G
+
+- Garage door installer
+- Garage / service station (owner/manager)
+- Garbage collector
+- Garden labourer
+- Gardener
+- Gas fitter
+- Gastroenterologist
+- Gem cutter and polisher
+- Generic 1 — Professional
+- Generic 2 — White collar qualified
+- Generic 3 — Medical
+- Generic 4 — Clerical, no manual
+- Generic 5 — Clerical, light manual
+- Generic 6 — Qualified blue collar / trades
+- Generic 7 — Unqualified blue collar
+- Generic 8 — Heavy manual
+- Generic 9 — Special risk
+- Geneticist
+- Geologist
+- Geophysicist
+- Geriatric nurse
+- Glass blower
+- Glazier — glass tradesperson
+- Goldsmith
+- Golfer
+- Grader operator
+- Graphic designer
+- Grave digger
+- Greenkeeper
+- Guest house (owner/manager)
+- Gymnastics coach
+- Gynaecologist
+
+## H
+
+- Haematologist
+- Hairdresser
+- Hairdresser (final year apprenticeship)
+- Hairdresser (first year apprenticeship)
+- Hairdresser (intermediate year apprenticeship)
+- Hairdresser (working from home)
+- Handyperson
+- Harbour pilot
+- Headmaster/headmistress
+- Health inspector
+- Helicopter pilot
+- Historian
+- Homemaker
+- Horse breeder
+- Horse trainer
+- Horse riding coach
+- Horticulturist
+- Hospital orderly / wardsperson
+- Hotel or motel manager
+- Hotel service supervisor
+- House mover
+- House restumper
+- Human resource manager
+- Hypnotherapist
+
+## I
+
+- Illustrator / cartoonist
+- Importer or exporter
+- Industrial chemist
+- Industrial engineer
+- Industrial relations officer
+- Industrial spray painter
+- Information technology manager
+- Insurance agent
+- Insurance broker
+- Insurance clerk
+- Insurance investigator
+- Insurance loss adjuster
+- Insurance risk surveyor
+- Intensive care ambulance paramedic
+- Interior decorator
+- Interior designer
+- Interpreter
+- Interviewer
+- Investor
+- Iridologist
+- Iron contractor
+- Ironmonger
+
+## K
+
+- Keyboard operator
+- Kiln worker
+- Kinesiologist
+- Kitchenhand
+- Knitting machine operator
+
+## L
+
+- Laboratory assistant / technician
+- Laboratory scientist
+- Labourer
+- Landlord
+- Landscape architect
+- Landscape gardener
+- Landscape gardener (qualified)
+- Lapidarist
+- Lathe operator
+- Laundry worker
+- Law clerk
+- Lawnmowing contractor
+- Lawyer
+- Leaflet and newspaper deliverer
+- Librarian
+- Library assistant
+- Licensed builder
+- Lifeguard
+- Lift mechanic
+- Light technician
+- Linotyper / lithographer
+- Livestock broker
+- Livestock farmer (owner/manager)
+- Loader operator
+- Locksmith
+- Logging plant operator
+- Luggage porter or doorperson
+
+## M
+
+- Machinist (metal or wood)
+- Magistrate
+- Mail clerk
+- Mail contractor
+- Mail supervisor
+- Make-up artist
+- Management consultant
+- Managing director
+- Managing supervisor (sales and service)
+- Manicurist
+- Manicurist (working from home)
+- Marina (owner/manager)
+- Marine biologist
+- Marine biologist (field work)
+- Marine surveyor
+- Market gardener
+- Market research analyst
+- Market stall holder
+- Market specialist
+- Martial arts instructor
+- Masseur
+- Masseur (working from home)
+- Master fisherman
+- Materials recycler (scrap metal dealer)
+- Mathematician
+- Meat boner and slicer
+- Meat packer
+- Meatworks labourer
+- Mechanic (final year apprenticeship)
+- Mechanic (first year apprenticeship)
+- Mechanic (intermediate year apprenticeship)
+- Mechanic — diesel
+- Mechanic — motor (qualified)
+- Mechanic's assistant
+- Mechanical engineer
+- Medical administrator
+- Medical diagnostic radiographer
+- Medical laboratory technical officer
+- Medical practitioner
+- Medical scientist
+- Merchant banker
+- Meteorologist
+- Meter reader
+- Microbiologist
+- Milk vendor (deliveries)
+- Milliner
+- Mining — assayer
+- Mining — boilermaker
+- Mining — carpenter
+- Mining — clerical / admin
+- Mining — driver/operator (bogger)
+- Mining — driver/operator (crane)
+- Mining — driver/operator (dump truck)
+- Mining — driver/operator (excavator)
+- Mining — driver/operator (jumbo)
+- Mining — electrician
+- Mining — engineer (field work)
+- Mining — engineer (office work)
+- Mining — explosives handler
+- Mining — firefighter
+- Mining — fitter / lathe trade
+- Mining — geologist (field work)
+- Mining — geologist (office only)
+- Mining — labourer
+- Mining — maintenance supervisor
+- Mining — maintenance worker
+- Mining — mechanic
+- Mining — metallurgist
+- Mining — mill operator
+- Mining — mine deputy / manager
+- Mining — miner/driller
+- Mining — OH&S manager
+- Mining — plant operator
+- Mining — plumber
+- Mining — safety officer
+- Mining — sandblaster
+- Mining — shotfirer
+- Mining — supervisor
+- Mining — surveyor
+- Mining — truck driver
+- Mining — underground carpenter
+- Mining — underground driver/operator (bogger)
+- Mining — underground driver/operator (crane)
+- Mining — underground driver/operator (dump truck)
+- Mining — underground driver/operator (excavator)
+- Mining — underground driver/operator (jumbo)
+- Mining — underground driver/operator (mill)
+- Mining — underground driver/operator (truck)
+- Mining — underground electrician
+- Mining — underground explosives handler
+- Mining — underground fitter / lathe trade
+- Mining — underground geologist
+- Mining — underground maintenance worker
+- Mining — underground mechanic
+- Mining — underground mine deputy / manager
+- Mining — underground miner/driller
+- Mining — underground plant operator
+- Mining — underground plumber
+- Mining — underground sandblaster
+- Mining — underground shotfirer
+- Mining — underground supervisor
+- Mining — underground train driver
+- Mining — underground welder
+- Mining — welder
+- Minister of religion
+- Model
+- Mortgage broker
+- Motion picture projectionist
+- Motor vehicle and caravan salesperson
+- Motor vehicle licence examiner
+- Moulder
+- Muffler fitter
+- Museum or gallery attendant
+- Museum or gallery curator
+- Music director
+- Music teacher
+- Musician
+- Musician — symphony orchestra
+- Myotherapist
+
+## N
+
+- Nanny
+- Natural therapy professional (homeopath / herbalist)
+- Naturopath
+- Navy — seagoing officer
+- Navy — submariner
+- Neurologist
+- Newsagent
+- Newsagent (deliveries)
+- Nurse manager
+- Nursery person
+- Nursing assistant
+
+## O
+
+- Obstetrician and gynaecologist
+- Occupational health and safety officer
+- Occupational therapist
+- Office cashier
+- Office manager
+- Office manager — senior
+- Office worker
+- Oil and gas — offshore (crane operator)
+- Oil and gas — offshore (derrick operator)
+- Oil and gas — offshore (driller)
+- Oil and gas — offshore (engineer)
+- Oil and gas — offshore (geologist)
+- Oil and gas — offshore (laboratory technician)
+- Oil and gas — offshore (labourer)
+- Oil and gas — offshore (mechanic)
+- Oil and gas — offshore (rigger)
+- Oil and gas — offshore (supervisor)
+- Oil and gas — offshore (tool pusher)
+- Oil and gas — offshore (welder)
+- Oil and gas — onshore (clerical / admin)
+- Oil and gas — onshore (crane operator)
+- Oil and gas — onshore (derrick operator)
+- Oil and gas — onshore (distributor)
+- Oil and gas — onshore (driller)
+- Oil and gas — onshore (engineer)
+- Oil and gas — onshore (geologist)
+- Oil and gas — onshore (laboratory technician)
+- Oil and gas — onshore (machine operator)
+- Oil and gas — onshore (mechanic)
+- Oil and gas — onshore (rigger)
+- Oil and gas — onshore (supervisor)
+- Oil and gas — onshore (welder)
+- Oil and gas — onshore (pipeline worker)
+- Oil and gas — onshore (refinery worker)
+- Oncologist
+- Ophthalmologist
+- Optical technician
+- Optician
+- Optometrist
+- Orchardist
+- Orthodontist
+- Orthopaedic surgeon
+- Orthoptist
+- Orthotist/prosthetist
+- Osteopath
+- Oyster farmer
+
+## P
+
+- Packer
+- Paediatrician
+- Painter — visual arts
+- Painter and decorator
+- Painter and decorator (qualified)
+- Painter and decorator (qualified, above 10m)
+- Painter and decorator (above 10m)
+- Pallbearer
+- Panel beater
+- Panel beater (qualified)
+- Paper products machine operator
+- Paralegal
+- Park ranger
+- Parking station attendant
+- Parliamentarian or councillor
+- Parole or probation officer
+- Pastrycook
+- Pathologist
+- Paver
+- Payroll clerk
+- Pensioner
+- Periodontist
+- Personal assistant
+- Personal trainer
+- Personnel officer or consultant
+- Pest and weed controller
+- Petroleum and gas plant operator
+- Pharmacist
+- Phlebotomist
+- Photoengraver
+- Photographer
+- Physical education teacher
+- Physical metallurgist
+- Physicist
+- Physiotherapist
+- Piano tuner
+- Picture framer
+- Pig farmer (owner / manager)
+- Plant operator
+- Plasterer
+- Plasterer (qualified)
+- Plastic surgeon
+- Plumber
+- Plumber (final year apprenticeship)
+- Plumber (first year apprenticeship)
+- Plumber (intermediate year apprenticeship)
+- Podiatrist
+- Police officer
+- Police officer, air wing
+- Police officer, bomb disposal
+- Police officer, dog squad
+- Police officer, motorcyclist
+- Police officer, rescue
+- Police officer, special weapons
+- Post office manager
+- Postal delivery officer
+- Postal sorting officer
+- Potter or ceramic artist
+- Poultry farmer (owner/manager)
+- Precision instrument maker and repairer
+- Preschool aide
+- Preschool teacher
+- Priest
+- Primary products inspector
+- Print journalist
+- Printer
+- Prison governor
+- Prison officer
+- Private investigator
+- Process worker
+- Product assembler
+- Production assistant (film, television, radio or stage)
+- Production manager (manufacturing)
+- Production manager (mining)
+- Production or plant engineer
+- Professor
+- Project manager
+- Proofreader
+- Property developer
+- Property manager
+- Prostitute or escort
+- Psychiatrist
+- Psychologist
+- Public relations officer
+- Public servant
+- Publican
+- Publisher
+- Purchasing officer
+
+## Q
+
+- Quality assurance manager
+- Quantity surveyor
+- Quarantine officer
+- Quarry worker
+
+## R
+
+- RAAF — regular flying
+- Radio journalist
+- Radio presenter
+- Radiologist
+- Railway guard
+- Railway shunter
+- Railway signal operator
+- Railway station manager
+- Railway track worker
+- Railways assistant
+- Real estate agency manager
+- Real estate salesperson
+- Receptionist
+- Records manager
+- Recruitment consultant
+- Reflexologist
+- Refrigeration and air conditioning mechanic
+- Refrigeration and air conditioning mechanic (qualified)
+- Registered mental health nurse
+- Registered midwife
+- Registered nurse
+- Rehabilitation counsellor
+- Reinsman, trotting
+- Repairperson
+- Repossessor
+- Research and development manager
+- Researcher
+- Restaurant and catering manager
+- Retail buyer
+- Retail supervisor
+- Retired
+- Rheumatologist
+- Road maintenance and construction
+- Road roller operator (asphalt layer)
+- Roof plumber
+- Roof slater and tiler
+- Rubbish collector
+
+## S
+
+- Saddle maker
+- Safety inspector
+- Sail maker
+- Sales and marketing manager (degree qualified)
+- Sales and marketing manager (not qualified)
+- Sales assistant
+- Sales representative
+- Sales representative (travelling)
+- Sandblaster
+- Sawmill labourer
+- Scaffolder (10m and below)
+- Scaffolder (above 10m)
+- School principal
+- School teacher (primary or secondary)
+- Scientist
+- Scientist (degree qualified, field work)
+- Screen printer
+- Script editor / writer
+- Sculptor
+- Sea transport crew
+- Seafarer
+- Search and rescue worker
+- Secretary
+- Security guard (armed)
+- Security guard (unarmed)
+- Security system installer
+- Senior firefighter
+- Service station attendant
+- Sewage plant worker
+- Shearer
+- Sheep farmer (owner/manager)
+- Sheet metal worker
+- Ship's engineer
+- Ship's master
+- Ship's officer
+- Shipwright
+- Shipyard worker
+- Shoemaker
+- Shooter-trapper
+- Shop manager
+- Shopfitter
+- Shopkeeper/proprietor — adult books / goods
+- Shopkeeper/proprietor — antiques
+- Shopkeeper/proprietor — aquarium
+- Shopkeeper/proprietor — art supplies
+- Shopkeeper/proprietor — baby goods
+- Shopkeeper/proprietor — bedding
+- Shopkeeper/proprietor — bicycles
+- Shopkeeper/proprietor — books
+- Shopkeeper/proprietor — bootmaker
+- Shopkeeper/proprietor — bread/cakes
+- Shopkeeper/proprietor — butcher
+- Shopkeeper/proprietor — camping equipment
+- Shopkeeper/proprietor — cane goods
+- Shopkeeper/proprietor — cards
+- Shopkeeper/proprietor — carpets/floor coverings
+- Shopkeeper/proprietor — china/glassware
+- Shopkeeper/proprietor — clothing
+- Shopkeeper/proprietor — coffee lounge
+- Shopkeeper/proprietor — computers
+- Shopkeeper/proprietor — confectionery
+- Shopkeeper/proprietor — curtains/blinds
+- Shopkeeper/proprietor — delicatessen
+- Shopkeeper/proprietor — department store
+- Shopkeeper/proprietor — disposal
+- Shopkeeper/proprietor — dry cleaning
+- Shopkeeper/proprietor — duty free
+- Shopkeeper/proprietor — electrical goods
+- Shopkeeper/proprietor — fast food / takeaway
+- Shopkeeper/proprietor — fish and chips
+- Shopkeeper/proprietor — florist
+- Shopkeeper/proprietor — footwear
+- Shopkeeper/proprietor — furniture
+- Shopkeeper/proprietor — general store
+- Shopkeeper/proprietor — gift shop
+- Shopkeeper/proprietor — greengrocer
+- Shopkeeper/proprietor — gunsmith
+- Shopkeeper/proprietor — haberdashery / drapery
+- Shopkeeper/proprietor — hardware
+- Shopkeeper/proprietor — health foods
+- Shopkeeper/proprietor — ice cream
+- Shopkeeper/proprietor — jewellery
+- Shopkeeper/proprietor — lawnmower
+- Shopkeeper/proprietor — light fittings
+- Shopkeeper/proprietor — lingerie
+- Shopkeeper/proprietor — liquor store
+- Shopkeeper/proprietor — locksmith
+- Shopkeeper/proprietor — milk bar
+- Shopkeeper/proprietor — motor vehicle spares / accessories
+- Shopkeeper/proprietor — musical equipment
+- Shopkeeper/proprietor — nursery / garden
+- Shopkeeper/proprietor — office equipment
+- Shopkeeper/proprietor — office supplies
+- Shopkeeper/proprietor — outdoor supplies
+- Shopkeeper/proprietor — paint / wallpaper
+- Shopkeeper/proprietor — pawnbroker
+- Shopkeeper/proprietor — pet shop
+- Shopkeeper/proprietor — photographic
+- Shopkeeper/proprietor — produce merchant
+- Shopkeeper/proprietor — records/music/CDs/DVDs
+- Shopkeeper/proprietor — second hand goods
+- Shopkeeper/proprietor — skin, hide and leather goods
+- Shopkeeper/proprietor — sporting goods
+- Shopkeeper/proprietor — stationery
+- Shopkeeper/proprietor — supermarket
+- Shopkeeper/proprietor — swimming pool supplies
+- Shopkeeper/proprietor — telephones
+- Shopkeeper/proprietor — tobacconist
+- Shopkeeper/proprietor — toys
+- Shopkeeper/proprietor — video hire
+- Sign erector
+- Signwriter (over 10m)
+- Signwriter (under 10m)
+- Silversmith
+- Singer
+- Skylight fitter
+- Slaughterperson
+- Social worker
+- Soil scientist
+- Solicitor
+- Sonographer
+- Sound technician
+- Special education teacher
+- Specialist medical practitioner
+- Specialist physician
+- Speech pathologist
+- Sports administrator
+- Sports centre manager
+- Sports coach
+- Sports umpire
+- Sportsperson
+- Stablehand/strapper
+- Stage manager
+- Statistician
+- Steel erector (heights over 10m)
+- Steeplejack
+- Stenographer
+- Stevedore
+- Stock and station agent
+- Stockbroker / financial market dealer
+- Stockbroking dealer
+- Stockman
+- Stone processing machine operator
+- Stonemason
+- Storeperson (manual work)
+- Storeperson (admin / light manual only)
+- Street sweeper operator
+- Structural steel erector and fixer
+- Student
+- Student counsellor
+- Stunt person
+- Sugar cane grower (owner/manager)
+- Supervisor — forestry and logging workers
+- Supervisor — police officers
+- Supervisor — precision metal tradespersons
+- Supervisor — waiters
+- Supply and distribution manager
+- Surfboard shaper/manufacturer/reshaper
+- Surgeon
+- Surveyor
+- Surveyor (field work)
+- Swimming coach
+- Swimming pool manager / proprietor
+- Swimming pool attendant
+- Swimming pool builder
+
+## T
+
+- Tailor
+- Tanker driver
+- Tanker driver (long distance)
+- Tanner
+- Tattooist
+- Tax consultant
+- Tax consultant (qualified)
+- Taxi driver
+- Taxi driver (owner / driver)
+- Taxidermist
+- Teacher's aide
+- Telemarketer
+- Telephone technician
+- Telephonist (switchboard operator)
+- Television equipment operator
+- Television journalist
+- Television presenter
+- Tennis coach
+- Tennis player
+- Test pilot
+- Textile, clothing or footwear machinist
+- Theatre nurse
+- Theatre or cinema manager
+- Theatre or cinema technician
+- Ticket collector or usher
+- Ticket seller (theatre or cinema)
+- Timber merchant
+- Timber merchant (manual work)
+- Tobacco grower (owner / manager)
+- Toolmaker
+- Toolmaker (qualified)
+- Tour guide
+- Tourist information officer
+- Tow truck operator
+- Town planner
+- Town planner (qualified)
+- Toxicologist
+- Train controller
+- Train driver
+- Train driver (long distance)
+- Training officer
+- Tram driver
+- Translator
+- Transport company manager
+- Transport conductor
+- Transport inspector
+- Travel agency manager
+- Travel agent
+- Tree surgeon
+- Tree feller
+- Trench digger
+- Truck driver
+- Truck driver (long distance)
+- Tugboat operator
+- Tunneller
+- Tutor (full time)
+- Typesetter
+- Typist and word processing operator
+- Tyre and battery fitter
+
+## U
+
+- Undertaker
+- Underwriter
+- Unemployed
+- University lecturer
+- University tutor
+- Upholsterer
+- Upholsterer (qualified)
+- Urban and regional planner
+- Urologist
+
+## V
+
+- Valet
+- Valuer (livestock)
+- Valuer (property)
+- Vegetable grower
+- Vehicle body maker
+- Vehicle cleaner / detailer
+- Vehicle spray painter
+- Vehicle trimmer / upholsterer
+- Vending machine attendant or serviceman
+- Veterinarian
+- Veterinarian — large animals
+- Veterinary nurse
+- Videographer
+- Vineyard (owner/manager)
+- Visual arts and craft professional
+- Visual merchandiser
+- Vocational education teacher
+
+## W
+
+- Waiter
+- Wall and floor tiler
+- Wallpaper hanger
+- Wardsperson
+- Washing machine mechanic
+- Watch and clock maker and repairer
+- Waterproofer
+- Waterside worker
+- Weather forecaster
+- Weaver
+- Weaving machine operator
+- Web designer / developer
+- Welder
+- Welder (qualified)
+- Welfare centre manager
+- Welfare worker
+- Wharf worker
+- Window cleaner
+- Window cleaner — outdoors, above ground floor
+- Window dresser
+- Window tinter
+- Windscreen fitter
+- Wine merchant
+- Winemaker
+- Wood machinist
+- Wood processing machine operator
+- Wool buyer
+- Wool classer
+- Writer
+
+## X
+
+- X-ray technician
+
+## Y
+
+- Youth worker
+
+## Z
+
+- Zoo attendant
+- Zoologist
+- Zoologist (field work)

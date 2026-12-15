@@ -1,0 +1,168 @@
+{
+  "about": "The one-page Pearl Performance Fee insert that goes in every SOA for a Pearl model (Lite, X or Plus). Wording is the text of the inserts prepared for clients on 15 October 2026. Placeholders in double braces are filled by newsoatool: {{PlatformName}}, {{PerformanceFeeProfile}}, {{PerformanceFeeBenchmark}} and {{PerformanceFeeStart}}. Since 2026-11-19 the section sits at the end of Appendix 2: Background to Strategy Recommendations, with a worked $100,000 example over four quarters (Example.table); \"Our investment strategy\" points to it (strategy_reference) and the cost comparison note names Appendix 2 (cost_reference).",
+  "title": "Pearl Performance Fee",
+  "intro": "Your recommended model portfolio is {{PlatformName}}. In addition to the ongoing model management fees set out in this Statement of Advice, Pearl may charge a performance fee on this portfolio.",
+  "sections": [
+    {
+      "heading": "When a performance fee is charged",
+      "paragraphs": [
+        "A performance fee is only charged when your portfolio has grown by more than its benchmark and by more than its previous highest value (the high water mark). If your portfolio does not meet both of these tests, no performance fee is charged."
+      ]
+    },
+    {
+      "heading": "How it is calculated",
+      "paragraphs": [
+        "The benchmark for your {{PerformanceFeeProfile}} risk profile is the {{PerformanceFeeBenchmark}}. Your portfolio is compared with the value it would have had if it had earned the benchmark return, allowing for your contributions and withdrawals.",
+        "The fee is 20% of the lesser of:"
+      ],
+      "list": [
+        "the dollar amount by which your portfolio value is above the benchmark value; and",
+        "the dollar amount by which your portfolio value is above the high water mark."
+      ],
+      "after": [
+        "The fee is never less than zero."
+      ]
+    },
+    {
+      "heading": "When it is paid",
+      "paragraphs": [
+        "The fee is calculated at the end of each calendar quarter (31 March, 30 June, 30 September and 31 December) and paid from your portfolio. GST of 10% applies. After a fee is charged, the high water mark increases to your portfolio value. Any later fall below the high water mark or the benchmark value must be recovered before another fee is charged."
+      ]
+    },
+    {
+      "heading": "Example",
+      "paragraphs": [
+        "If your portfolio was worth $110,000 at the end of a quarter, the benchmark value was $104,000 and the high water mark was $100,000, the lesser amount is $6,000. The performance fee would be $1,200 plus $120 GST. If your portfolio was worth $103,000 in the same circumstances, no performance fee would be charged. This example is for illustration only and is not a forecast.",
+        "The performance fee depends on future investment performance and cannot be predicted in advance. It is not a promise of any particular return. {{PerformanceFeeStart}}"
+      ],
+      "table": {
+        "heading": "Worked example: $100,000 over four quarters",
+        "intro": "The table below shows how the fee would work on a $100,000 portfolio over four quarters. The benchmark return is 6% a year (1.5% a quarter) and the portfolio return is 9% a year (2.25% a quarter), except in Quarter 2, when the portfolio grows by less than the benchmark. Amounts are rounded to the nearest dollar.",
+        "head": [
+          "",
+          "Quarter 1",
+          "Quarter 2",
+          "Quarter 3",
+          "Quarter 4"
+        ],
+        "rows": [
+          [
+            "Portfolio return",
+            "2.25%",
+            "1.00%",
+            "2.25%",
+            "2.25%"
+          ],
+          [
+            "Benchmark return",
+            "1.50%",
+            "1.50%",
+            "1.50%",
+            "1.50%"
+          ],
+          [
+            "Portfolio value at start of quarter",
+            "$100,000",
+            "$102,085",
+            "$103,106",
+            "$105,370"
+          ],
+          [
+            "Benchmark value at start of quarter",
+            "$100,000",
+            "$102,085",
+            "$103,616",
+            "$105,370"
+          ],
+          [
+            "Portfolio value at end of quarter, before the fee",
+            "$102,250",
+            "$103,106",
+            "$105,426",
+            "$107,741"
+          ],
+          [
+            "Benchmark value at end of quarter",
+            "$101,500",
+            "$103,616",
+            "$105,170",
+            "$106,951"
+          ],
+          [
+            "High water mark",
+            "$100,000",
+            "$102,085",
+            "$102,085",
+            "$105,370"
+          ],
+          [
+            "Amount above the benchmark value",
+            "$750",
+            "-$510",
+            "$256",
+            "$790"
+          ],
+          [
+            "Amount above the high water mark",
+            "$2,250",
+            "$1,021",
+            "$3,341",
+            "$2,371"
+          ],
+          [
+            "Lesser of the two amounts",
+            "$750",
+            "Nil",
+            "$256",
+            "$790"
+          ],
+          [
+            "Performance fee (20% of the lesser amount)",
+            "$150.00",
+            "Nil",
+            "$51.20",
+            "$158.00"
+          ],
+          [
+            "GST (10%)",
+            "$15.00",
+            "Nil",
+            "$5.12",
+            "$15.80"
+          ],
+          [
+            "Portfolio value after the fee",
+            "$102,085",
+            "$103,106",
+            "$105,370",
+            "$107,567"
+          ]
+        ],
+        "after": [
+          "Quarter 1: the portfolio beat the benchmark by $750. The fee is 20% of $750, which is $150 plus $15 GST. After the fee, the high water mark and the benchmark starting value both reset to the portfolio value of $102,085.",
+          "Quarter 2: the portfolio grew by 1%, less than the benchmark's 1.5%, and ended $510 below the benchmark value. No fee is charged, even though the portfolio is above the high water mark. The benchmark value carries forward, so this shortfall must be made up before another fee is charged.",
+          "Quarter 3: the portfolio beat the benchmark again, but most of that quarter's extra growth only made up the Quarter 2 shortfall. The portfolio is only $256 above the benchmark value, so the fee is 20% of $256, which is $51.20 plus $5.12 GST.",
+          "Quarter 4: the portfolio beat the benchmark by $790. The fee is 20% of $790, which is $158 plus $15.80 GST."
+        ],
+        "highlight_rows": [
+          "Portfolio value at end of quarter, before the fee",
+          "Portfolio value after the fee"
+        ],
+        "highlight_fill": "DCE3EF"
+      }
+    }
+  ],
+  "start_sentence": "Pearl has advised that the performance fee applies from no later than 1 October 2026.",
+  "benchmarks": {
+    "Conservative": "S&P Blended Conservative index",
+    "Moderate": "S&P Blended Balanced index",
+    "Balanced": "S&P Blended Balanced index",
+    "Growth": "S&P Blended Growth index",
+    "High Growth": "S&P Blended High Growth index"
+  },
+  "strategy_reference": "Pearl may charge a performance fee on your recommended model portfolio, in addition to the ongoing model management fees. How the fee works, with a worked example, is explained in Appendix 2: Background to Strategy Recommendations (Pearl Performance Fee).",
+  "cost_reference": {
+    "old": "(see the Pearl Performance Fee section)",
+    "new": "(see Pearl Performance Fee in Appendix 2)"
+  }
+}

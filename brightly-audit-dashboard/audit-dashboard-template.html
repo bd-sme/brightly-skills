@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brightly Audit Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#2E8B6E; --deep:#1A5C4A; --ink:#0A0A0A;
+    --paper:#F5F7F6; --panel:#FFFFFF; --rule:#DCE4E0;
+    --muted:#5F6763; --amber:#A9761C; --verm:#A33B25;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Montserrat",-apple-system,"Segoe UI",sans-serif;
+    --mono:"DM Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 28px 64px}
+
+  /* Masthead */
+  .mast{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .mast h1{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:.2px;color:var(--deep)}
+  .mast h1 span{color:var(--ink)}
+  .stamp{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+  .health{height:6px;border-radius:3px;background:var(--rule);margin:18px 0 6px;overflow:hidden;display:flex}
+  .health i{display:block;height:100%}
+  .health .h-res{background:var(--teal)}
+  .health .h-open{background:var(--amber)}
+  .health .h-esc{background:var(--verm)}
+  .healthkey{font-size:12px;color:var(--muted);margin-bottom:26px}
+  .healthkey b{font-weight:600;color:var(--ink)}
+
+  /* Summary strip */
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .cell{padding:16px 18px 14px;border-left:1px solid var(--rule)}
+  .cell:first-child{border-left:none}
+  .cell .n{font-family:var(--mono);font-size:26px;font-weight:500}
+  .cell .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .cell.open .n{color:var(--amber)}
+  .cell.esc .n{color:var(--verm)}
+  .cell.res .n{color:var(--teal)}
+
+  /* Gaps panel (self-audit) */
+  .gaps{margin:26px 0 8px;border:1px solid var(--rule);background:var(--panel)}
+  .gaps h2{font-size:13px;font-weight:600;color:var(--deep);padding:12px 16px 0}
+  .gaps .none{padding:10px 16px 16px;color:var(--muted);font-size:12.5px}
+  .gaps ul{list-style:none;margin:8px 0 6px}
+  .gaps li{display:flex;gap:10px;align-items:flex-start;padding:9px 16px;border-top:1px solid var(--rule)}
+  .gtag{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;margin-top:1px}
+  .g-critical{background:#F3DDD6;color:var(--verm)}
+  .g-material{background:#F6EBD6;color:var(--amber)}
+  .g-minor{background:#EAEFEC;color:var(--muted)}
+  .gbody{flex:1 1 auto}
+  .gbody .gc{font-size:11.5px;color:var(--muted)}
+  .gbody .gd{font-weight:500}
+  .gbody .gr{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* Trend */
+  .trend{margin:26px 0 8px}
+  .trend h2, section h2{font-size:13px;font-weight:600;color:var(--deep);margin-bottom:10px}
+  .trend svg{width:100%;height:64px;display:block}
+  .trend .cap{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* View switch + filters */
+  .views{display:flex;gap:8px;margin:30px 0 6px}
+  .view{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;padding:0 0 4px;border-bottom:2px solid transparent}
+  .view.on{color:var(--deep);border-color:var(--deep)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 14px}
+  .chip{font-family:var(--sans);font-size:12.5px;padding:6px 12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);cursor:pointer;color:var(--muted)}
+  .chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+  select,input[type=search]{font-family:var(--sans);font-size:12.5px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
+  input[type=search]{min-width:220px}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule)}
+  th{font-size:12px;font-weight:600;text-align:left;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--rule)}
+  td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tr.item{cursor:pointer}
+  tr.item:hover td{background:#F2F6F4}
+  td.id,td.occ,td.seen,td.ts{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  td.client{font-weight:600;color:var(--deep)}
+  td.issue{font-weight:500}
+  .sub{font-size:11.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:11px}
+  .s-OPEN{background:#F6EBD6;color:var(--amber)}
+  .s-RECURRING{background:#F6EBD6;color:var(--amber);outline:1px solid var(--amber)}
+  .s-ESCALATED{background:#F3DDD6;color:var(--verm)}
+  .s-RESOLVED{background:#DDEEE7;color:var(--deep)}
+  .st-completed{color:var(--teal);font-weight:600}
+  .st-failed{color:var(--verm);font-weight:600}
+  .st-partial,.st-stopped{color:var(--amber);font-weight:600}
+  .klass{font-size:11.5px;color:var(--muted)}
+  .fix{font-size:12px}
+  .fix.brightly{color:var(--teal);font-weight:600}
+  .fix.staff{color:var(--deep);font-weight:600}
+  .fix.unattributed{color:var(--verm)}
+  tr.detail td{background:#FAFCFB;font-size:13px;color:#333;padding:12px 16px 14px}
+  tr.detail .na{margin-top:6px;font-size:12.5px}
+  tr.detail .na b{color:var(--deep)}
+  .empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--rule)}
+  footer{margin-top:30px;font-size:11.5px;color:var(--muted)}
+  footer code{font-family:var(--mono)}
+  @media (max-width:680px){
+    .mast h1{font-size:30px}
+    .seen-first,.klass-col,.trig-col{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>Brightly <span>audit trail</span></h1>
+    <div class="stamp" id="stamp"></div>
+  </header>
+  <div class="health" id="health" role="img" aria-label="Findings health"></div>
+  <div class="healthkey" id="healthkey"></div>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="gaps">
+    <h2>Logging &amp; process gaps (self-audit)</h2>
+    <ul id="gaps"></ul>
+    <div class="none" id="gapsnone" hidden>No gaps detected — every scanned client logged cleanly, no failed runs, no stale flags.</div>
+  </div>
+
+  <div class="trend">
+    <h2>Open flags raised per day</h2>
+    <svg id="spark" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="cap" id="sparkcap"></div>
+  </div>
+
+  <section>
+    <div class="views">
+      <button class="view on" data-view="findings">Findings</button>
+      <button class="view" data-view="runs">Runs</button>
+    </div>
+
+    <!-- Findings view -->
+    <div id="findingsView">
+      <div class="filters">
+        <button class="chip on" data-status="ACTIVE">Active</button>
+        <button class="chip" data-status="ESCALATED">Critical</button>
+        <button class="chip" data-status="RESOLVED">Resolved</button>
+        <button class="chip" data-status="ALL">All</button>
+        <select id="skillSel"></select>
+        <input type="search" id="qf" placeholder="Search clients, fields, issues">
+      </div>
+      <table aria-label="Findings register">
+        <thead><tr>
+          <th>ID</th><th>Client</th><th>Skill / field</th><th>Issue</th>
+          <th>Severity</th><th>Status</th><th>Seen</th><th>Fixed by</th>
+        </tr></thead>
+        <tbody id="frows"></tbody>
+      </table>
+      <div class="empty" id="fempty" hidden>No findings match this view.</div>
+    </div>
+
+    <!-- Runs view -->
+    <div id="runsView" hidden>
+      <div class="filters">
+        <select id="runSkillSel"></select>
+        <select id="runStatusSel">
+          <option value="ALL">All outcomes</option>
+          <option>completed</option><option>failed</option>
+          <option>partial</option><option>stopped</option>
+        </select>
+        <input type="search" id="qr" placeholder="Search clients, triggers, skills">
+      </div>
+      <table aria-label="Runs register">
+        <thead><tr>
+          <th>When</th><th>Client</th><th>Skill</th><th class="trig-col">Trigger</th>
+          <th>Outcome</th><th>Flags</th>
+        </tr></thead>
+        <tbody id="rrows"></tbody>
+      </table>
+      <div class="empty" id="rempty" hidden>No runs match this view.</div>
+    </div>
+  </section>
+
+  <footer>Generated by the <code>brightly-audit-dashboard</code> skill from <code>audit-state.json</code>. Regenerated on every run; do not edit directly. Read-only over client folders — this file is the only thing written.</footer>
+</div>
+
+<script>
+const DATA = /*__BRIGHTLY_AUDIT_DATA__*/{
+  "generated":"2026-09-02T09:00:00+10:00","stale_days":14,
+  "scan":{"roots":[{"path":"…/Current Clients","exists":true,"client_folders":2}],"clients_total":2,"clients_with_log":2,"clients_without_log":0},
+  "totals":{"runs":4,"clients_total":2,"clients_with_log":2,"clients_without_log":0,"clients_active":2,"flags":3,"open_flags":2,"critical_open":1,"resolved":1,"fixed_by_brightly":1,"fixed_by_staff":0,"unattributed":0,"gaps":2},
+  "skills":[{"skill":"newsoatool","runs":2,"completed":2,"failed":0,"partial":0,"stopped":0,"flags":2,"open_flags":1,"last_run":"2026-09-02T09:00:00+10:00"}],
+  "runs":[{"client":"Sample Synthetic","skill":"newsoatool","trigger":"draft the SOA for Sample","status":"completed","timestamp":"2026-09-02T09:00:00+10:00","entry_id":"newsoatool-x","outputs_n":2,"flags_n":1,"open_n":1,"notes":""}],
+  "findings":[{"id":"AF-0001","client":"Sample Synthetic","skill":"newsoatool","field":"payment_frequency","issue":"placeholder unresolved","severity":"material","resolution":"unresolved","resolved_by":"unresolved","resolution_detail":"","first_seen":"2026-09-02T09:00:00+10:00","last_seen":"2026-09-02T09:00:00+10:00","occurrences":1,"entry_id":"newsoatool-x","flag_index":0,"age_days":0,"status":"OPEN","attribution":null}],
+  "gaps":[{"type":"not-qa-checked","severity":"material","client":"Sample Synthetic","skill":"soa-compliance-check","detail":"An SOA was generated but soa-compliance-check has no logged run.","recommendation":"Run the qacheck before lodgement."}],
+  "trend":[{"date":"2026-09-02","runs":4,"open":2}]
+}/*__END_DATA__*/;
+
+const $=s=>document.querySelector(s);
+const items=DATA.findings, runs=DATA.runs, T=DATA.totals;
+const cap=s=>s?s.charAt(0)+s.slice(1).toLowerCase():s;
+
+/* Masthead + health (over findings) */
+const openish=items.filter(i=>i.status!=="RESOLVED");
+const esc=items.filter(i=>i.status==="ESCALATED").length;
+const res=items.filter(i=>i.status==="RESOLVED").length;
+const tot=items.length||1;
+$("#stamp").innerHTML="Last updated "+DATA.generated.slice(0,10)+"<br>"+
+  T.clients_active+" clients · "+T.runs+" runs logged";
+$("#health").innerHTML=
+  '<i class="h-res" style="width:'+(100*res/tot)+'%"></i>'+
+  '<i class="h-open" style="width:'+(100*(openish.length-esc)/tot)+'%"></i>'+
+  '<i class="h-esc" style="width:'+(100*esc/tot)+'%"></i>';
+$("#healthkey").innerHTML="<b>"+res+"</b> resolved · <b>"+(openish.length-esc)+"</b> open · <b>"+esc+"</b> critical, of "+items.length+" findings across the book";
+
+/* Summary strip */
+$("#strip").innerHTML=[
+  ['','Runs logged',T.runs],
+  ['','Active clients',T.clients_active],
+  ['open','Open flags',T.open_flags],
+  ['esc','Critical open',T.critical_open],
+  ['esc','Gaps detected',T.gaps],
+  ['res','Fixed by Brightly',T.fixed_by_brightly]
+].map(([k,l,n])=>'<div class="cell '+k+'"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>').join('');
+
+/* Gaps */
+(function(){
+  const g=DATA.gaps||[];
+  $("#gapsnone").hidden=g.length>0;
+  $("#gaps").innerHTML=g.map(x=>
+    '<li><span class="gtag g-'+x.severity+'">'+x.type+'</span>'+
+    '<div class="gbody">'+
+    (x.client?'<div class="gc">'+x.client+(x.skill?' · '+x.skill:'')+'</div>':(x.skill?'<div class="gc">'+x.skill+'</div>':''))+
+    '<div class="gd">'+x.detail+'</div>'+
+    (x.recommendation?'<div class="gr">→ '+x.recommendation+'</div>':'')+
+    '</div></li>'
+  ).join('');
+})();
+
+/* Sparkline over trend */
+(function(){
+  const tr=DATA.trend||[];
+  if(tr.length<2){$("#spark").outerHTML="";$("#sparkcap").textContent=tr.length?("One day recorded: "+tr[0].open+" open flags on "+tr[0].date):"Not enough history for a trend yet.";return;}
+  const w=1000,h=64,p=6,max=Math.max(...tr.map(r=>r.open),1);
+  const x=i=>p+i*(w-2*p)/(tr.length-1), y=v=>h-p-(v/max)*(h-2*p);
+  const pts=tr.map((r,i)=>x(i)+","+y(r.open)).join(" ");
+  $("#spark").innerHTML=
+    '<polyline points="'+pts+'" fill="none" stroke="#2E8B6E" stroke-width="2"/>'+
+    tr.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r.open)+'" r="3.5" fill="#1A5C4A"/>').join('');
+  $("#sparkcap").textContent=tr.map(r=>r.date.slice(5)+": "+r.open).join("   ·   ");
+})();
+
+/* Populate skill selects */
+const skillNames=[...new Set(items.map(i=>i.skill))].sort();
+$("#skillSel").innerHTML='<option value="ALL">All skills</option>'+skillNames.map(s=>'<option>'+s+'</option>').join('');
+const runSkillNames=[...new Set(runs.map(r=>r.skill))].sort();
+$("#runSkillSel").innerHTML='<option value="ALL">All skills</option>'+runSkillNames.map(s=>'<option>'+s+'</option>').join('');
+
+/* Findings register */
+let fStatus="ACTIVE", fSkill="ALL", fQ="";
+function fmatch(i){
+  if(fStatus==="ACTIVE"&&i.status==="RESOLVED")return false;
+  if(fStatus==="ESCALATED"&&i.status!=="ESCALATED")return false;
+  if(fStatus==="RESOLVED"&&i.status!=="RESOLVED")return false;
+  if(fSkill!=="ALL"&&i.skill!==fSkill)return false;
+  if(fQ&&!((i.client+" "+i.skill+" "+i.field+" "+i.issue).toLowerCase().includes(fQ)))return false;
+  return true;
+}
+function fixCell(i){
+  if(i.status!=="RESOLVED")return '<span class="fix">–</span>';
+  const w=i.attribution||"unattributed";
+  const label=w==="brightly"?"Brightly":w==="staff"?"Staff":"Unattributed";
+  return '<span class="fix '+w+'">'+label+'</span>';
+}
+function renderFindings(){
+  const list=items.filter(fmatch);
+  $("#fempty").hidden=list.length>0;
+  $("#frows").innerHTML=list.map(i=>
+    '<tr class="item" data-fid="'+i.id+'">'+
+    '<td class="id">'+i.id+'</td>'+
+    '<td class="client">'+i.client+'</td>'+
+    '<td><div>'+i.skill+'</div>'+(i.field?'<div class="sub">'+i.field+'</div>':'')+'</td>'+
+    '<td class="issue">'+i.issue+(i.occurrences>1?' <span class="sub">('+i.occurrences+'×)</span>':'')+'</td>'+
+    '<td class="klass">'+cap(i.severity)+'</td>'+
+    '<td><span class="pill s-'+i.status+'">'+cap(i.status)+'</span></td>'+
+    '<td class="seen">'+i.first_seen.slice(0,10)+'</td>'+
+    '<td>'+fixCell(i)+'</td></tr>'+
+    '<tr class="detail" data-for="'+i.id+'" hidden><td colspan="8">'+
+    'Resolution: <b>'+i.resolution+'</b>'+(i.resolved_by&&i.resolved_by!=="unresolved"?' by '+i.resolved_by:'')+
+    (i.resolution_detail?' — '+i.resolution_detail:'')+
+    '<div class="na"><b>Entry:</b> '+i.entry_id+' · flag idx '+i.flag_index+
+    ' · last seen '+i.last_seen.slice(0,10)+(i.age_days!=null?' ('+i.age_days+'d ago)':'')+'</div>'+
+    '</td></tr>'
+  ).join('');
+}
+
+/* Runs register */
+let rSkill="ALL", rStatus="ALL", rQ="";
+function rmatch(r){
+  if(rSkill!=="ALL"&&r.skill!==rSkill)return false;
+  if(rStatus!=="ALL"&&r.status!==rStatus)return false;
+  if(rQ&&!((r.client+" "+r.skill+" "+r.trigger).toLowerCase().includes(rQ)))return false;
+  return true;
+}
+function renderRuns(){
+  const list=runs.filter(rmatch);
+  $("#rempty").hidden=list.length>0;
+  $("#rrows").innerHTML=list.map(r=>
+    '<tr class="item" data-rid="'+r.entry_id+'">'+
+    '<td class="ts">'+r.timestamp.slice(0,16).replace("T"," ")+'</td>'+
+    '<td class="client">'+r.client+'</td>'+
+    '<td>'+r.skill+'</td>'+
+    '<td class="trig-col">'+r.trigger+'</td>'+
+    '<td class="st-'+r.status+'">'+cap(r.status)+'</td>'+
+    '<td class="occ">'+r.flags_n+(r.open_n?' ('+r.open_n+' open)':'')+'</td></tr>'+
+    (r.notes?'<tr class="detail" data-for="'+r.entry_id+'" hidden><td colspan="6">'+r.notes+'</td></tr>':'')
+  ).join('');
+}
+
+/* Interactions */
+document.addEventListener("click",e=>{
+  const v=e.target.closest(".view");
+  if(v){document.querySelectorAll(".view").forEach(b=>b.classList.remove("on"));v.classList.add("on");
+    const findings=v.dataset.view==="findings";
+    $("#findingsView").hidden=!findings;$("#runsView").hidden=findings;return;}
+  const chip=e.target.closest(".chip");
+  if(chip){document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));chip.classList.add("on");fStatus=chip.dataset.status;renderFindings();return;}
+  const row=e.target.closest("tr.item");
+  if(row){const id=row.dataset.fid||row.dataset.rid;const d=document.querySelector('tr.detail[data-for="'+CSS.escape(id)+'"]');if(d)d.hidden=!d.hidden;}
+});
+$("#skillSel").addEventListener("change",e=>{fSkill=e.target.value;renderFindings();});
+$("#qf").addEventListener("input",e=>{fQ=e.target.value.toLowerCase();renderFindings();});
+$("#runSkillSel").addEventListener("change",e=>{rSkill=e.target.value;renderRuns();});
+$("#runStatusSel").addEventListener("change",e=>{rStatus=e.target.value;renderRuns();});
+$("#qr").addEventListener("input",e=>{rQ=e.target.value.toLowerCase();renderRuns();});
+renderFindings();renderRuns();
+</script>
+</body>
+</html>

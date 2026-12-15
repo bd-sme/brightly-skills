@@ -1,0 +1,410 @@
+{
+  "title": "Record of Advice - No Change",
+  "version": "1.0",
+  "status": "REFERENCE ONLY - Brightday Australia covers the No Change ROA (newsoatool/roa_fill.py with \"practice\": \"prosperum\"), so fill.py will not produce this document (see precedence.json). Kept as the single source of the wording groups that roa_switch reuses (cover letter, title page, things to consider, further information, disclosures). Prosperum's 2026 wording with the roa_spec.md FIXes applied; awaiting Prosperum / Banyan approval.",
+  "source": "roa_spec.md 1.1-1.4.12 (22 No Change ROAs, 2026)",
+  "switches": {
+    "Pearl": "client holds or is recommended a Pearl product/platform -> Pearl association paragraph",
+    "HasOngoingFee": "client pays an ongoing advice fee -> state it and that this ROA does not change it",
+    "AdviserIsDirector": "automatic from practices.json (director_statement)",
+    "AllocationVariance": "automatic: any entity outside the allocation threshold -> variance reason + rebalancing alternative"
+  },
+  "codes": {
+    "DocDate": "date issued (YYYY-MM-DD in inputs)",
+    "AddresseeBlock": "postal name and address, one item per line (\\n)",
+    "Salutation": "preferred names joined with 'and'",
+    "PreparedFor": "formal names, same people as the salutation",
+    "MeetingMode": "'in our meeting' | 'over the phone'",
+    "MeetingDate": "review conversation date, on or before DocDate",
+    "PreviousSoADate": "date of the last full SoA (required)",
+    "PrimaryObjective": "main objective from the last SoA, lower-case phrase",
+    "ProfileName": "risk profile name from the last SoA (from allocation.profile_name)",
+    "OngoingFee": "e.g. '$4,400.00 p.a.' (HasOngoingFee)",
+    "OsaDate": "date of the ongoing service agreement / latest fee consent (HasOngoingFee)"
+  },
+  "blocks": [
+    {
+      "t": "group",
+      "id": "cover",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "{{DocDate}}"
+        },
+        {
+          "t": "lines",
+          "text": "{{AddresseeBlock}}"
+        },
+        {
+          "t": "p",
+          "text": "Dear {{Salutation}},"
+        },
+        {
+          "t": "p",
+          "text": "Record of Advice",
+          "bold": true
+        },
+        {
+          "t": "p",
+          "text": "This Record of Advice (ROA) is a record of my recommendations made to you {{MeetingMode}} following our conversation on {{MeetingDate}}."
+        },
+        {
+          "t": "p",
+          "text": "This ROA is to be read in conjunction with your Statement of Advice (SoA) dated {{PreviousSoADate}}. We understand that your personal circumstances have not materially changed since your previous SoA. If your personal circumstances have changed or any information in this report is incorrect, please advise us before proceeding any further."
+        },
+        {
+          "t": "p",
+          "text": "This ROA includes important information about how my recommendations can help meet your objectives, financial situation and needs, details of how much it will cost you to act on these recommendations and what I will receive as a result of the advice."
+        },
+        {
+          "t": "p",
+          "text": "Unless otherwise stated, all amounts relating to fees and charges in this ROA include GST."
+        },
+        {
+          "t": "p",
+          "text": "Should you have any queries in relation to the above or should you wish to fine-tune any aspect of the recommended strategy, please do not hesitate to contact me."
+        },
+        {
+          "t": "p",
+          "text": "Yours sincerely,"
+        },
+        {
+          "t": "p",
+          "text": "{{AdviserSignoff}}"
+        },
+        {
+          "t": "p",
+          "text": "{{PracticeShortName}}"
+        },
+        {
+          "t": "p",
+          "text": "{{ARRelationship}} {{LicenseeName}}, AFSL {{AFSL}}"
+        },
+        {
+          "t": "break"
+        }
+      ]
+    },
+    {
+      "t": "group",
+      "id": "title_page",
+      "blocks": [
+        {
+          "t": "title",
+          "text": "Record of Advice"
+        },
+        {
+          "t": "p",
+          "text": "Prepared for",
+          "bold": true
+        },
+        {
+          "t": "p",
+          "text": "{{PreparedFor}}"
+        },
+        {
+          "t": "p",
+          "text": "Prepared by",
+          "bold": true
+        },
+        {
+          "t": "p",
+          "text": "{{AdviserName}}"
+        },
+        {
+          "t": "p",
+          "text": "{{DocDate}}"
+        },
+        {
+          "t": "p",
+          "text": "of {{PracticeName}}"
+        },
+        {
+          "t": "p",
+          "text": "{{ARRelationship}} {{LicenseeName}}"
+        },
+        {
+          "t": "p",
+          "text": "ASIC Adviser Number: {{AdviserARN}}"
+        },
+        {
+          "t": "p",
+          "text": "ABN: {{PracticeABN}}"
+        },
+        {
+          "t": "p",
+          "text": "Australian Financial Services Licensee",
+          "bold": true
+        },
+        {
+          "t": "p",
+          "text": "Licensee Name: {{LicenseeName}}"
+        },
+        {
+          "t": "p",
+          "text": "AFSL No: {{AFSL}}"
+        },
+        {
+          "t": "p",
+          "text": "{{PracticeAddress}}"
+        },
+        {
+          "t": "p",
+          "text": "Telephone: {{PracticePhone}}"
+        },
+        {
+          "t": "p",
+          "text": "Email: {{AdviserEmail}}"
+        },
+        {
+          "t": "break"
+        }
+      ]
+    },
+    {
+      "t": "h1",
+      "text": "Proposed Portfolio Recommendations"
+    },
+    {
+      "t": "p",
+      "text": "After considering your current financial position, investment profile and financial objectives, as well as the current economic environment, we recommend that no changes be made to your investments, and that you retain your current investment portfolio below:"
+    },
+    {
+      "t": "h2",
+      "text": "Portfolio Valuation"
+    },
+    {
+      "t": "slot",
+      "name": "PortfolioValuation"
+    },
+    {
+      "t": "slot",
+      "name": "AssetAllocation"
+    },
+    {
+      "t": "break"
+    },
+    {
+      "t": "h1",
+      "text": "Reasons for My Recommendation"
+    },
+    {
+      "t": "p",
+      "text": "I believe the advice is appropriate to you as follows:"
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "Your investments will continue to align to your goals.",
+        "Your objective of {{PrimaryObjective}} and your {{ProfileName}} risk profile are unchanged since your Statement of Advice dated {{PreviousSoADate}}."
+      ]
+    },
+    {
+      "t": "unless",
+      "when": "AllocationVariance",
+      "blocks": [
+        {
+          "t": "bullets",
+          "items": [
+            "Your investments are in line with your current risk profile, investment strategy and asset allocation outlined in your latest Statement of Advice."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "when": "AllocationVariance",
+      "blocks": [
+        {
+          "t": "bullets",
+          "items": [
+            "Although there are variances from your recommended asset allocation (explained in the Asset Allocation section above), the current allocation remains appropriate to your goals, investment strategy and the asset allocation outlined in your latest Statement of Advice."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "I consider that the recommendations are appropriate for your overall portfolio. Your personal circumstances have not materially changed since your most recent Statement of Advice."
+      ]
+    },
+    {
+      "t": "group",
+      "id": "things_to_consider",
+      "blocks": [
+        {
+          "t": "h3",
+          "text": "Things to Consider"
+        },
+        {
+          "t": "p",
+          "text": "One of the most critical elements to achieving your financial goals is to develop an ongoing and disciplined approach to managing your total financial plan. Over the years, you can be certain that things will change; your personal circumstances and priorities will change; market performance will change; economic situation and legislation will change and so on."
+        },
+        {
+          "t": "p",
+          "text": "Please contact me if there are changes to your objectives, financial situation and needs, so I can ensure your plan continues to be appropriate for your relevant circumstances."
+        },
+        {
+          "t": "p",
+          "text": "If you would like more detailed technical information about the strategy discussed above, please let me know and I can provide this to you."
+        }
+      ]
+    },
+    {
+      "t": "h3",
+      "text": "Alternative Strategies Considered"
+    },
+    {
+      "t": "p",
+      "text": "In formulating our recommendations, we also considered the following alternative strategies:"
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "Making investment changes to your current investment portfolio. This alternative was rejected due to you having no changes to your goals, risk profile, investment strategy and/or asset allocation."
+      ]
+    },
+    {
+      "t": "if",
+      "when": "AllocationVariance",
+      "blocks": [
+        {
+          "t": "bullets",
+          "items": [
+            "Rebalancing your portfolio to your recommended asset allocation. This alternative was rejected for the reasons set out in the Asset Allocation section above."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "group",
+      "id": "further_information",
+      "blocks": [
+        {
+          "t": "h3",
+          "text": "Further Information"
+        },
+        {
+          "t": "p",
+          "text": "The section of this ROA titled ‘Disclosures’ below details the fees, commissions and other interests and associations relevant to the advice provided. Please ensure you read this information."
+        },
+        {
+          "t": "p",
+          "text": "For the latest {{LicenseeName}} Financial Services Guide (“FSG”) please visit our website. If you would like another copy of the FSG or your Statement of Advice (“previous SoA”), I can provide one at no cost. If you believe there are any errors or omissions in this ROA or have any questions about the advice, please contact me."
+        },
+        {
+          "t": "break"
+        }
+      ]
+    },
+    {
+      "t": "group",
+      "id": "disclosures_main",
+      "blocks": [
+        {
+          "t": "h1",
+          "text": "Disclosures"
+        },
+        {
+          "t": "p",
+          "text": "This section outlines the amounts you pay for our advice and the services provided. We have also shown the amounts we receive. All amounts are inclusive of GST (where applicable)."
+        },
+        {
+          "t": "h3",
+          "text": "Adviser remuneration"
+        },
+        {
+          "t": "p",
+          "text": "All advice fees are collected by {{LicenseeName}}, who will distribute all these in full to {{PracticeShortName}}. Your financial adviser will be paid the full amount of the advice fees that {{PracticeShortName}} receives. Your adviser pays {{LicenseeName}} a fixed annual licence fee as an Authorised Representative of the licence."
+        },
+        {
+          "t": "if",
+          "when": "HasOngoingFee",
+          "blocks": [
+            {
+              "t": "h3",
+              "text": "Ongoing advice fee"
+            },
+            {
+              "t": "p",
+              "text": "You currently pay an ongoing advice fee of {{OngoingFee}} under your ongoing fee arrangement, most recently agreed on {{OsaDate}}. This ROA does not change that fee."
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Our relationships with other providers"
+        },
+        {
+          "t": "if",
+          "when": "AdviserIsDirector",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "{{DirectorStatement}}"
+            }
+          ]
+        },
+        {
+          "t": "if",
+          "when": "Pearl",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Pearl Funds Management is a Corporate Authorised Representative of {{LicenseeName}} and the Pearl Managed Portfolios are only available on the Pearl administration platforms. These are the preferred administration platforms for {{LicenseeName}} advisers. Please note that no payment or other reward is provided to Authorised Representatives when recommending Pearl Managed Portfolios. {{LicenseeName}} (but not its authorised representatives) may receive payments from the above Product and Service providers."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Please refer to the Financial Services Guide (already provided) for details of other interests and benefits we may receive."
+        }
+      ]
+    },
+    {
+      "t": "group",
+      "id": "preparation_fee",
+      "blocks": [
+        {
+          "t": "h3",
+          "text": "Advice Preparation Fee"
+        },
+        {
+          "t": "p",
+          "text": "There is no fee payable for the preparation of this ROA."
+        }
+      ]
+    },
+    {
+      "t": "group",
+      "id": "notes",
+      "blocks": [
+        {
+          "t": "h3",
+          "text": "Notes"
+        },
+        {
+          "t": "p",
+          "text": "The following fees are all charged and retained by the underlying fund manager; they are not paid to {{LicenseeName}}. Please refer to the Fees section of the Product Disclosure Statement for more information on managed fund costs."
+        },
+        {
+          "t": "p",
+          "text": "Managed Fund Costs: Managed fund management costs are often referred to as Management Costs (MCs) and represent the ongoing cost of a managed fund which also include the performance fee. The costs may vary over time according to the mix of the underlying investments and the total funds under management. This amount is not deducted from your account but deducted from the fund’s income before it is distributed to you."
+        },
+        {
+          "t": "p",
+          "text": "Performance Fees: In addition to the Management Costs, the fund manager may charge a performance fee which may be reflected in the unit price. The fee is usually calculated as a percentage of the fund’s outperformance of a benchmark (for example the ASX 200) or high watermark. Refer to the Fees section of the Product Disclosure Statement for more information."
+        }
+      ]
+    },
+    {
+      "t": "slot",
+      "name": "ManagementCosts"
+    },
+    {
+      "t": "small",
+      "text": "* Note that the Management Costs (MCs) also include performance fees."
+    }
+  ]
+}

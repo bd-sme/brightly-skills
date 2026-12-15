@@ -1,0 +1,26 @@
+{
+  "skill_name": "client-fee-comparison",
+  "evals": [
+    {
+      "id": 0,
+      "name": "simple-switch-art-to-hub24",
+      "prompt": "I'm an adviser. Client Avery has $450,000 in Australian Retirement Trust Super Savings (Balanced option). We're recommending she move to HUB24 Super (Choice menu) into a managed portfolio with ICR 0.29% and transaction costs 0.02%, 2% cash, with an ongoing adviser fee of 0.88% p.a. and $3,300 initial advice fee. Work out how much she's paying in fees now vs under the proposal, like ProductRex would, and give me an Excel comparison I can use for the SoA.",
+      "expected_output": "Excel workbook with current vs proposed fee comparison; ART admin = $62.40 + $450 (0.10% capped at $500) + $315 expense recovery; HUB24 tiered admin = $1,150 (+min/expense recovery); adviser fees shown separately; caveats about data currency",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "couple-family-grouping-tier-cap",
+      "prompt": "Mark has $780,000 and his wife Lisa has $420,000, both in Netwealth Super Accelerator Plus with their accounts linked for family fee grouping. Both are invested in a portfolio with ICR 0.45% and transaction costs 0.05%, holding 1% cash. They pay a combined ongoing advice fee of $4,400 p.a. (charge it pro-rata across the two accounts). What are they each paying in fees per year, and what's the household total? I want the workbook too.",
+      "expected_output": "Family grouping: tiered admin computed on $1.2m combined (0.30% x 250k + 0.20% x 250k + 0.10% x 500k = $1,750, nil above $1m), apportioned 65/35; ICR $ on 99% of each balance; household total; Excel workbook",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "custom-fund-not-in-data",
+      "prompt": "My client has $250,000 with LGIASuper (not sure you'll have it): admin is $78 a year plus 0.12% capped at $400, the Balanced option ICR is 0.70% with 0.09% transaction costs. Can you compare what she'd pay there versus CFS FirstChoice Wholesale Personal Super in a similar diversified option, no adviser fees on either. Spreadsheet please.",
+      "expected_output": "Handles unknown product via custom fee entry: LGIA admin = $78 + min(0.12% x 250k, $400) = $78 + $300 = $378; CFS side uses bundled data with as-at caveat; Excel workbook comparing both",
+      "files": []
+    }
+  ]
+}

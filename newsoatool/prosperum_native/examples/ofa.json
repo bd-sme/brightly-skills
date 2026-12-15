@@ -1,0 +1,22 @@
+{
+  "_note": "Fictional client for tests and as a model for Brightly. No real client data.",
+  "document": "ofa",
+  "AdviserName": "David Jennings",
+  "DocDate": "2026-10-15",
+  "AddresseeBlock": "Mr Alan Sampleton and Mrs Beth Sampleton\n12 Example Street\nSANDRINGHAM VIC 3191",
+  "Salutation": "Alan and Beth",
+  "PlatformIssuers": "BT Funds Management Limited",
+  "BalanceDate": "2026-09-30",
+  "GstStatement": "All fees shown include GST.",
+  "ofa": {
+    "anniversary_date": "2026-09-30",
+    "signatories": [
+      {"name": "Mr Alan Sampleton", "table_name": "Alan Sampleton"},
+      {"name": "Mrs Beth Sampleton", "table_name": "Beth Sampleton"}
+    ],
+    "fees": [
+      {"person": "Alan Sampleton", "product": "BT Panorama Super", "account_number": "XXXX1234", "structure": "flat", "annual": 2200, "per_period": 183.33, "frequency": "Monthly"},
+      {"person": "Beth Sampleton", "product": "BT Panorama Investments", "account_number": "XXXX5678", "structure": "percent", "rate_pct": 0.55, "balance": 412000, "frequency": "Monthly"}
+    ]
+  }
+}

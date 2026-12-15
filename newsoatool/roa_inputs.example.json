@@ -1,0 +1,30 @@
+{
+  "_about": "FICTIONAL example for roa_fill.py. Replace with the real client's details; never commit real client data.",
+  "review": true,
+  "circumstances_changed": false,
+  "costs_changed": false,
+  "CurrentDate": "13 October 2026",
+  "MeetingDate": "6 October 2026",
+  "ClientFullName": "Alex and Sam Example",
+  "ClientFirstNames": "Alex and Sam",
+  "ClientAddress": "1 Example Street, Exampleville VIC 3000",
+  "PreviousAdviceDate": "14 May 2025",
+  "PreviousAdviceType": "Statement of Advice",
+  "AdviserName": "Pat Adviser",
+  "AdviserARN": "000000",
+  "CARNumber": "1313063",
+  "AFSLNumber": "484139",
+  "PracticePhone": "+61 3 0000 0000",
+  "PracticeAddress": "1 Practice Street, Example VIC 3000",
+  "PracticeEmail": "advice@example.com.au",
+  "PracticeABN": "00 000 000 000",
+  "AdviceSummary": "Your investments remain in line with your needs, so we recommend you keep your current portfolio.",
+  "PortfolioSummary": "Your current portfolio is shown in the valuation attached to this document.",
+  "AssetAllocationSummary": "Your overall allocation is within the range for your Balanced risk profile.",
+  "ReviewSummary": "You are broadly on track for retirement at 65. We will look again at your contributions at your next review.",
+  "goals": [
+    {"goal": "Retire at 65", "target": "2035", "now": "On track at current contributions", "status": "On track"},
+    {"goal": "Keep $30,000 in cash", "target": "Ongoing", "now": "$34,000 held", "status": "Met"}
+  ],
+  "advice_currency_days": 30
+}

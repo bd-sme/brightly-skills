@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee Comparison Calculator — Australian super, pension &amp; investment platforms</title>
+<style>
+:root{--navy:#1f4e79;--blue:#2e75b6;--bg:#f5f7fa;--card:#fff;--line:#dde3ea;--text:#1c2733;--muted:#5c6b7a;--warn:#9a6700;--warnbg:#fff8e6;--good:#116329;--bad:#a40e26}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:20px;font-weight:600}
+header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:20px 28px 60px}
+.banner{background:var(--warnbg);border:1px solid #e6d9a8;color:var(--warn);border-radius:8px;padding:10px 14px;margin:16px 0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.cols{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.col{flex:1 1 340px;min-width:340px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.col h3 input{font-size:15px;font-weight:600;border:none;border-bottom:1px dashed var(--line);width:100%;padding:2px 0;background:transparent}
+.acct{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;background:#fbfcfe}
+label{display:block;font-size:11.5px;color:var(--muted);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+input,select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:13.5px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.row{display:flex;gap:8px}.row>div{flex:1}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font-size:13px;color:var(--text)}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+button.ghost{border-style:dashed;color:var(--muted);width:100%}
+button.tiny{padding:2px 8px;font-size:12px}
+button.danger{color:var(--bad)}
+.holding{display:flex;gap:6px;align-items:flex-end;margin-top:6px}
+.holding .code{flex:0 0 130px;position:relative}
+.holding .w{flex:0 0 70px}.holding .icr{flex:0 0 80px}.holding .nm{flex:1;font-size:12px;color:var(--muted);padding-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest{position:absolute;z-index:30;top:100%;left:0;width:420px;max-width:70vw;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:260px;overflow:auto}
+.suggest div{padding:6px 10px;cursor:pointer;font-size:12.5px}
+.suggest div:hover{background:#eef4fb}
+.suggest .code-tag{font-weight:600;color:var(--navy)}
+.src{font-size:11px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:right;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--navy);color:#fff;font-weight:600}
+tr.total td{font-weight:700;background:#eef4fb}
+tr.delta td{font-weight:700}
+.pos{color:var(--bad)}.neg{color:var(--good)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:600}
+.notes li{margin:4px 0;font-size:12.5px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.prodinfo{font-size:11.5px;color:var(--muted);margin-top:3px}
+.err{color:var(--bad);font-size:12.5px;margin-top:6px}
+footer{max-width:1200px;margin:0 auto;padding:0 28px 40px;color:var(--muted);font-size:12px}
+@media print{header,.toolbar,.banner button, .col button, .ghost{display:none} .cols{display:block} body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fee Comparison Calculator</h1>
+  <p>Australian super, pension &amp; investment platform fees — current vs proposed, RG&nbsp;97 categories, one-year basis. Runs entirely in your browser; no data leaves this page.</p>
+</header>
+<main>
+  <div class="banner"><strong>Estimates only — verify before advice.</strong> Platform fee schedules are indicative (as at __PLATFORM_ASAT__) and investment fees come from a Morningstar export (as at __MSTAR_ASAT__; TCR where available, else management fee). Confirm all figures against the current PDS/fee guide before use in an SoA. Cost is one factor — a s947D replacement analysis also requires benefits, features and consequences of switching.</div>
+
+  <div class="toolbar">
+    <button class="primary" onclick="addColumn()">+ Add scenario column</button>
+    <button onclick="exportCSV()">Download CSV</button>
+    <button onclick="window.print()">Print / PDF</button>
+    <button onclick="exportScenario()">Export scenario</button>
+    <button onclick="document.getElementById('importFile').click()">Import scenario</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importScenario(event)">
+    <button class="danger" onclick="resetAll()">Reset</button>
+  </div>
+
+  <div class="card" style="max-width:420px"><label>Client name (optional)</label><input id="clientName" placeholder="e.g. Avery Galloway" oninput="save()"></div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="card" id="results"></div>
+
+  <details class="card"><summary>Tier calculation detail (auditable)</summary><div id="audit"></div></details>
+
+  <details class="card"><summary>Data currency &amp; assumptions</summary>
+    <ul class="notes" id="dataNotes"></ul>
+    <ul class="notes">
+      <li>One-year snapshot at the stated balances; fees change as balances change.</li>
+      <li>Buy/sell spreads, brokerage and member activity fees are one-off/contingent and excluded from p.a. totals.</li>
+      <li>Morningstar "management fee" basis entries may understate full RG 97 investment costs; transaction costs are not included in Morningstar data — add them manually where material.</li>
+      <li>Family/linked-account tier grouping is applied automatically when two or more accounts on the same platform share a column.</li>
+      <li>Insurance premiums, tax, Centrelink and exit/CGT consequences are out of scope.</li>
+    </ul>
+  </details>
+</main>
+<footer>Generated from the client-fee-comparison skill. Not financial advice; a tool for licensed advisers. Data: platform schedules __PLATFORM_ASAT__, Morningstar export __MSTAR_ASAT__.</footer>
+
+<script>
+const PLATFORMS = __PLATFORMS__;
+const CURATED = __CURATED__;
+const MSTAR = __MSTAR__;
+
+/* ---------------- fee engine (port of scripts/calc_fees.py — keep in sync) ---------------- */
+function tieredFee(balance, tiers){
+  let fee=0, lower=0;
+  for(const t of tiers){
+    const upper = (t.up_to==null)? Infinity : t.up_to;
+    if(balance>lower) fee += (Math.min(balance,upper)-lower)*t.rate;
+    lower = upper;
+  }
+  return fee;
+}
+function adminFees(p, balance, grouped){
+  const basis = (grouped && p.family_grouping)? grouped : balance;
+  let fee = tieredFee(basis, p.admin_tiers||[]);
+  if(grouped && p.family_grouping && grouped>0) fee *= balance/grouped;
+  if(p.admin_fee_max_pa!=null) fee = Math.min(fee, p.admin_fee_max_pa);
+  if(p.admin_fee_min_pa) fee = Math.max(fee, p.admin_fee_min_pa);
+  const c = {
+    tiered: fee,
+    fixed: p.fixed_fee_pa||0,
+    expense: (p.expense_recovery_fixed_pa||0) + (p.expense_recovery_pct||0)*balance,
+    cashMargin: (p.cash_margin_pct||0)*(p.min_cash_pct||0)*balance
+  };
+  c.total = c.tiered+c.fixed+c.expense+c.cashMargin;
+  return c;
+}
+function resolveHolding(code){
+  code = (code||"").toUpperCase().trim();
+  const cur = CURATED[code], ms = MSTAR[code];
+  if(cur && cur.verified) return {...cur, _src:`curated (verified ${cur.verified})`};
+  if(ms) return {...ms, txn_pct: ms.txn_pct||0, _src:`Morningstar (${ms.fee_basis})`};
+  if(cur) return {...cur, _src:"curated (UNVERIFIED indicative)"};
+  return null;
+}
+function accountFees(acc, grouped){
+  const p = acc.productKey==="__custom__" ? acc.custom : PLATFORMS[acc.productKey];
+  const balance = +acc.balance||0;
+  const cash = acc.cash_pct!=null && acc.cash_pct!=="" ? (+acc.cash_pct)/100 : (p.min_cash_pct||0);
+  const admin = adminFees(p, balance, grouped);
+  const invested = balance*(1-cash);
+  let icr, txn, invNote=null;
+  const hs = (acc.holdings||[]).filter(h=>h.code||h.icr!=="");
+  if(!hs.length){ icr=p.default_icr_pct||0; txn=p.default_txn_pct||0; invNote="default option assumed"; }
+  else{
+    let wsum=0; icr=0; txn=0;
+    for(const h of hs){
+      const w=(+h.weight||0)/100; wsum+=w;
+      let hicr, htxn;
+      if(h.icr!=="" && h.icr!=null){ hicr=(+h.icr)/100; htxn=(+h.txn||0)/100; }
+      else{ const r=resolveHolding(h.code); if(!r) throw new Error(`Unknown holding "${h.code}" — enter its ICR % manually`); hicr=r.icr_pct; htxn=r.txn_pct||0; }
+      icr+=w*hicr; txn+=w*htxn;
+    }
+    if(Math.abs(wsum-1)>0.001) throw new Error(`Holding weights sum to ${(wsum*100).toFixed(1)}% (need 100%)`);
+  }
+  const adv = (+acc.adv_fixed||0) + (+acc.adv_pct||0)/100*balance;
+  const res = {
+    name: p.name||"Custom product", balance,
+    admin, icrFee: invested*icr, txnFee: invested*txn, icrPct: icr,
+    adviser: adv, initial: +acc.adv_initial||0, invNote,
+    total: admin.total + invested*icr + invested*txn + adv
+  };
+  return res;
+}
+function calcScenario(cols){
+  const out = cols.map(col=>{
+    const byProd = {};
+    col.accounts.forEach((a,i)=>{ const k = a.productKey==="__custom__"? "c"+i : a.productKey; (byProd[k]=byProd[k]||[]).push(+a.balance||0); });
+    const accounts = col.accounts.map((a,i)=>{
+      const k = a.productKey==="__custom__"? "c"+i : a.productKey;
+      const grouped = byProd[k].length>1 ? byProd[k].reduce((s,x)=>s+x,0) : null;
+      return accountFees(a, grouped);
+    });
+    const bal = accounts.reduce((s,a)=>s+a.balance,0);
+    const agg = f => accounts.reduce((s,a)=>s+f(a),0);
+    return { label: col.label, accounts, bal,
+      admin: agg(a=>a.admin.total), icr: agg(a=>a.icrFee), txn: agg(a=>a.txnFee),
+      adviser: agg(a=>a.adviser), initial: agg(a=>a.initial), total: agg(a=>a.total) };
+  });
+  return out;
+}
+/* ---------------- end engine ---------------- */
+
+let state = { client:"", columns: [] };
+
+function defaultAccount(){ return {productKey: Object.keys(PLATFORMS)[0], custom:null, balance:"", cash_pct:"", holdings:[], adv_fixed:"", adv_pct:"", adv_initial:""}; }
+function addColumn(label){ state.columns.push({label: label|| (state.columns.length? "Proposed":"Current"), accounts:[defaultAccount()]}); render(); }
+function resetAll(){ if(confirm("Clear everything?")){ localStorage.removeItem("feecmp"); state={client:"",columns:[]}; addColumn("Current"); addColumn("Proposed"); } }
+
+const fmt$ = n => (n<0?"−$":"$")+Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtP = n => (n*100).toFixed(2)+"%";
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function productOptions(sel){
+  let o = Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}" ${k===sel?"selected":""}>${esc(p.name)}</option>`).join("");
+  o += `<option value="__custom__" ${sel==="__custom__"?"selected":""}>Custom / not listed…</option>`;
+  return o;
+}
+
+function render(){
+  document.getElementById("clientName").value = state.client||"";
+  const el = document.getElementById("cols");
+  el.innerHTML = state.columns.map((col,ci)=>`
+    <div class="col">
+      <h3><input value="${esc(col.label)}" onchange="state.columns[${ci}].label=this.value;save();render()"></h3>
+      ${col.accounts.map((a,ai)=>renderAccount(a,ci,ai)).join("")}
+      <button class="ghost" onclick="state.columns[${ci}].accounts.push(defaultAccount());save();render()">+ Add linked account</button>
+      <div style="margin-top:8px;text-align:right">${state.columns.length>1?`<button class="tiny danger" onclick="state.columns.splice(${ci},1);save();render()">Remove column</button>`:""}</div>
+    </div>`).join("");
+  renderResults();
+}
+
+function renderAccount(a,ci,ai){
+  const p = a.productKey==="__custom__" ? null : PLATFORMS[a.productKey];
+  const S = `state.columns[${ci}].accounts[${ai}]`;
+  return `<div class="acct">
+    <label>Product / platform</label>
+    <select onchange="${S}.productKey=this.value; if(this.value==='__custom__'&&!${S}.custom){${S}.custom={name:'Custom product',admin_tiers:[],fixed_fee_pa:0,expense_recovery_fixed_pa:0,expense_recovery_pct:0}}; save();render()">${productOptions(a.productKey)}</select>
+    ${p?`<div class="prodinfo">Fees as at ${esc(p.as_at)} — ${p.verified?("verified "+esc(p.verified)):"NOT verified against current PDS"}</div>`:renderCustom(a,S)}
+    <div class="row">
+      <div><label>Balance $</label><input type="number" min="0" value="${a.balance}" onchange="${S}.balance=this.value;save();renderResults()"></div>
+      <div><label>Cash % ${p&&p.min_cash_pct?`(min ${(p.min_cash_pct*100).toFixed(0)}%)`:""}</label><input type="number" min="0" max="100" step="0.5" placeholder="${p?(p.min_cash_pct||0)*100:0}" value="${a.cash_pct}" onchange="${S}.cash_pct=this.value;save();renderResults()"></div>
+    </div>
+    <label>Holdings (ticker/APIR, or leave empty for the product's default option)</label>
+    ${(a.holdings||[]).map((h,hi)=>renderHolding(h,ci,ai,hi)).join("")}
+    <button class="tiny" style="margin-top:6px" onclick="${S}.holdings.push({code:'',weight:'',icr:'',txn:''});save();render()">+ holding</button>
+    <div class="row">
+      <div><label>Adviser ongoing $ p.a.</label><input type="number" min="0" value="${a.adv_fixed}" onchange="${S}.adv_fixed=this.value;save();renderResults()"></div>
+      <div><label>Adviser ongoing %</label><input type="number" min="0" step="0.01" value="${a.adv_pct}" onchange="${S}.adv_pct=this.value;save();renderResults()"></div>
+      <div><label>Adviser initial $ (one-off)</label><input type="number" min="0" value="${a.adv_initial}" onchange="${S}.adv_initial=this.value;save();renderResults()"></div>
+    </div>
+    <div style="text-align:right;margin-top:6px"><button class="tiny danger" onclick="state.columns[${ci}].accounts.splice(${ai},1);save();render()">remove account</button></div>
+  </div>`;
+}
+
+function renderCustom(a,S){
+  const c=a.custom||{};
+  return `<div style="border-left:3px solid var(--blue);padding-left:8px;margin-top:6px">
+    <label>Custom product name</label><input value="${esc(c.name||"")}" onchange="${S}.custom.name=this.value;save();renderResults()">
+    <label>Admin tiers — one per line: "up_to_balance rate_%" (blank up_to = uncapped), e.g. "250000 0.30"</label>
+    <textarea rows="3" style="width:100%;font-size:12.5px;border:1px solid var(--line);border-radius:6px" onchange="parseTiers(this.value,${S}.custom);save();renderResults()">${(c.admin_tiers||[]).map(t=>`${t.up_to==null?"":t.up_to} ${(t.rate*100).toFixed(4).replace(/0+$/,"").replace(/\.$/,"")}`).join("\n")}</textarea>
+    <div class="row">
+      <div><label>Fixed $ p.a.</label><input type="number" value="${c.fixed_fee_pa||0}" onchange="${S}.custom.fixed_fee_pa=+this.value;save();renderResults()"></div>
+      <div><label>Admin cap $ p.a.</label><input type="number" placeholder="none" value="${c.admin_fee_max_pa??""}" onchange="${S}.custom.admin_fee_max_pa=this.value===''?null:+this.value;save();renderResults()"></div>
+      <div><label>Expense rec. $ p.a.</label><input type="number" value="${c.expense_recovery_fixed_pa||0}" onchange="${S}.custom.expense_recovery_fixed_pa=+this.value;save();renderResults()"></div>
+      <div><label>Expense rec. %</label><input type="number" step="0.001" value="${(c.expense_recovery_pct||0)*100}" onchange="${S}.custom.expense_recovery_pct=(+this.value)/100;save();renderResults()"></div>
+    </div>
+  </div>`;
+}
+function parseTiers(text,custom){
+  custom.admin_tiers = text.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+    const parts=l.split(/[\s,]+/);
+    if(parts.length===1) return {up_to:null, rate:(+parts[0])/100};
+    return {up_to: parts[0]===""?null:+parts[0], rate:(+parts[1])/100};
+  });
+}
+
+function renderHolding(h,ci,ai,hi){
+  const S=`state.columns[${ci}].accounts[${ai}].holdings[${hi}]`;
+  const r = h.code? resolveHolding(h.code): null;
+  const nm = h.icr!==""&&h.icr!=null ? "manual ICR" : (r? `${esc(r.name)} — ${(r.icr_pct*100).toFixed(2)}% (${esc(r._src)})` : (h.code? "not found — enter ICR manually":""));
+  return `<div class="holding">
+    <div class="code"><label>Code</label><input value="${esc(h.code||"")}" oninput="suggest(this,${ci},${ai},${hi})" onchange="${S}.code=this.value;save();render()" placeholder="VAS / APIR"></div>
+    <div class="w"><label>Weight %</label><input type="number" min="0" max="100" value="${h.weight}" onchange="${S}.weight=this.value;save();renderResults()"></div>
+    <div class="icr"><label>ICR % (opt)</label><input type="number" step="0.01" value="${h.icr}" onchange="${S}.icr=this.value;save();render()"></div>
+    <div class="nm">${nm}</div>
+    <button class="tiny danger" onclick="state.columns[${ci}].accounts[${ai}].holdings.splice(${hi},1);save();render()">×</button>
+  </div>`;
+}
+
+let suggestBox=null;
+function suggest(inp,ci,ai,hi){
+  const q=inp.value.toUpperCase().trim();
+  closeSuggest();
+  state.columns[ci].accounts[ai].holdings[hi].code=inp.value;
+  if(q.length<2){save();return;}
+  const hits=[];
+  for(const [code,h] of Object.entries(CURATED)){ if(hits.length>=8)break; if(code.startsWith(q)||h.name.toUpperCase().includes(q)) hits.push([code,h,"curated"]); }
+  for(const [code,h] of Object.entries(MSTAR)){ if(hits.length>=12)break; if(code.startsWith(q)||h.name.toUpperCase().includes(q)) if(!hits.some(x=>x[0]===code)) hits.push([code,h,"mstar"]); }
+  if(!hits.length){save();return;}
+  suggestBox=document.createElement("div"); suggestBox.className="suggest";
+  suggestBox.innerHTML=hits.map(([code,h])=>`<div data-code="${code}"><span class="code-tag">${code}</span> ${esc(h.name)} <span style="color:var(--muted)">${(h.icr_pct*100).toFixed(2)}%</span></div>`).join("");
+  suggestBox.onclick=e=>{ const d=e.target.closest("[data-code]"); if(d){ state.columns[ci].accounts[ai].holdings[hi].code=d.dataset.code; save(); closeSuggest(); render(); } };
+  inp.parentElement.appendChild(suggestBox);
+  save();
+}
+function closeSuggest(){ if(suggestBox){suggestBox.remove();suggestBox=null;} }
+document.addEventListener("click",e=>{ if(!e.target.closest(".code")) closeSuggest(); });
+
+let lastResults=null;
+function renderResults(){
+  const el=document.getElementById("results");
+  let res;
+  try{ res=calcScenario(state.columns); }
+  catch(e){ el.innerHTML=`<div class="err">⚠ ${esc(e.message)}</div>`; document.getElementById("audit").innerHTML=""; lastResults=null; return; }
+  lastResults=res;
+  const rows=[["Administration fees and costs",r=>r.admin],["Investment fees and costs (ICR)",r=>r.icr],["Transaction costs",r=>r.txn],["Adviser service fees (ongoing)",r=>r.adviser]];
+  let h=`<h3 style="margin:0 0 4px">Fee comparison${state.client?" — "+esc(state.client):""}</h3><table><thead><tr><th>Fee category (RG 97)</th>${res.map(r=>`<th>${esc(r.label)}<br>$ p.a.</th><th>% p.a.</th>`).join("")}</tr></thead><tbody>`;
+  for(const [name,f] of rows)
+    h+=`<tr><td>${name}</td>${res.map(r=>`<td>${fmt$(f(r))}</td><td>${r.bal?fmtP(f(r)/r.bal):"—"}</td>`).join("")}</tr>`;
+  h+=`<tr class="total"><td>TOTAL ongoing cost</td>${res.map(r=>`<td>${fmt$(r.total)}</td><td>${r.bal?fmtP(r.total/r.bal):"—"}</td>`).join("")}</tr>`;
+  h+=`<tr><td>Adviser initial fees (one-off)</td>${res.map(r=>`<td>${fmt$(r.initial)}</td><td></td>`).join("")}</tr>`;
+  if(res.length>1){
+    h+=`<tr class="delta"><td>Difference vs first column</td>`;
+    res.forEach((r,i)=>{ if(i===0){h+=`<td>—</td><td></td>`;} else { const d=r.total-res[0].total; h+=`<td class="${d>=0?"pos":"neg"}">${d>=0?"+":""}${fmt$(d)}</td><td class="${d>=0?"pos":"neg"}">${r.bal?(d>=0?"+":"")+fmtP(d/r.bal):""}</td>`;}});
+    h+=`</tr>`;
+  }
+  h+=`</tbody></table>`;
+  // per-account breakdown
+  h+=res.map(r=>r.accounts.length? `<details style="margin-top:8px"><summary>${esc(r.label)} — per-account detail</summary><table><thead><tr><th>Account</th><th>Balance</th><th>Admin</th><th>ICR $</th><th>Txn $</th><th>Adviser</th><th>Total</th><th>%</th></tr></thead><tbody>${r.accounts.map(a=>`<tr><td>${esc(a.name)}${a.invNote?` <span style="color:var(--warn)">(${a.invNote})</span>`:""}</td><td>${fmt$(a.balance)}</td><td>${fmt$(a.admin.total)}</td><td>${fmt$(a.icrFee)}</td><td>${fmt$(a.txnFee)}</td><td>${fmt$(a.adviser)}</td><td>${fmt$(a.total)}</td><td>${a.balance?fmtP(a.total/a.balance):"—"}</td></tr>`).join("")}</tbody></table></details>`:"").join("");
+  el.innerHTML=h;
+  renderAudit(res);
+  renderDataNotes();
+}
+
+function renderAudit(res){
+  let h="";
+  for(const col of res){
+    for(const a of col.accounts){
+      const p = Object.values(PLATFORMS).find(x=>x.name===a.name);
+      h+=`<p style="margin:10px 0 2px"><strong>${esc(col.label)} — ${esc(a.name)}</strong>: tiered ${fmt$(a.admin.tiered)} + fixed ${fmt$(a.admin.fixed)} + expense recovery ${fmt$(a.admin.expense)}${a.admin.cashMargin?` + cash margin ${fmt$(a.admin.cashMargin)}`:""} = <strong>${fmt$(a.admin.total)}</strong>${p&&p.admin_fee_max_pa?` (cap $${p.admin_fee_max_pa} p.a.)`:""}</p>`;
+    }
+  }
+  document.getElementById("audit").innerHTML=h||"<p>Add balances to see the tier maths.</p>";
+}
+
+function renderDataNotes(){
+  const used=new Set();
+  state.columns.forEach(c=>c.accounts.forEach(a=>{ if(a.productKey!=="__custom__") used.add(a.productKey); }));
+  document.getElementById("dataNotes").innerHTML=[...used].map(k=>{const p=PLATFORMS[k];return `<li><strong>${esc(p.name)}</strong>: as at ${esc(p.as_at)}; source: ${esc(p.source)}; ${p.verified?("verified "+esc(p.verified)):"<strong>NOT verified</strong> — confirm against the current PDS"}</li>`;}).join("");
+}
+
+function exportCSV(){
+  if(!lastResults) return;
+  const res=lastResults;
+  const lines=[["Fee category",...res.flatMap(r=>[r.label+" $ p.a.",r.label+" % p.a."])]];
+  const rows=[["Administration fees and costs",r=>r.admin],["Investment fees and costs (ICR)",r=>r.icr],["Transaction costs",r=>r.txn],["Adviser service fees (ongoing)",r=>r.adviser],["TOTAL ongoing cost",r=>r.total],["Adviser initial fees (one-off)",r=>r.initial]];
+  for(const [name,f] of rows) lines.push([name,...res.flatMap(r=>[f(r).toFixed(2), r.bal?(f(r)/r.bal*100).toFixed(4):""])]);
+  const csv=lines.map(l=>l.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="fee-comparison.csv"; a.click();
+}
+function exportScenario(){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="scenario.json"; a.click();
+}
+function importScenario(ev){
+  const f=ev.target.files[0]; if(!f)return;
+  f.text().then(t=>{ state=JSON.parse(t); save(); render(); });
+}
+function save(){ state.client=document.getElementById("clientName").value; localStorage.setItem("feecmp",JSON.stringify(state)); }
+
+(function init(){
+  try{ const s=localStorage.getItem("feecmp"); if(s){ state=JSON.parse(s); } }catch(e){}
+  if(!state.columns||!state.columns.length){ state={client:"",columns:[]}; addColumn("Current"); addColumn("Proposed"); }
+  else render();
+})();
+</script>
+</body>
+</html>

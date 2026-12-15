@@ -1,0 +1,7 @@
+period,asset_class,label,1M,3M,1Y,2Y,3Y,4Y,5Y
+July 2026,Cash,30 Day BBSW,0.38,1.06,3.86,,4.15,,3.10
+July 2026,Fixed Income,Bloomberg Global Aggregate Float adjusted and Scaled Index Hedged into AUD,0.44,1.47,2.96,,3.53,,-0.56
+July 2026,Real Assets,S&P Real Assets Index,-1.20,0.99,13.25,12.54,10.29,7.80,5.13
+July 2026,Alternatives,Cash + 3%,,,,,,,
+July 2026,Australian Shares,S&P/ASX 200,0.67,4.05,6.11,9.89,10.62,11.65,7.76
+July 2026,International Shares,Solactive GBS Developed Markets (Ex Australia) Large & Mid Cap Index,3.08,12.66,15.10,,17.91,,13.39

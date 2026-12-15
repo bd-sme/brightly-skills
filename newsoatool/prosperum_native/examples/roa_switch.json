@@ -1,0 +1,72 @@
+{
+  "_note": "Fictional client for tests and as a model for Brightly. No real client data. Same household as roa_no_change.json: spare SMSF cash is invested.",
+  "document": "roa_switch",
+  "AdviserName": "Scott Brouwer",
+  "DocDate": "2026-11-12",
+  "AddresseeBlock": "Mr Alan and Mrs Beth Sampleton\n12 Example Street\nSandringham VIC 3191",
+  "Salutation": "Alan and Beth",
+  "PreparedFor": "Mr Alan Sampleton and Mrs Beth Sampleton",
+  "signatories": ["Mr Alan Sampleton", "Mrs Beth Sampleton"],
+  "MeetingMode": "in our meeting",
+  "MeetingDate": "2026-11-05",
+  "PreviousSoADate": "2023-10-01",
+  "OngoingFee": "$4,400.00 p.a.",
+  "OsaDate": "2026-09-30",
+  "SpecificReason": "Investing $80,000 of the Sampleton Super Fund's surplus cash supports your objective of a comfortable retirement income, while $150,000 remains in cash and term deposits for the lump sum you plan to withdraw in early 2027.",
+  "SpecificAlternative": "Keeping the surplus in the fund's cash account. This alternative was rejected because the cash account rate is below the 12-month term deposit rate and the fund's growth allocation is well below your Balanced profile.",
+  "BrokerageEstimate": "$19.95",
+  "GrowthAmount": "$50,000.00",
+  "TermProduct": "The 12-month term deposit",
+  "switches": {"Pearl": true, "HasOngoingFee": true},
+  "sales": [
+    {"entity": "Sampleton Super Fund", "account": "SMSF Wrap", "name": "SMSF cash account", "type": "cash", "amount": 80000}
+  ],
+  "purchases": [
+    {"entity": "Sampleton Super Fund", "account": "SMSF Wrap", "name": "Term Deposit 12 months (new)", "type": "td", "amount": 30000},
+    {"entity": "Sampleton Super Fund", "account": "SMSF Wrap", "name": "Global Equity ETF", "type": "etf", "amount": 50000}
+  ],
+  "portfolio": [
+    {"entity": "Alan and Beth Sampleton (Joint)", "accounts": [
+      {"name": "Pearl Wealth - Alan and Beth Sampleton", "holdings": [
+        {"name": "Platform Cash", "class": "Domestic Cash", "value": 46000, "mc_pct": 0},
+        {"name": "Pearl X Balanced Model", "class": "Domestic Equity", "value": 180000, "mc_pct": 0.55},
+        {"name": "Global Equity ETF", "class": "International Equity", "value": 90000, "mc_pct": 0.18},
+        {"name": "Australian Bond Fund", "class": "Domestic Fixed Interest", "value": 120000, "mc_pct": 0.35}]}]},
+    {"entity": "Sampleton Super Fund", "accounts": [
+      {"name": "SMSF Wrap - Sampleton Super Fund", "holdings": [
+        {"name": "SMSF cash account", "class": "Domestic Cash", "value": 130000, "mc_pct": 0},
+        {"name": "Term Deposit 12 months", "class": "Domestic Cash", "value": 80000, "mc_pct": 0},
+        {"name": "Australian Shares Fund", "class": "Domestic Equity", "value": 60000, "mc_pct": 0.85},
+        {"name": "International Shares Fund", "class": "International Equity", "value": 30000, "mc_pct": 0.95}]}]}
+  ],
+  "proposed_portfolio": [
+    {"entity": "Alan and Beth Sampleton (Joint)", "accounts": [
+      {"name": "Pearl Wealth - Alan and Beth Sampleton", "holdings": [
+        {"name": "Platform Cash", "class": "Domestic Cash", "value": 46000, "mc_pct": 0},
+        {"name": "Pearl X Balanced Model", "class": "Domestic Equity", "value": 180000, "mc_pct": 0.55},
+        {"name": "Global Equity ETF", "class": "International Equity", "value": 90000, "mc_pct": 0.18},
+        {"name": "Australian Bond Fund", "class": "Domestic Fixed Interest", "value": 120000, "mc_pct": 0.35}]}]},
+    {"entity": "Sampleton Super Fund", "accounts": [
+      {"name": "SMSF Wrap - Sampleton Super Fund", "holdings": [
+        {"name": "SMSF cash account", "class": "Domestic Cash", "value": 50000, "mc_pct": 0},
+        {"name": "Term Deposit 12 months", "class": "Domestic Cash", "value": 80000, "mc_pct": 0},
+        {"name": "Term Deposit 12 months (new)", "class": "Domestic Cash", "value": 30000, "mc_pct": 0},
+        {"name": "Global Equity ETF", "class": "International Equity", "value": 50000, "mc_pct": 0.18},
+        {"name": "Australian Shares Fund", "class": "Domestic Equity", "value": 60000, "mc_pct": 0.85},
+        {"name": "International Shares Fund", "class": "International Equity", "value": 30000, "mc_pct": 0.95}]}]}
+  ],
+  "allocation": {
+    "profile_name": "Balanced",
+    "profile": {"Domestic Cash": 5, "Domestic Fixed Interest": 35, "Domestic Equity": 30, "Domestic Property": 5, "International Equity": 25},
+    "threshold": 10,
+    "proposed_reasons": {
+      "Sampleton Super Fund": "$160,000 is held in cash and term deposits for your planned 2027 lump sum withdrawal.",
+      "combined": "the super fund's cash is set aside for your planned 2027 withdrawal."
+    }
+  },
+  "tables": {
+    "PdsLinks": {"head": ["Product Recommendation", "PDS Link"], "rows": [
+      ["Global Equity ETF", "Provided to you separately on 12 November 2026"],
+      ["Term Deposit 12 months (new)", "Terms and conditions provided to you separately on 12 November 2026"]]}
+  }
+}

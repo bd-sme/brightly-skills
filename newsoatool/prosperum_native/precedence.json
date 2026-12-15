@@ -1,0 +1,35 @@
+{
+  "_about": "Brightday Australia's skills and templates come first. The Prosperum native documents are gap fillers: each one is used ONLY while Brightday Australia has no template for it. fill.py checks shared/practices.json -> prosperum -> <defer_to_key>; if a Brightday template is registered there, fill.py stops and points to the Brightday tool instead. So adding a Brightday template for a document automatically retires the native one. Nothing in Brightday Australia calls this module, and it changes no Brightday template, skill or default.",
+  "documents": {
+    "roa_no_change": {
+      "defer_to_key": "roa_template",
+      "use_instead": "newsoatool/roa_fill.py with \"practice\": \"prosperum\" (Brightday Australia ROA, Prosperum branding)",
+      "role": "Reference only: covered by Brightday Australia. Its wording groups (cover letter, title page, disclosures) are reused by roa_switch."
+    },
+    "roa_switch": {
+      "defer_to_key": "roa_switch_template",
+      "use_instead": "the Brightday Australia investment-switch ROA, once one exists",
+      "role": "Gap filler: Brightday Australia has no investment-switch ROA."
+    },
+    "ofa": {
+      "defer_to_key": "ofa_renewal_template",
+      "use_instead": "the Brightday Australia OFA renewal letter, once one exists (newsoatool's bundled OFA is the new-business agreement generated with an SOA)",
+      "role": "Gap filler: annual ongoing fee arrangement renewal and consent to deduct. Brightday Australia has no renewal letter."
+    },
+    "review_pre": {
+      "defer_to_key": "review_template",
+      "use_instead": "the Brightday Australia annual review document, once one exists",
+      "role": "Gap filler: Brightday Australia has no annual review document."
+    },
+    "review_post": {
+      "defer_to_key": "review_template",
+      "use_instead": "the Brightday Australia annual review document, once one exists",
+      "role": "Gap filler: Brightday Australia has no annual review document."
+    },
+    "review_agenda": {
+      "defer_to_key": "review_template",
+      "use_instead": "the Brightday Australia annual review document, once one exists",
+      "role": "Gap filler: adviser-only review agenda."
+    }
+  }
+}

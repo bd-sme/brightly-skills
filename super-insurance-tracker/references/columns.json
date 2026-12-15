@@ -1,0 +1,72 @@
+{
+  "_comment": "Canonical schema for the Super & Insurance Client Tracker. Single source of truth for column order, grouping and labels. scripts/build_tracker.py reads this to build the HTML + xlsx; references/field-guide.md documents where each field comes from. Row objects passed to build_tracker.py are keyed by 'key'. Do not reorder without also checking the field guide.",
+  "groups": [
+    {
+      "name": "Client Details",
+      "color": "#1f4e5f",
+      "columns": [
+        { "key": "client_name",   "label": "Client Name" },
+        { "key": "age",           "label": "Age" },
+        { "key": "adviser_name",  "label": "Adviser Name" },
+        { "key": "client_status", "label": "New or Existing Client" },
+        { "key": "advice_type",   "label": "Advice Type (Full / Limited)" }
+      ]
+    },
+    {
+      "name": "Superannuation Details",
+      "color": "#2e6f78",
+      "columns": [
+        { "key": "existing_super_fund",    "label": "Existing Super Fund (From)" },
+        { "key": "existing_super_balance", "label": "Existing Super Balance" },
+        { "key": "recommended_super_fund", "label": "Recommended Super Fund (To)" },
+        { "key": "new_super_account_number", "label": "New Super Account Number" },
+        { "key": "rollover_amount",        "label": "Rollover Amount" },
+        { "key": "rollover_type",          "label": "Full or Partial Rollover" },
+        { "key": "balance_retained",       "label": "Balance Retained in Existing Fund" },
+        { "key": "reason_retained",        "label": "Reason for Retaining Balance" },
+        { "key": "investment_option",      "label": "Investment Option / Fund Name" },
+        { "key": "risk_profile",           "label": "Client Risk Profile" },
+        { "key": "account_type",           "label": "Pension or Accumulation Account" }
+      ]
+    },
+    {
+      "name": "Insurance Details",
+      "color": "#7a5230",
+      "columns": [
+        { "key": "existing_insurer",         "label": "Existing Insurer (From)" },
+        { "key": "existing_insurance_cover", "label": "Existing Insurance Cover" },
+        { "key": "new_insurer",              "label": "New Insurer" },
+        { "key": "new_policy_number",        "label": "New Insurance Policy Number" },
+        { "key": "new_insurance_cover",      "label": "New Insurance Cover" },
+        { "key": "insurance_premium",        "label": "Insurance Premium" },
+        { "key": "insurance_ownership",      "label": "Insurance Ownership (Super / Personal)" },
+        { "key": "upfront_commission",       "label": "Upfront Insurance Commission" },
+        { "key": "ongoing_trail_commission", "label": "Ongoing Insurance Trail Commission" },
+        { "key": "insurance_application_status", "label": "Insurance Application Status" },
+        { "key": "policy_commencement_date", "label": "Insurance Policy Commencement Date" }
+      ]
+    },
+    {
+      "name": "Advice Fees",
+      "color": "#4a3f6b",
+      "columns": [
+        { "key": "upfront_advice_fee",   "label": "Upfront Advice Fee Charged" },
+        { "key": "upfront_fee_method",   "label": "Upfront Fee Payment Method (Super / SMSF / Bank)" },
+        { "key": "ofa_fee",              "label": "Ongoing Fee Arrangement Fee" },
+        { "key": "ofa_commencement_date","label": "OFA Commencement Date" },
+        { "key": "ofa_renewal_date",     "label": "OFA Renewal Date" },
+        { "key": "product_fee_consent",  "label": "Product Fee Consent Completed" },
+        { "key": "licensee_fee_consent", "label": "Licensee Fee Consent Completed" }
+      ]
+    },
+    {
+      "name": "Processing & Completion",
+      "color": "#5a5a5a",
+      "columns": [
+        { "key": "atp_date",            "label": "Authority to Proceed Date" },
+        { "key": "file_completed_date", "label": "File Completed Date" },
+        { "key": "notes",               "label": "Notes or Comments" }
+      ]
+    }
+  ]
+}

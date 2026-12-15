@@ -1,0 +1,69 @@
+{
+    "skill_name":  "kycnote",
+    "evals":  [
+                  {
+                      "assertions":  [
+                                         {
+                                             "text":  "Document was created as a .docx file"
+                                         },
+                                         {
+                                             "text":  "Document contains both Section 1 (Paraplanning Notes) and Section 2 (File Note)"
+                                         },
+                                         {
+                                             "text":  "Section 1 includes all 6 verbatim risk profile questions with Q1-Q6 format"
+                                         },
+                                         {
+                                             "text":  "Risk profile is correctly identified as High Growth"
+                                         },
+                                         {
+                                             "text":  "No bullet point characters in document"
+                                         },
+                                         {
+                                             "text":  "Aware Super fund mentioned with correct balance (~,202)"
+                                         },
+                                         {
+                                             "text":  "Contains direct client quotes from the call recording"
+                                         }
+                                     ],
+                      "files":  [
+                                    "Jordan Ingram Fact Finder.xlsx",
+                                    "Jordan Ingram Call Recording.mp3"
+                                ],
+                      "prompt":  "Run kycnote on Jordan Ingram. Fact finder: C:\\Users\\info\\Downloads\\Jordan Ingram Fact Finder.xlsx, Call recording: C:\\Users\\info\\Downloads\\Jordan Ingram Call Recording.mp3",
+                      "id":  0,
+                      "expected_output":  "Two-section KYC File Note .docx — Section 1 with paraplanning request, client goals, and Q1-Q6 risk profile questions; Section 2 with file note meeting record. High Growth risk profile, Aware Super ~,202."
+                  },
+                  {
+                      "assertions":  [
+                                         {
+                                             "text":  "Document was created as a .docx file"
+                                         },
+                                         {
+                                             "text":  "Document contains both Section 1 (Paraplanning Notes) and Section 2 (File Note)"
+                                         },
+                                         {
+                                             "text":  "Section 1 includes all 6 verbatim risk profile questions with Q1-Q6 format"
+                                         },
+                                         {
+                                             "text":  "Risk profile is correctly identified as High Growth"
+                                         },
+                                         {
+                                             "text":  "No bullet point characters in document"
+                                         },
+                                         {
+                                             "text":  "EquipSuper fund mentioned with balance around ,000"
+                                         },
+                                         {
+                                             "text":  "Contains direct client quotes from the call recording"
+                                         }
+                                     ],
+                      "files":  [
+                                    "Emery Ellery Fact Finder.xlsx",
+                                    "Emery Ellery Call Recording.mp3"
+                                ],
+                      "prompt":  "Run kycnote on Emery Ellery. Fact finder: C:\\Users\\info\\Downloads\\Emery Ellery Fact Finder.xlsx, Call recording: C:\\Users\\info\\Downloads\\Emery Ellery Call Recording.mp3",
+                      "id":  1,
+                      "expected_output":  "Two-section KYC File Note .docx — Section 1 with paraplanning request, client goals, and Q1-Q6 risk profile questions; Section 2 with file note meeting record. High Growth risk profile, EquipSuper ~,000."
+                  }
+              ]
+}

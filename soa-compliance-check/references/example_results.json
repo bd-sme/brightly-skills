@@ -1,0 +1,27 @@
+{
+  "_comment": "Template only — Brightly fills a result for EVERY enabled check in references/prevet_checks.json at runtime. Unspecified enabled checks render as PENDING. result = PASS | QUERY | FAIL | CONFIRMED | N/A. On a re-check after adviser/RM responses, add an optional 'disposition' block (see G2.9 below and Step 8 of SKILL.md): status = fixed | justified | waived | upheld | open. A FAIL clears only via 'fixed'. See scripts/build_prevet_report.py for the full structure.",
+  "meta": {
+    "client": "[Client Full Name]",
+    "age": "[Age]",
+    "file_ref": "[BD-YYYY-ClientName]",
+    "adviser": "[Adviser Name] (AR [No.])",
+    "car": "Brightday Australia Pty Ltd (CAR 1313063)",
+    "scope": "[in-scope items]. Out of scope: [out-of-scope items].",
+    "documents": "[fact finder, KYC note, risk profile, ID, statement, fee comparison, inscalc, insurance quotes, SOA, OFA]"
+  },
+  "overall": "PASS",
+  "gate_dates": { "G1": "dd/mm/yyyy", "G2": "dd/mm/yyyy", "G3": "dd/mm/yyyy", "G4": "dd/mm/yyyy" },
+  "signoff": { "adviser": "[Adviser Name]", "rm": "[Responsible Manager]", "date": "dd/mm/yyyy" },
+  "results": {
+    "R1":   { "result": "PASS",      "evidence": "",                                   "note": "" },
+    "G1.1": { "result": "PASS",      "evidence": "[Client]/FSG version on file",        "note": "" },
+    "G1.9": { "result": "QUERY",     "evidence": "[Client]/Fact Finder/...xlsx",        "note": "[what is missing and who to obtain it from]" },
+    "G2.9": { "result": "PASS",      "evidence": "[Client]/KYC File Note.docx",         "note": "Client requested the meeting and preparation of advice." },
+    "G3.4": { "result": "QUERY",     "evidence": "[Client]/Uploads/SOA_...docx",        "note": "[Material finding raised at first review]",
+              "disposition": { "status": "justified", "by": "[Adviser] (adviser)", "date": "dd/mm/yyyy",
+                               "response": "[what the adviser said in the Teams reply]",
+                               "detail": "[where the justification now lives in the SOA — e.g. p6 best-interests para]" } },
+    "G4.1": { "result": "CONFIRMED", "evidence": "[Client]/Uploads/SOA_Draft_...docx",  "note": "soatool: s947D replacement content present." },
+    "G4.3": { "result": "FAIL",      "evidence": "[Client]/Uploads/SOA_Draft_...docx",  "note": "[Critical finding — describe the client-specific problem to fix]" }
+  }
+}
