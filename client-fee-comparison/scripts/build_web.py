@@ -17,8 +17,10 @@ def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "web" / "index.html"
     platforms = json.loads((ROOT / "data" / "platform_fees.json").read_text())
     curated = json.loads((ROOT / "data" / "investment_fees.json").read_text())
-    mstar_path = ROOT / "data" / "morningstar_fees.json"
-    mstar = json.loads(mstar_path.read_text()) if mstar_path.exists() else {"holdings": {}, "_as_at": "n/a"}
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from mstar_location import find_mstar_file
+    mstar_path = find_mstar_file()
+    mstar = json.loads(mstar_path.read_text(encoding="utf-8")) if mstar_path else {"holdings": {}, "_as_at": "n/a"}
 
     html = (ROOT / "scripts" / "web_template.html").read_text()
     html = html.replace("__PLATFORMS__", json.dumps(platforms["products"], separators=(",", ":")))

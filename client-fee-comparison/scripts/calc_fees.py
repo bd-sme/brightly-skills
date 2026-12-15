@@ -14,7 +14,8 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "platform_fees.json"
 INV_FILE = Path(__file__).resolve().parent.parent / "data" / "investment_fees.json"
-MSTAR_FILE = Path(__file__).resolve().parent.parent / "data" / "morningstar_fees.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mstar_location import find_mstar_file  # noqa: E402  (licensed data; may live outside the repo)
 PEARL_FILE = Path(__file__).resolve().parent.parent / "data" / "dash_pearl_portfolios.json"
 
 
@@ -83,7 +84,8 @@ def load_holdings():
 
 
 def load_mstar():
-    return json.loads(MSTAR_FILE.read_text()).get("holdings", {}) if MSTAR_FILE.exists() else {}
+    path = find_mstar_file()
+    return json.loads(path.read_text(encoding="utf-8")).get("holdings", {}) if path else {}
 
 
 def resolve_investments(investments):
@@ -119,7 +121,7 @@ def resolve_investments(investments):
         if "icr_pct" not in inv:
             raise KeyError(
                 f"No icr_pct for holding '{inv.get('name', code)}' and "
-                f"'{code}' is not in data/investment_fees.json or data/morningstar_fees.json. "
+                f"'{code}' is not in data/investment_fees.json or data/morningstar_fees.json (Morningstar file used: {find_mstar_file() or 'none found'}). "
                 f"Supply icr_pct from the PDS/fact sheet, or add the holding to a data file.")
         resolved.append(inv)
     return resolved
