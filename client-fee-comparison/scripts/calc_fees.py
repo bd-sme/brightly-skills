@@ -17,6 +17,7 @@ INV_FILE = Path(__file__).resolve().parent.parent / "data" / "investment_fees.js
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mstar_location import find_mstar_file  # noqa: E402  (licensed data; may live outside the repo)
 from super_screener import find_super_screener, load_super_screener, norm_name  # noqa: E402
+from listed_export import find_listed_export, load_listed_export  # noqa: E402
 PEARL_FILE = Path(__file__).resolve().parent.parent / "data" / "dash_pearl_portfolios.json"
 
 
@@ -97,6 +98,7 @@ def resolve_investments(investments):
     holdings = load_holdings()
     mstar = load_mstar()
     screener = None  # Super Screener export: parsed only when a holding needs it
+    listed = None    # ETF/LIC export: likewise
     resolved = []
     for inv in investments:
         inv = dict(inv)
@@ -104,7 +106,7 @@ def resolve_investments(investments):
         option = (inv.get("super_option") or "").strip()
         if "icr_pct" not in inv and (code or option):
             # Priority: verified curated entry > Morningstar bulk data > Morningstar Super
-            # Screener > unverified curated. A curated entry someone has checked against
+            # Screener / ETF-LIC exports > unverified curated. A curated entry someone has checked against
             # the PDS beats a data feed; a current feed beats a stale indicative guess.
             cur = holdings.get(code) if code else None
             ms = mstar.get(code) if code else None
@@ -117,9 +119,17 @@ def resolve_investments(investments):
                     screener = load_super_screener()
                 ss = (screener["by_apir"].get(code) if code else None) or \
                      (screener["by_name"].get(norm_name(option)) if option else None)
+                ls = None
+                if not ss and code:
+                    if listed is None:
+                        listed = load_listed_export()
+                    ls = listed["by_code"].get(code)
                 if ss:
                     src = (ss, f"Morningstar Super Screener ({ss.get('apir') or ss['name']}, "
                                f"as at {ss.get('as_at') or 'n/a'}, basis: {ss['fee_basis']})")
+                elif ls:
+                    src = (ls, f"Morningstar {ls['type'].upper()} export ({code}, "
+                               f"as at {ls.get('as_at') or 'n/a'}, basis: {ls['fee_basis']})")
                 elif cur:
                     src = (cur, f"curated table ({code}, UNVERIFIED indicative)")
                 else:
@@ -137,8 +147,9 @@ def resolve_investments(investments):
             raise KeyError(
                 f"No icr_pct for holding '{inv.get('name', code or option)}' and "
                 f"{what} is not in data/investment_fees.json, the Morningstar fee file "
-                f"({find_mstar_file() or 'none found'}) or the Super Screener export "
-                f"({find_super_screener() or 'none found'}).{hint} "
+                f"({find_mstar_file() or 'none found'}), the Super Screener export "
+                f"({find_super_screener() or 'none found'}) or the ETF/LIC export "
+                f"({find_listed_export() or 'none found'}).{hint} "
                 f"Supply icr_pct from the PDS/fact sheet, or add the holding to a data file.")
         resolved.append(inv)
     return resolved
