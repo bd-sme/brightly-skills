@@ -132,9 +132,12 @@ def build(folder, out_path):
 
 
 if __name__ == "__main__":
-    default = str(Path.home() / "Library/CloudStorage/OneDrive-brightday"
-                  / "Brightday Australia - Admin ( Do Not Touch )"
-                  / "Superfund PDS")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from mstar_location import find_superfund_pds_folder
+    found = find_superfund_pds_folder()
+    default = str(found) if found else str(Path.home() / "Library/CloudStorage/OneDrive-brightday"
+                                           / "Brightday Australia - Admin ( Do Not Touch )"
+                                           / "Superfund PDS")
     src = sys.argv[1] if len(sys.argv) > 1 else default
     out = Path(__file__).resolve().parent.parent / "data" / "superfund_pds_index.json"
     build(src, out)
