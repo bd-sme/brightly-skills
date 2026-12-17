@@ -69,12 +69,41 @@ def _splice(doc, marker, xml):
         parent.remove(el)
     return len(markers)
 
+NO_TABLE_TEXT = "All PDS and TMD are kept on file as part of the research for this advice."
+
+
+def _marker_paras(doc, marker):
+    return [el for el in list(doc.element.body)
+            if el.tag == _q("p") and marker in "".join(t.text or "" for t in el.iter(_q("t")))]
+
+
+def _no_table_fallback(doc):
+    """Model has no PDS/TMD rows in the library (e.g. Conservative, Moderate, Plus High Conviction):
+    the PDS marker becomes the owner-approved sentence (17 Dec 2026) and the TMD marker is dropped,
+    so the appendix reads as one statement instead of two adviser prompts."""
+    n = 0
+    for el in _marker_paras(doc, "{{ModelPDSTable}}"):
+        runs = list(el.iter(_q("r")))
+        for r in runs[1:]:
+            r.getparent().remove(r)
+        if runs:
+            ts = list(runs[0].iter(_q("t")))
+            ts[0].text = NO_TABLE_TEXT
+            for t in ts[1:]:
+                t.getparent().remove(t)
+        n += 1
+    for el in _marker_paras(doc, "{{ModelTMDTable}}"):
+        el.getparent().remove(el)
+    return n
+
+
 def insert_pdstmd(doc, platform, model):
     """Splice the PDS and TMD tables for (platform, model). Returns (pds_n, tmd_n).
-    Leaves markers in place if the combo isn't in the library."""
+    If the combo isn't in the library, writes NO_TABLE_TEXT instead (returns (0, 0))."""
     lib = _load()
     entry = lib.get(_key(platform, model)) or lib.get(_key(platform, (model or "").title()))
     if not entry:
+        _no_table_fallback(doc)
         return (0, 0)
     return (_splice(doc, "{{ModelPDSTable}}", entry.get("pds")),
             _splice(doc, "{{ModelTMDTable}}", entry.get("tmd")))
