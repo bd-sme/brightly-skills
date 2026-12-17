@@ -68,12 +68,14 @@ def test_env_folder_and_fallback(failures):
 
 def test_bundled_copy_is_current(failures):
     bh = _fresh()
-    hg = bh.read_holdings("Pearl Plus", "Ethical High Growth", str(BUNDLED))
-    if not hg or abs(sum(w for _, w in hg) - 1) > 0.002:
-        failures.append("bundled copy must carry the Sep 2026 Pearl Plus Ethical models (weights summing to 100%)")
+    eg = bh.read_holdings("Pearl Plus", "Ethical Growth", str(BUNDLED))
+    if not eg or abs(sum(w for _, w in eg) - 1) > 0.002:
+        failures.append("bundled copy must carry the Pearl Plus Ethical Growth model (weights summing to 100%)")
     mod = str(bh.read_holdings("Pearl Plus", "Moderate", str(BUNDLED)))
-    if "Cuscal" not in mod:
-        failures.append("bundled copy must be the Sep 2026 workbook (Cuscal, not Ooria)")
+    if "Perpetual Diversified Income" not in mod or "PIMCO EQT" in mod:
+        failures.append("bundled copy must be the Dec 2026 workbook (post-rebalance: Perpetual in, PIMCO out)")
+    if not bh.read_holdings("Pearl Lite", "Conservative", str(BUNDLED)):
+        failures.append("bundled copy must carry the Lite Conservative tab added in Dec 2026")
 
 
 def test_ethical_model_found_under_either_name(failures):
@@ -81,11 +83,12 @@ def test_ethical_model_found_under_either_name(failures):
     bh = _fresh()
     a = bh.read_holdings("Pearl Plus", "Ethical Growth", str(BUNDLED))
     b = bh.read_holdings("Pearl Plus", "Growth Ethical", str(BUNDLED))
-    c = bh.read_holdings("Pearl Plus", "High Growth Ethical", str(BUNDLED))
     if not a or a != b:
         failures.append("'Growth Ethical' must read the same tab as 'Ethical Growth'")
-    if not c or c != bh.read_holdings("Pearl Plus", "Ethical High Growth", str(BUNDLED)):
-        failures.append("'High Growth Ethical' must read the 'Ethical High Growth' tab")
+    # Dec 2026 rebalance retired Pearl Plus Ethical High Growth: it must not silently
+    # fall back to another model's holdings.
+    if bh.read_holdings("Pearl Plus", "High Growth Ethical", str(BUNDLED)):
+        failures.append("retired 'High Growth Ethical' must not resolve to another tab")
     if bh.read_holdings("Pearl Plus", "Growth", str(BUNDLED)) == a:
         failures.append("plain Growth must not read the Ethical tab")
 

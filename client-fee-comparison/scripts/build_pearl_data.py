@@ -48,11 +48,11 @@ CLIENT_FAMILY = {
 }
 
 ASSET_CLASSES = {
-    "Alternative Assets": r"Alterna\s?ve Assets\s+([\d.]+)\s*%",
+    "Alternative Assets": r"Alterna\s?(?:ti)?ve Assets\s+([\d.]+)\s*%",
     "Australian Shares": r"Australian Shares\s+([\d.]+)\s*%",
     "Cash": r"Cash\s+([\d.]+)\s*%",
     "Fixed Income": r"Fixed Income\s+([\d.]+)\s*%",
-    "International Shares": r"Interna\s?onal Shares\s+([\d.]+)\s*%",
+    "International Shares": r"Interna\s?(?:ti)?onal Shares\s+([\d.]+)\s*%",
     "Real Assets": r"Real Assets\s+([\d.]+)\s*%",
 }
 
@@ -71,6 +71,25 @@ def parse_family_risk(stem):
     return stem, ""
 
 
+# Factsheets from 30 Nov 2026 use the client-facing names ("Pearl Lite Balanced",
+# "Pearl X Balanced"); earlier ones used "Pearl X (SAA) Balanced" / "Pearl X (DAA) Balanced".
+# Map the new names back to the factsheet families so portfolio keys, aliases and the
+# DASH operator-fee flag stay the same whichever naming a factsheet uses.
+_CANON = [
+    (r"^Pearl Lite ESG\b", "Pearl X (SAA) ESG"),
+    (r"^Pearl Lite(?! \(SAA\))\b", "Pearl X (SAA)"),
+    (r"^Pearl X(?= (?!\())", "Pearl X (DAA)"),
+]
+
+
+def canonical(stem):
+    for pat, rep in _CANON:
+        new = re.sub(pat, rep, stem)
+        if new != stem:
+            return new
+    return stem
+
+
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
@@ -82,15 +101,19 @@ def build(fsdir, out_path):
         sys.exit(f"No PDFs found in {fsdir}")
     portfolios = {}
     as_at = None
+    old = json.loads(Path(out_path).read_text(encoding="utf-8")) if Path(out_path).exists() else {}
+    previous = old.get("portfolios", {})
     for pdf in pdfs:
         text = pdftext(pdf)
         # clean filename -> "Pearl X (DAA) High Conviction"
         stem = re.sub(r"^\[.*?\]\s*", "", pdf.stem)
         stem = re.sub(r"\s*-\s*Factsheet.*$", "", stem).strip()
-        code = re.search(r"Model Code\s+(M\d+)", text)
+        file_name = stem
+        stem = canonical(stem)
+        code = re.search(r"Model Code.{0,300}?\b(M\d{4})\b", text, re.S)  # code can sit on the next line
         mgt = re.search(r"Mgt Fee\s+([\d.]+)\s*%", text)
         icr = re.search(r"\bICR\s+([\d.]+)\s*%", text)
-        gd = re.search(r"hold\s+(\d+)%\s+in growth assets\s+and\s+(\d+)%\s+in defensive", text)
+        gd = re.search(r"hold\s+(\d+)%\s+in growth assets\s+and.{0,400}?(\d+)%\s+in defensive", text, re.S)  # columns interleave
         aa_at = re.search(r"(\d{1,2} \w+ 20\d{2})", text)
         if aa_at and not as_at:
             as_at = aa_at.group(1)
@@ -112,7 +135,7 @@ def build(fsdir, out_path):
         entry = {
             "name": stem,
             "client_name": client_name,
-            "aliases": sorted({stem, client_name} | ({code.group(1)} if code else set())),
+            "aliases": sorted({stem, client_name, file_name} | ({code.group(1)} if code else set())),
             "model_code": code.group(1) if code else None,
             "family": family,
             "client_family": client_family,
@@ -125,6 +148,9 @@ def build(fsdir, out_path):
             "defensive_pct": int(gd.group(2)) if gd else None,
             "asset_allocation": alloc,
         }
+        # activity_fees come from ProductRex, not the factsheet: carry them over.
+        if slug(stem) in previous and "activity_fees" in previous[slug(stem)]:
+            entry["activity_fees"] = previous[slug(stem)]["activity_fees"]
         portfolios[slug(stem)] = entry
 
     data = {
@@ -140,6 +166,8 @@ def build(fsdir, out_path):
         "mda_operator": MDA_OPERATOR,
         "portfolios": portfolios,
     }
+    if "_activity_fees_note" in old:
+        data["_activity_fees_note"] = old["_activity_fees_note"]
     Path(out_path).write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_path} — {len(portfolios)} portfolios (as at {data['_as_at']})")
 
