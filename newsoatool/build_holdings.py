@@ -108,12 +108,24 @@ def _sheet_name(platform, model):
     fam = "Pearl Plus" if "plus" in p else ("Lite" if ("lite" in p or "saa" in p) else "X")
     return f"{fam} {(model or '').strip()}"
 
+def _sheet_candidates(platform, model):
+    """Tab names to try, in order. The workbook names the ethical models "Pearl Plus Ethical <profile>", while the
+    fact sheets and pearl_returns.json call the same model "<profile> Ethical" (e.g. Pearl Plus Growth Ethical), so
+    "Growth Ethical" also tries "Ethical Growth" (2026-12-17)."""
+    first = _sheet_name(platform, model)
+    out = [first]
+    words = (model or "").split()
+    if len(words) > 1 and words[-1].lower() == "ethical":
+        out.append(_sheet_name(platform, " ".join(["Ethical"] + words[:-1])))
+    return out
+
+
 def read_holdings(platform, model, xlsx_path=None):
     """Return the ordered list of (security_name, weight) for the model, from the full
     sheet's Allocation column. Returns [] if the sheet isn't found."""
     wb = _open(xlsx_path)
-    name = _sheet_name(platform, model)
-    if name not in wb.sheetnames:
+    name = next((n for n in _sheet_candidates(platform, model) if n in wb.sheetnames), None)
+    if name is None:
         return []
     ws = wb[name]
     rows = [list(r) for r in ws.iter_rows(values_only=True)]

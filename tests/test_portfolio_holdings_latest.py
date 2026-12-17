@@ -76,9 +76,24 @@ def test_bundled_copy_is_current(failures):
         failures.append("bundled copy must be the Sep 2026 workbook (Cuscal, not Ooria)")
 
 
+def test_ethical_model_found_under_either_name(failures):
+    """The fact sheets call it "Growth Ethical"; the workbook tab is "Pearl Plus Ethical Growth" (2026-12-17)."""
+    bh = _fresh()
+    a = bh.read_holdings("Pearl Plus", "Ethical Growth", str(BUNDLED))
+    b = bh.read_holdings("Pearl Plus", "Growth Ethical", str(BUNDLED))
+    c = bh.read_holdings("Pearl Plus", "High Growth Ethical", str(BUNDLED))
+    if not a or a != b:
+        failures.append("'Growth Ethical' must read the same tab as 'Ethical Growth'")
+    if not c or c != bh.read_holdings("Pearl Plus", "Ethical High Growth", str(BUNDLED)):
+        failures.append("'High Growth Ethical' must read the 'Ethical High Growth' tab")
+    if bh.read_holdings("Pearl Plus", "Growth", str(BUNDLED)) == a:
+        failures.append("plain Growth must not read the Ethical tab")
+
+
 def main():
     failures = []
-    for t in (test_picks_latest_dated_workbook, test_env_folder_and_fallback, test_bundled_copy_is_current):
+    for t in (test_picks_latest_dated_workbook, test_env_folder_and_fallback, test_bundled_copy_is_current,
+              test_ethical_model_found_under_either_name):
         t(failures)
     if failures:
         print("FAIL: portfolio holdings source tests", file=sys.stderr)
