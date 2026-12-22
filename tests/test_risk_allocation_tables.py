@@ -80,3 +80,21 @@ def test_display_recommendation_is_linked(key):
         val = ws.cell(r, rec_col).value
         if label in INPUT_LABELS:
             assert isinstance(val, str) and val.startswith("="), (sheet, label, val)
+
+
+@pytest.mark.parametrize("key", sorted(SHEET_MAP), ids=lambda k: f"{k[0]}-{k[1]}")
+def test_narrative_quotes_recommended_split(key):
+    """The strategy paragraph describes the recommended portfolio, so its growth/defensive
+    figures must be the Recommendation column's, matching the table (22 Dec 2026)."""
+    import build_risk_allocation as bra
+    platform = {"SAA": "Pearl Lite", "DAA": "Pearl X", "Plus": "Pearl Plus"}[key[0]]
+    alloc = bra.read_allocation(platform, key[1], str(XLSX))
+    defensive = 100 * next(r["rec"] for r in alloc["rows"] if r["kind"] == "subtotal")
+    text = bra.model_strategy_narrative(key[1], alloc)
+    assert (f"{100 - defensive:.0f}% growth assets and {defensive:.0f}% defensive assets") in text
+
+
+def test_lite_high_conviction_reads_89_11():
+    import build_risk_allocation as bra
+    alloc = bra.read_allocation("Pearl Lite", "High Conviction", str(XLSX))
+    assert "89% growth assets and 11% defensive assets" in bra.model_strategy_narrative("High Conviction", alloc)

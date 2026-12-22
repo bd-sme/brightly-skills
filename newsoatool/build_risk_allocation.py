@@ -235,8 +235,9 @@ _MODEL_OBJECTIVE = {
     "high conviction":"aims to maximise long-term capital growth through a more concentrated, high-conviction allocation, accepting a high degree of short-term volatility over a long investment horizon",
 }
 
-def _target_split(alloc):
-    """Return (growth_pct, defensive_pct) target from the allocation rows."""
+def _target_split(alloc, field="target"):
+    """Return (growth_pct, defensive_pct) from the allocation rows: field="target" is the
+    risk-profile standard, field="rec" the recommended portfolio."""
     group = None
     g = d = 0.0
     for r in alloc["rows"]:
@@ -244,17 +245,19 @@ def _target_split(alloc):
             a = r["asset"].lower()
             group = "defensive" if "defensive" in a else "growth"  # growth + alternatives -> growth
             continue
-        if r["kind"] == "asset" and r.get("target") is not None:
+        if r["kind"] == "asset" and r.get(field) is not None:
             if group == "defensive":
-                d += r["target"]
+                d += r[field]
             else:
-                g += r["target"]
+                g += r[field]
     return g * 100, d * 100
 
 def model_strategy_narrative(model, alloc):
     obj = _MODEL_OBJECTIVE.get((model or "").strip().lower(),
                                "is built to align with your assessed risk profile")
-    g, d = _target_split(alloc)
+    # The sentence describes the recommended portfolio, so it must quote the Recommendation
+    # column (e.g. High Conviction 89/11), not the risk-profile standard (98/2).
+    g, d = _target_split(alloc, "rec")
     return (f"Your recommended {(model or '').strip()} portfolio {obj}. It targets approximately "
             f"{g:.0f}% growth assets and {d:.0f}% defensive assets, consistent with your assessed "
             f"risk profile. The specific holdings are set out in the portfolio breakdown above.")
