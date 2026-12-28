@@ -25,6 +25,7 @@ This repository contains the skill definitions that extend Brightly's capabiliti
 | [`super-insurance-tracker`](super-insurance-tracker/) | Book-wide super & insurance tracker — reads the Current Clients files into a combined HTML + Excel register. Read-only; lodges/changes nothing | Active |
 | [`pearl-performance-tables`](pearl-performance-tables/) | Monthly Pearl Models & Instrument Groups performance tables from the raw workbook into styled xlsx + HTML. No client PII | Active |
 | [`brightly-audit-dashboard`](brightly-audit-dashboard/) | Book-wide audit trail — aggregates every client's `Brightly/changelog.json` (who ran what, flags raised, how resolved) into one self-audited HTML dashboard, and flags logging gaps (failed runs, un-QA'd SOAs, stale flags, systemic issues). Read-only; writes only its state file + the Admin dashboard | Active |
+| [`interactive-advice-page`](interactive-advice-page/) | Turns a client's finished SOA into a **draft** interactive advice page in the Brightly CRM through the Brightly connector (`get_advice_page_source`, `submit_advice_page_draft`). Rearranges the SOA's own content only; the adviser checks and sends it in Brightly. Instructions only, no scripts | Active |
 
 ---
 
